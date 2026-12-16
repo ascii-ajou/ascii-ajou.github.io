@@ -547,9 +547,8 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 }
 
 /* Conferences: month calendar */
-.conf-cal { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); margin-bottom: 8px; }
-.conf-cal > * { min-width: 760px; }
-.cal-row { display: grid; grid-template-columns: 130px 1fr; }
+.conf-cal { --cal-label: 130px; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); margin-bottom: 8px; }
+.cal-row { display: grid; grid-template-columns: var(--cal-label) 1fr; }
 .cal-label { padding: 0 10px; font-family: var(--mono); font-weight: 700; display: flex; align-items: center; border-right: 1px solid var(--line); }
 .cal-label a { text-decoration: none; }
 .cal-track { position: relative; height: 30px; }
@@ -593,3 +592,10 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 .cal-legend i { position: static; display: inline-block; margin: 0; }
 .cal-legend i.cal-conf { width: 22px; }
 .cal-legend i.cal-dl { margin: 0 2px; }
+@media (max-width: 760px) {
+  .conf-cal { --cal-label: 92px; }
+  .cal-label { padding: 0 6px; font-size: 0.78rem; }
+  .cal-month { font-size: 0.68rem; padding-left: 2px; }
+  .cal-year { display: none; }
+  .cal-tag { font-size: 0.65rem; }
+}

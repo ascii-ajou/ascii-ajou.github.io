@@ -264,7 +264,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         row.appendChild(tr); body.appendChild(row);
       });
-      var line = el("div", "cal-today"); line.style.left = "calc(130px + (100% - 130px) * " + ((now - t0) / (t1 - t0)).toFixed(4) + ")";
+      var line = el("div", "cal-today"); line.style.left = "calc(var(--cal-label) + (100% - var(--cal-label)) * " + ((now - t0) / (t1 - t0)).toFixed(4) + ")";
       line.appendChild(el("span", null, "Today"));
       body.appendChild(line);
       calBox.appendChild(body);
