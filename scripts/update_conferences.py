@@ -75,6 +75,65 @@ def to_utc(s, tz):
     return (local - off).replace(tzinfo=dt.timezone.utc)
 
 
+MONTHS = {m: i for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+
+
+def date_range(text, year):
+    """'September 27 - October 1, 2027' -> (date(2027,9,27), date(2027,10,1)); None if unparseable."""
+    text = re.sub(r"\([^)]*\)", " ", str(text or ""))
+    years = [int(y) for y in re.findall(r"\b(20\d\d)\b", text)]
+    text = re.sub(r"\b20\d\d\b", " ", text)
+    y = years[-1] if years else int(year)
+    days, mon = [], None
+    for word, num in re.findall(r"([A-Za-z]+)?\.?\s*(\d{1,2})\b", text):
+        if word and word[:3].lower() in MONTHS:
+            mon = MONTHS[word[:3].lower()]
+        if mon:
+            days.append((mon, int(num)))
+    if not days:
+        return None
+    try:
+        start = dt.date(y, *days[0])
+        end = dt.date(y, *days[-1])
+        if end < start:  # e.g. December 30 - January 2
+            end = end.replace(year=y + 1)
+        lo = min(dt.date(y, *d) for d in days)
+        return (min(start, lo), max(end, max(dt.date(y, *d) for d in days)))
+    except ValueError:
+        return None
+
+
+def calendar_entry(name, area, info, eds, latest_row):
+    """Events for the month calendar: deadlines and conference dates of the last two editions,
+    plus an estimate (+1 year) when the next call or conference isn't known yet."""
+    today = dt.date.today()
+    ev = {"name": name, "area": area, "link": latest_row["link"], "deadlines": [], "confs": []}
+    for ed in eds[-2:]:
+        tz = ed.get("timezone", "")
+        for t in ed.get("timeline", []) or []:
+            d = to_utc(t.get("deadline"), tz)
+            if d:
+                a = to_utc(t.get("abstract_deadline"), tz) if t.get("abstract_deadline") else None
+                ev["deadlines"].append({"utc": iso(d), "abs": iso(a) if a else None,
+                                        "label": f'{name} {ed.get("year")}' + (f' ({t["comment"][:40]})' if t.get("comment") else "")})
+        r = date_range(ed.get("date"), ed.get("year"))
+        if r:
+            ev["confs"].append({"start": r[0].isoformat(), "end": r[1].isoformat(),
+                                "label": f'{name} {ed.get("year")}', "place": ed.get("place", "")})
+    if latest_row["expected"]:
+        ev["expected"] = iso(latest_row["expected"])
+    r = date_range(eds[-1].get("date"), eds[-1].get("year"))
+    if r and r[1] < today:
+        try:
+            ev["confs"].append({"start": r[0].replace(year=r[0].year + 1).isoformat(),
+                                "end": r[1].replace(year=r[1].year + 1).isoformat(),
+                                "label": f'{name} {int(eds[-1]["year"]) + 1} (expected)', "expected": True})
+        except ValueError:
+            pass
+    return ev
+
+
 def fetch(path):
     req = urllib.request.Request(BASE + path + ".yml", headers={"User-Agent": "lab-homepage-deadlines"})
     data = yaml.safe_load(urllib.request.urlopen(req, timeout=20).read().decode("utf-8"))
@@ -139,6 +198,7 @@ def rows(cache, now):
             "date": latest.get("date", ""), "place": latest.get("place", ""),
             "deadlines": upcoming or deadlines[-1:], "next": nxt, "expected": expected, "last": last,
         })
+        out[-1]["cal"] = calendar_entry(name, area, info, eds, out[-1])
     big = dt.datetime.max.replace(tzinfo=dt.timezone.utc)
     out.sort(key=lambda r: (r["next"] is None, r["next"] or r["expected"] or big, r["name"]))
     return out
@@ -158,7 +218,10 @@ def fmt_local(raw):
 
 def render(rs, today):
     e = html.escape
+    cal = json.dumps([r["cal"] for r in rs], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     L = [START, f'<p class="conf-updated">Last updated {today.isoformat()} &middot; times in each venue\'s time zone, with KST in grey</p>',
+         '<div class="conf-cal" aria-label="Deadline calendar"></div>',
+         f'<script type="application/json" id="conf-data">{cal}</script>',
          '<div class="conf-table-wrap"><table class="conf-table">',
          '<thead><tr><th>Conference</th><th>Submission deadline</th><th></th><th>Conference date</th><th>Venue</th></tr></thead>',
          '<tbody>']

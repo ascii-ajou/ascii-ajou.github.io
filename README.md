@@ -41,6 +41,7 @@ Browsers cache assets for ~10 min. After changing `style.css` or `main.js`, bump
   (add/remove a row there). Use `OVERRIDES` for an edition ccfddl lacks or gets wrong.
   Failed fetches fall back to `scripts/conferences-cache.json`.
 - Rows are sorted by the nearest upcoming deadline; venues whose next call isn't out yet show the last
-  deadline and an expected month. D-day countdowns and KST times are computed in the browser (`main.js`).
+  deadline and an expected month. D-day countdowns, KST times and the 13-month calendar (last month → +12,
+  drawn from the JSON in `#conf-data`) are computed in the browser (`main.js`).
 - The same daily cron (`scripts/daily_stats.sh`) runs it and pushes when the table changes.
 - Don't edit the block by hand; run `python3 scripts/update_conferences.py`.

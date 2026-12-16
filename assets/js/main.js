@@ -193,11 +193,92 @@ document.addEventListener("DOMContentLoaded", function () {
       if (days <= 14) el.classList.add("soon");
       else if (days <= 45) el.classList.add("near");
     });
+    // Month calendar: last month through 12 months ahead, with a "today" line
+    var calBox = document.querySelector(".conf-cal"), calData = document.getElementById("conf-data");
+    if (calBox && calData) {
+      var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      var today = new Date(), y0 = today.getFullYear(), m0 = today.getMonth() - 1, NM = 13;
+      var t0 = Date.UTC(y0, m0, 1), t1 = Date.UTC(y0, m0 + NM, 1);
+      var pct = function (t) { return ((t - t0) / (t1 - t0) * 100).toFixed(3) + "%"; };
+      var inWin = function (t) { return t >= t0 && t < t1; };
+      var fmt = function (t) { var d = new Date(t + 9 * 3600000); return MON[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear(); };
+      var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+      var grid = function () {
+        var g = el("div", "cal-grid");
+        for (var i = 0; i < NM; i++) {
+          var c = el("div", "cal-col" + (i === 1 ? " now" : ""));
+          c.style.left = pct(Date.UTC(y0, m0 + i, 1));
+          c.style.width = (100 / NM) + "%";
+          g.appendChild(c);
+        }
+        return g;
+      };
+      var head = el("div", "cal-row cal-head");
+      head.appendChild(el("div", "cal-label"));
+      var ht = el("div", "cal-track");
+      ht.appendChild(grid());
+      for (var i = 0; i < NM; i++) {
+        var d = new Date(Date.UTC(y0, m0 + i, 1)), mi = d.getUTCMonth();
+        var lab = el("div", "cal-month", MON[mi]);
+        if (i === 0 || mi === 0) lab.appendChild(el("span", "cal-year", " " + String(d.getUTCFullYear()).slice(2)));
+        lab.style.left = pct(d.getTime()); lab.style.width = (100 / NM) + "%";
+        ht.appendChild(lab);
+      }
+      head.appendChild(ht);
+      calBox.appendChild(head);
+      var body = el("div", "cal-body");
+      JSON.parse(calData.textContent).forEach(function (c) {
+        var row = el("div", "cal-row conf-cal-row"); row.dataset.area = c.area;
+        var lab = el("div", "cal-label");
+        var a = el("a", null, c.name); a.href = c.link || "#"; a.target = "_blank"; a.rel = "noopener";
+        lab.appendChild(a); row.appendChild(lab);
+        var tr = el("div", "cal-track"); tr.appendChild(grid());
+        c.confs.forEach(function (x) {
+          var s = Date.parse(x.start + "T00:00:00+09:00"), e = Date.parse(x.end + "T23:59:59+09:00");
+          if (e < t0 || s >= t1) return;
+          var b = el("div", "cal-conf" + (x.expected ? " expected" : ""));
+          b.style.left = pct(Math.max(s, t0));
+          b.style.width = "calc(" + pct(Math.min(e, t1)) + " - " + pct(Math.max(s, t0)) + " + 4px)";
+          b.title = x.label + ": " + x.start + " ~ " + x.end + (x.place ? " · " + x.place : "");
+          tr.appendChild(b);
+        });
+        c.deadlines.forEach(function (x) {
+          var t = Date.parse(x.utc);
+          if (x.abs && inWin(Date.parse(x.abs))) {
+            var ta = Date.parse(x.abs), ab = el("div", "cal-abs" + (ta < now ? " past" : ""));
+            ab.style.left = pct(ta); ab.title = x.label + " abstract: " + fmt(ta) + " (KST)";
+            tr.appendChild(ab);
+          }
+          if (!inWin(t)) return;
+          var left = (t - now) / DAY;
+          var m = el("div", "cal-dl" + (t < now ? " past" : left <= 14 ? " soon" : left <= 45 ? " near" : ""));
+          m.style.left = pct(t);
+          m.title = x.label + " deadline: " + fmt(t) + " (KST)" + (t >= now ? " · D-" + Math.floor(left) : "");
+          tr.appendChild(m);
+          if (t >= now) { var tag = el("span", "cal-tag", "D-" + Math.floor(left)); tag.style.left = pct(t); tr.appendChild(tag); }
+        });
+        if (c.expected && inWin(Date.parse(c.expected))) {
+          var ex = el("div", "cal-dl expected"); ex.style.left = pct(Date.parse(c.expected));
+          ex.title = c.name + " deadline expected ~" + MON[new Date(Date.parse(c.expected)).getUTCMonth()] + " (based on last year)";
+          tr.appendChild(ex);
+        }
+        row.appendChild(tr); body.appendChild(row);
+      });
+      var line = el("div", "cal-today"); line.style.left = "calc(110px + (100% - 110px) * " + ((now - t0) / (t1 - t0)).toFixed(4) + ")";
+      line.appendChild(el("span", null, "Today"));
+      body.appendChild(line);
+      calBox.appendChild(body);
+      var lg = el("div", "cal-legend");
+      lg.innerHTML = '<span><i class="cal-dl"></i>Deadline</span><span><i class="cal-dl expected"></i>Expected deadline</span>' +
+        '<span><i class="cal-abs"></i>Abstract</span><span><i class="cal-conf"></i>Conference</span><span><i class="cal-conf expected"></i>Expected conference</span>';
+      calBox.after(lg);
+    }
+
     document.querySelectorAll(".conf-filter button").forEach(function (b) {
       b.addEventListener("click", function () {
         document.querySelectorAll(".conf-filter button").forEach(function (x) { x.classList.toggle("on", x === b); });
         var a = b.dataset.area;
-        confTable.querySelectorAll("tbody tr").forEach(function (tr) {
+        document.querySelectorAll(".conf-table tbody tr, .conf-cal-row").forEach(function (tr) {
           tr.hidden = a !== "all" && tr.dataset.area !== a;
         });
       });
