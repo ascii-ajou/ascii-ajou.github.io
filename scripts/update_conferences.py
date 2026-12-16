@@ -60,7 +60,6 @@ RATINGS = {
     "RSS": (2, "A"), "ICRA": (1, "A"), "IROS": (None, "A"), "CoRL": (None, "A"),
     "DAC": (3, "S"), "DATE": (2, "A"),
 }
-KIISE_LABEL = {"S": ("Top", "최우수"), "A": ("Excellent", "우수")}
 AREA_KO = {"Architecture": "아키텍처", "Systems": "시스템", "AI/ML": "AI/ML", "Robotics": "로보틱스", "EDA": "EDA"}
 MON_KO = lambda d: f"{d.year}년 {d.month}월"
 
@@ -297,17 +296,17 @@ def render(rs, today):
             dday = '<td class="conf-dday tba">TBA</td>'
         bk, ki = RATINGS.get(r["name"], (None, None))
         rate = (f'<td class="conf-rate" data-label="BK21 IF">{bk if bk else "&ndash;"}</td>'
-                f'<td class="conf-rate kiise-{(ki or "none").lower()}" data-label="KIISE">{L2(*KIISE_LABEL[ki]) if ki else "&ndash;"}</td>')
+                f'<td class="conf-rate kiise-{(ki or "none").lower()}" data-label="KIISE">{ki or "&ndash;"}</td>')
         L.append(f'<tr data-area="{e(r["area"])}">{conf}{rate}{dlcell}{dday}'
                  f'<td class="conf-date">{e(r["date"])}</td><td class="conf-place">{e(r["place"])}</td></tr>')
     L += ['</tbody></table></div>',
           '<p class="conf-source">' + L2(
               'Data: <a href="https://github.com/ccfddl/ccf-deadlines" target="_blank" rel="noopener">ccfddl/ccf-deadlines</a>, refreshed daily. Always confirm on the official call for papers.<br>'
               'BK21 IF: BK21 FOUR list of excellent international conferences in Computer Science (IF for regular papers; &ndash; = not listed). '
-              f'KIISE: <a href="{KIISE_URL}" target="_blank" rel="noopener">KIISE 2024 list of excellent conferences</a> (Top / Excellent).',
+              f'KIISE: <a href="{KIISE_URL}" target="_blank" rel="noopener">KIISE 2024 list of excellent conferences</a> (S = Top, A = Excellent).',
               '데이터: <a href="https://github.com/ccfddl/ccf-deadlines" target="_blank" rel="noopener">ccfddl/ccf-deadlines</a>, 매일 갱신. 제출 전 반드시 공식 논문 모집 공고를 확인하세요.<br>'
               'BK21 IF: 4단계 BK21 Computer Science 분야 우수 국제학술대회 목록 (Regular 논문 인정 IF; &ndash; = 목록에 없음). '
-              f'KIISE: <a href="{KIISE_URL}" target="_blank" rel="noopener">한국정보과학회 2024 우수학술대회 목록</a> (최우수 / 우수).') + '</p>',
+              f'KIISE: <a href="{KIISE_URL}" target="_blank" rel="noopener">한국정보과학회 2024 우수학술대회 목록</a> (S = 최우수, A = 우수).') + '</p>',
           END]
     return "\n".join(L)
 
