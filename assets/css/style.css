@@ -599,3 +599,12 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
   .cal-year { display: none; }
   .cal-tag { font-size: 0.65rem; }
 }
+.conf-table th.conf-rate, .conf-table td.conf-rate { text-align: center; white-space: nowrap; font-family: var(--mono); }
+.conf-table td.conf-rate { font-weight: 700; color: var(--text); }
+.conf-table td.kiise-s { color: var(--green); }
+.conf-table td.kiise-a { color: var(--blue); }
+.conf-table td.kiise-none { color: var(--muted); font-weight: 400; }
+@media (max-width: 760px) {
+  .conf-table td.conf-rate { display: inline-block; width: auto; margin-right: 14px; text-align: left; }
+  .conf-table td.conf-rate::before { content: attr(data-label) " "; color: var(--muted); font-weight: 400; }
+}
