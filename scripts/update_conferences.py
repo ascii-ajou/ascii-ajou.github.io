@@ -40,6 +40,8 @@ CONFS = [
     ("MobiSys", "NW/mobisys", "Systems"),
     ("NeurIPS", "AI/nips", "AI/ML"),
     ("ICLR", "AI/iclr", "AI/ML"),
+    ("ICML", "AI/icml", "AI/ML"),
+    ("CVPR", "AI/cvpr", "AI/ML"),
     ("RSS", "AI/rss", "Robotics"),
     ("ICRA", "AI/icra", "Robotics"),
     ("IROS", "AI/iros", "Robotics"),
