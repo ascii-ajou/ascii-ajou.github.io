@@ -12,7 +12,8 @@
   --bg-alt: #16191e;
   --panel: #1b1e24;
   --bar: #0b0d10;
-  --mono: "Ubuntu Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  --mono: "Ubuntu Mono", "DejaVu Sans Mono", Menlo, Consolas, "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", monospace;
+  --sans: "Lato", "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
   --max: 1080px;
 }
 
@@ -22,7 +23,8 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  font-family: "Lato", Arial, sans-serif;
+  font-family: var(--sans);
+  word-break: keep-all;
   color: var(--text);
   background: var(--bg);
   line-height: 1.65;
@@ -117,7 +119,7 @@ img { max-width: 100%; display: block; }
   background: rgba(22, 24, 29, 0.92);
   border: 1px solid #3a3d44;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
-  font-family: "Ubuntu Mono", "DejaVu Sans Mono", Consolas, monospace;
+  font-family: var(--mono);
   color: #d3d7cf;
 }
 .term-bar {
@@ -456,7 +458,7 @@ section[id] { scroll-margin-top: 64px; }
 .join { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
 .join-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 22px 26px 24px; }
 .join-card h3 { margin: 0 0 10px; color: var(--yellow); font-family: var(--mono); font-size: 1.25rem; }
-.join-card[lang="ko"] h3 { font-family: "Lato", sans-serif; font-size: 1.12rem; }
+.join-card[lang="ko"] h3 { font-family: var(--sans); font-size: 1.12rem; }
 .join-card ul { list-style: none; padding: 0; margin: 0 0 22px; }
 .join-card ul:last-child { margin-bottom: 0; }
 .join-card li { padding: 5px 0 5px 22px; position: relative; }
