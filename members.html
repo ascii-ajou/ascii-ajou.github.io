@@ -7,8 +7,10 @@
   <link rel="icon" href="assets/img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=67">
-  <script src="assets/js/main.js?v=67" defer></script>
+  <meta name="title-ko" content="구성원 | ASCII Lab">
+  <script>try{if(localStorage.getItem("lang")==="ko"){document.documentElement.classList.add("ko");document.documentElement.lang="ko"}}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=68">
+  <script src="assets/js/main.js?v=68" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -16,27 +18,28 @@
       <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="">ASCII Lab</a>
       <button class="nav-toggle" aria-label="Menu">&#9776;</button>
       <nav class="nav">
-        <a href="index.html">Home</a>
-        <a href="professor.html">PI</a>
-        <a href="members.html" class="active">Members</a>
-        <a href="research.html">Research</a>
-        <a href="publications.html">Publications</a>
-        <a href="conferences.html">Conferences</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="contact.html">Contact</a>
+        <a href="index.html"><span class="en">Home</span><span class="ko">홈</span></a>
+        <a href="professor.html"><span class="en">PI</span><span class="ko">교수</span></a>
+        <a href="members.html" class="active"><span class="en">Members</span><span class="ko">구성원</span></a>
+        <a href="research.html"><span class="en">Research</span><span class="ko">연구</span></a>
+        <a href="publications.html"><span class="en">Publications</span><span class="ko">논문</span></a>
+        <a href="conferences.html"><span class="en">Conferences</span><span class="ko">학회</span></a>
+        <a href="gallery.html"><span class="en">Gallery</span><span class="ko">갤러리</span></a>
+        <a href="contact.html"><span class="en">Contact</span><span class="ko">연락처</span></a>
       </nav>
+      <button class="lang-toggle" type="button" aria-label="Language: English / 한국어"><span class="lt-en">EN</span><span class="lt-ko">한</span></button>
     </div>
   </header>
 
   <div class="page-banner">
     <div class="container">
-      <h1>MEMBERS</h1>
+      <h1><span class="en">MEMBERS</span><span class="ko">구성원</span></h1>
     </div>
   </div>
 
   <section>
     <div class="container">
-      <h2 class="section-title">M.S. Students</h2>
+      <h2 class="section-title"><span class="en">M.S. Students</span><span class="ko">석사과정</span></h2>
       <div class="members">
         <div class="member">
           <img src="assets/img/kyungwoo-lee-wide.jpg" alt="Kyungwoo Lee">
@@ -56,7 +59,7 @@
         </div>
       </div>
 
-      <h2 class="section-title">Undergraduate Interns</h2>
+      <h2 class="section-title"><span class="en">Undergraduate Interns</span><span class="ko">학부 연구생</span></h2>
       <div class="members">
         <div class="member">
           <img src="assets/img/gayoung-kim.jpg" alt="Gayoung Kim">
@@ -120,18 +123,18 @@
 
   <section class="alt">
     <div class="container">
-      <h2 class="section-title">Alumni</h2>
-      <h3 class="alumni-level">Undergraduate</h3>
+      <h2 class="section-title"><span class="en">Alumni</span><span class="ko">졸업생</span></h2>
+      <h3 class="alumni-level"><span class="en">Undergraduate</span><span class="ko">학부</span></h3>
       <ul class="alumni-log">
-        <li><span class="when">2026-08</span><span class="who">Kyungwoo Lee</span><span class="what">B.S. &rarr; M.S. student, ASCII Lab</span></li>
-        <li><span class="when">2026-08</span><span class="who">Chanhwi Seok</span><span class="what">B.S. &rarr; M.S. student, ASCII Lab</span></li>
+        <li><span class="when">2026-08</span><span class="who">Kyungwoo Lee</span><span class="what"><span class="en">B.S. &rarr; M.S. student, ASCII Lab</span><span class="ko">학사 &rarr; ASCII 연구실 석사과정</span></span></li>
+        <li><span class="when">2026-08</span><span class="who">Chanhwi Seok</span><span class="what"><span class="en">B.S. &rarr; M.S. student, ASCII Lab</span><span class="ko">학사 &rarr; ASCII 연구실 석사과정</span></span></li>
       </ul>
     </div>
   </section>
 
   <footer class="site-footer">
     <div class="container">
-      <span>&copy; ASCII Lab, Department of Mobility Engineering, Ajou University</span>
+      <span>&copy; ASCII Lab, <span class="en">Department of Mobility Engineering, Ajou University</span><span class="ko">아주대학교 모빌리티공학과</span></span>
       <span><a href="mailto:hjkal@ajou.ac.kr">hjkal@ajou.ac.kr</a></span>
     </div>
   </footer>

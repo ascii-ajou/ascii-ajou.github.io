@@ -8,8 +8,10 @@
   <link rel="icon" href="assets/img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=67">
-  <script src="assets/js/main.js?v=67" defer></script>
+  <meta name="title-ko" content="ASCII Lab | 아주대학교">
+  <script>try{if(localStorage.getItem("lang")==="ko"){document.documentElement.classList.add("ko");document.documentElement.lang="ko"}}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=68">
+  <script src="assets/js/main.js?v=68" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -17,15 +19,16 @@
       <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="">ASCII Lab</a>
       <button class="nav-toggle" aria-label="Menu">&#9776;</button>
       <nav class="nav">
-        <a href="index.html" class="active">Home</a>
-        <a href="professor.html">PI</a>
-        <a href="members.html">Members</a>
-        <a href="research.html">Research</a>
-        <a href="publications.html">Publications</a>
-        <a href="conferences.html">Conferences</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="contact.html">Contact</a>
+        <a href="index.html" class="active"><span class="en">Home</span><span class="ko">홈</span></a>
+        <a href="professor.html"><span class="en">PI</span><span class="ko">교수</span></a>
+        <a href="members.html"><span class="en">Members</span><span class="ko">구성원</span></a>
+        <a href="research.html"><span class="en">Research</span><span class="ko">연구</span></a>
+        <a href="publications.html"><span class="en">Publications</span><span class="ko">논문</span></a>
+        <a href="conferences.html"><span class="en">Conferences</span><span class="ko">학회</span></a>
+        <a href="gallery.html"><span class="en">Gallery</span><span class="ko">갤러리</span></a>
+        <a href="contact.html"><span class="en">Contact</span><span class="ko">연락처</span></a>
       </nav>
+      <button class="lang-toggle" type="button" aria-label="Language: English / 한국어"><span class="lt-en">EN</span><span class="lt-ko">한</span></button>
     </div>
   </header>
 
@@ -46,7 +49,7 @@
  |     | ______| |_____  __|__ __|__</pre></h1>
         <p class="subtitle">Architectures, Systems, and Computing for Intelligence Innovations</p>
         <p class="prompt"><span class="u">ascii@ajou</span>:<span class="d">~</span>$ <span class="cmd">cat README.md</span></p>
-        <p class="readme">ASCII lab explores the future of intelligent computing across <span class="kw">architectures, systems, and applications</span>. We design processors and system architectures that perform computing efficiently. Our lab also creates methods that allow AI to work in real-world environments like embedded systems, even with limited resources. By combining hardware and software innovation, <span class="kw">we aim to build intelligent systems</span> that are both practical and powerful.</p>
+        <p class="readme"><span class="en">ASCII lab explores the future of intelligent computing across <span class="kw">architectures, systems, and applications</span>. We design processors and system architectures that perform computing efficiently. Our lab also creates methods that allow AI to work in real-world environments like embedded systems, even with limited resources. By combining hardware and software innovation, <span class="kw">we aim to build intelligent systems</span> that are both practical and powerful.</span><span class="ko">ASCII 연구실은 <span class="kw">아키텍처, 시스템, 애플리케이션</span> 전반에서 지능형 컴퓨팅의 미래를 탐구합니다. 연산을 효율적으로 수행하는 프로세서와 시스템 아키텍처를 설계하고, 임베디드 시스템처럼 자원이 제한된 실제 환경에서도 AI가 동작할 수 있는 방법을 연구합니다. 하드웨어와 소프트웨어 혁신을 결합하여 <span class="kw">실용적이면서도 강력한 지능형 시스템</span>을 만드는 것을 목표로 합니다.</span></p>
         <p class="prompt last"><span class="u">ascii@ajou</span>:<span class="d">~</span>$ <span class="cursor"></span></p>
       </div>
     </div>
@@ -55,12 +58,12 @@
   <section>
     <div class="container">
       <div class="recruit">
-        <p class="recruit-status"><span class="dot"></span>NOW RECRUITING</p>
-        <h3>Recruiting Researchers</h3>
-        <p>Undergraduate interns &amp; graduate students are welcome.</p>
+        <p class="recruit-status"><span class="dot"></span><span class="en">NOW RECRUITING</span><span class="ko">연구원 모집 중</span></p>
+        <h3><span class="en">Recruiting Researchers</span><span class="ko">함께할 연구원을 찾습니다</span></h3>
+        <p><span class="en">Undergraduate interns &amp; graduate students are welcome.</span><span class="ko">학부 연구생과 대학원생 모두 환영합니다.</span></p>
         <div class="recruit-actions">
           <a class="btn-solid" href="mailto:hjkal@ajou.ac.kr">&#9993; hjkal@ajou.ac.kr</a>
-          <a class="btn-line" href="contact.html#join">Who we're looking for &amp; what we offer &rarr;</a>
+          <a class="btn-line" href="contact.html#join"><span class="en">Who we're looking for &amp; what we offer &rarr;</span><span class="ko">모집 대상 및 지원 내용 &rarr;</span></a>
         </div>
       </div>
     </div>
@@ -68,46 +71,46 @@
 
   <section class="alt">
     <div class="container">
-      <h2 class="section-title">News</h2>
+      <h2 class="section-title"><span class="en">News</span><span class="ko">소식</span></h2>
       <ul class="news">
-        <li><span class="date">Dec. 2026</span><span><a class="news-icon" href="members.html" title="Members" aria-label="Members">🎉</a> New Members: Suyeon Lim and Minseo Jeon have joined our lab as undergraduate research interns</span></li>
-        <li><span class="date">Oct. 13–16, 2026</span><span><a class="news-icon" href="gallery-kes-2026.html" title="Photos" aria-label="Photos">🖥️</a> Exhibition: We participated in the Korea Electronics Show (KES 2026) and exhibited our lightweight AI models</span></li>
-        <li><span class="date">Oct. 2026</span><span><a class="news-icon" href="publications.html#patents" title="Patents" aria-label="Patents">📝</a> Patent Filed: Our US patent application "Processing-in-memory device for low-precision inference, system including same, and operating method thereof" has been filed (Jaehyun Ahn, Kyungwoo Lee, Sangjin Lee, Gayoung Kim, and Hongju Kal)</span></li>
-        <li><span class="date">Sep. 1, 2026</span><span><a class="news-icon" href="members.html" title="Members" aria-label="Members">🎉</a> New Members: Chanhwi Seok and Kyungwoo Lee have joined our lab as graduate students</span></li>
-        <li><span class="date">Aug. 22, 2026</span><span><a class="news-icon" href="gallery-graduation-2026.html" title="Photos" aria-label="Photos">🎓</a> Graduation: Kyungwoo Lee and Chanhwi Seok, our undergraduate research interns, received their bachelor's degrees</span></li>
-        <li><span class="date">Jul. 2026</span><span><a class="news-icon" href="https://doi.org/10.1109/LCA.2026.3727232" target="_blank" rel="noopener" title="Paper" aria-label="Paper">📄</a> Our paper "An Autonomous Hazard-Resolving MAC Unit with Conditional Reduction for DRAM-PIM," with Hongju Kal as the corresponding author, has been published in IEEE Computer Architecture Letters (CAL)</span></li>
-        <li><span class="date">Jul. 2026</span><span><a class="news-icon" href="publications.html#patents" title="Patents" aria-label="Patents">📝</a> Patent Filed: Our Korean patent application "Processing-in-memory device for low-precision inference, system including same, and operating method thereof" has been filed (Jaehyun Ahn, Kyungwoo Lee, Sangjin Lee, Gayoung Kim, and Hongju Kal)</span></li>
-        <li><span class="date">Jun. 27–Jul. 8, 2026</span><span><a class="news-icon" href="gallery-umich-2026.html" title="Photos" aria-label="Photos">✈️</a> Summer Program: Hongju Kal and undergraduate students attended a summer short-term program at the University of Michigan, Ann Arbor</span></li>
-        <li><span class="date">Mar. 1, 2026</span><span><a class="news-icon" href="members.html" title="Members" aria-label="Members">🎉</a> New Members: Sangjun Jung, Siwon Kwon, and Chanhwi Seok have joined our lab as undergraduate research interns</span></li>
-        <li><span class="date">Jan. 1, 2026</span><span><a class="news-icon" href="members.html" title="Members" aria-label="Members">🎉</a> New Members: Gayoung Kim, Jaehyun Ahn, Kyungwoo Lee, and Sangjin Lee have joined our lab as undergraduate research interns</span></li>
-        <li><span class="date">Sep. 1, 2025</span><span>🚀 ASCII Lab Opens Its Doors</span></li>
+        <li><span class="date">Dec. 2026</span><span><a class="news-icon" href="members.html" title="Members" aria-label="Members">🎉</a><span class="en"> New Members: Suyeon Lim and Minseo Jeon have joined our lab as undergraduate research interns</span><span class="ko"> 신규 구성원: Suyeon Lim, Minseo Jeon 학생이 학부 연구생으로 합류했습니다</span></span></li>
+        <li><span class="date">Oct. 13–16, 2026</span><span><a class="news-icon" href="gallery-kes-2026.html" title="Photos" aria-label="Photos">🖥️</a><span class="en"> Exhibition: We participated in the Korea Electronics Show (KES 2026) and exhibited our lightweight AI models</span><span class="ko"> 전시: 한국전자전(KES 2026)에 참가하여 경량 AI 모델을 전시했습니다</span></span></li>
+        <li><span class="date">Oct. 2026</span><span><a class="news-icon" href="publications.html#patents" title="Patents" aria-label="Patents">📝</a><span class="en"> Patent Filed: Our US patent application "Processing-in-memory device for low-precision inference, system including same, and operating method thereof" has been filed (Jaehyun Ahn, Kyungwoo Lee, Sangjin Lee, Gayoung Kim, and Hongju Kal)</span><span class="ko"> 특허 출원: 미국 특허 "Processing-in-memory device for low-precision inference, system including same, and operating method thereof"를 출원했습니다 (Jaehyun Ahn, Kyungwoo Lee, Sangjin Lee, Gayoung Kim, Hongju Kal)</span></span></li>
+        <li><span class="date">Sep. 1, 2026</span><span><a class="news-icon" href="members.html" title="Members" aria-label="Members">🎉</a><span class="en"> New Members: Chanhwi Seok and Kyungwoo Lee have joined our lab as graduate students</span><span class="ko"> 신규 구성원: Chanhwi Seok, Kyungwoo Lee 학생이 대학원생으로 합류했습니다</span></span></li>
+        <li><span class="date">Aug. 22, 2026</span><span><a class="news-icon" href="gallery-graduation-2026.html" title="Photos" aria-label="Photos">🎓</a><span class="en"> Graduation: Kyungwoo Lee and Chanhwi Seok, our undergraduate research interns, received their bachelor's degrees</span><span class="ko"> 졸업: 학부 연구생 Kyungwoo Lee, Chanhwi Seok 학생이 학사 학위를 받았습니다</span></span></li>
+        <li><span class="date">Jul. 2026</span><span><a class="news-icon" href="https://doi.org/10.1109/LCA.2026.3727232" target="_blank" rel="noopener" title="Paper" aria-label="Paper">📄</a><span class="en"> Our paper "An Autonomous Hazard-Resolving MAC Unit with Conditional Reduction for DRAM-PIM," with Hongju Kal as the corresponding author, has been published in IEEE Computer Architecture Letters (CAL)</span><span class="ko"> 갈홍주 교수가 교신저자로 참여한 논문 "An Autonomous Hazard-Resolving MAC Unit with Conditional Reduction for DRAM-PIM"이 IEEE Computer Architecture Letters(CAL)에 게재되었습니다</span></span></li>
+        <li><span class="date">Jul. 2026</span><span><a class="news-icon" href="publications.html#patents" title="Patents" aria-label="Patents">📝</a><span class="en"> Patent Filed: Our Korean patent application "Processing-in-memory device for low-precision inference, system including same, and operating method thereof" has been filed (Jaehyun Ahn, Kyungwoo Lee, Sangjin Lee, Gayoung Kim, and Hongju Kal)</span><span class="ko"> 특허 출원: 국내 특허 "저정밀도 추론을 위한 프로세싱-인-메모리 장치, 이를 포함하는 시스템, 및 그 동작 방법"을 출원했습니다 (안재현, 이경우, 이상진, 김가영, 갈홍주)</span></span></li>
+        <li><span class="date">Jun. 27–Jul. 8, 2026</span><span><a class="news-icon" href="gallery-umich-2026.html" title="Photos" aria-label="Photos">✈️</a><span class="en"> Summer Program: Hongju Kal and undergraduate students attended a summer short-term program at the University of Michigan, Ann Arbor</span><span class="ko"> 하계 프로그램: 갈홍주 교수와 학부생들이 미시간대학교 앤아버 캠퍼스의 하계 단기 프로그램에 참가했습니다</span></span></li>
+        <li><span class="date">Mar. 1, 2026</span><span><a class="news-icon" href="members.html" title="Members" aria-label="Members">🎉</a><span class="en"> New Members: Sangjun Jung, Siwon Kwon, and Chanhwi Seok have joined our lab as undergraduate research interns</span><span class="ko"> 신규 구성원: Sangjun Jung, Siwon Kwon, Chanhwi Seok 학생이 학부 연구생으로 합류했습니다</span></span></li>
+        <li><span class="date">Jan. 1, 2026</span><span><a class="news-icon" href="members.html" title="Members" aria-label="Members">🎉</a><span class="en"> New Members: Gayoung Kim, Jaehyun Ahn, Kyungwoo Lee, and Sangjin Lee have joined our lab as undergraduate research interns</span><span class="ko"> 신규 구성원: Gayoung Kim, Jaehyun Ahn, Kyungwoo Lee, Sangjin Lee 학생이 학부 연구생으로 합류했습니다</span></span></li>
+        <li><span class="date">Sep. 1, 2025</span><span><span class="en">🚀 ASCII Lab Opens Its Doors</span><span class="ko">🚀 ASCII 연구실 개소</span></span></li>
       </ul>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <h2 class="section-title">Research Interests</h2>
+      <h2 class="section-title"><span class="en">Research Interests</span><span class="ko">연구 분야</span></h2>
       <div class="cards">
         <div class="card">
           <img src="assets/img/ri-architecture.jpg" alt="Processor chip">
           <div class="body">
-            <h3>Computer Architectures</h3>
-            <p>We cover CPU, GPU, accelerators, and memory architecture. Our work explores these components for future computing demands.</p>
+            <h3><span class="en">Computer Architectures</span><span class="ko">컴퓨터 아키텍처</span></h3>
+            <p><span class="en">We cover CPU, GPU, accelerators, and memory architecture. Our work explores these components for future computing demands.</span><span class="ko">CPU, GPU, 가속기, 메모리 아키텍처를 연구하며, 미래 컴퓨팅 수요에 맞는 구성 요소를 탐구합니다.</span></p>
           </div>
         </div>
         <div class="card">
           <img src="assets/img/ri-embedded.jpg" alt="Embedded robot platform">
           <div class="body">
-            <h3>Embedded Systems</h3>
-            <p>This research involves software acceleration on embedded boards, with a focus on developing AI or robotics frameworks.</p>
+            <h3><span class="en">Embedded Systems</span><span class="ko">임베디드 시스템</span></h3>
+            <p><span class="en">This research involves software acceleration on embedded boards, with a focus on developing AI or robotics frameworks.</span><span class="ko">임베디드 보드에서의 소프트웨어 가속을 연구하며, 특히 AI 및 로보틱스 프레임워크 개발에 집중합니다.</span></p>
           </div>
         </div>
         <div class="card">
           <img src="assets/img/ri-intelligence.jpg" alt="Intelligence computing">
           <div class="body">
-            <h3>Intelligence Computing</h3>
-            <p>We develop system software based on a deep understanding of applications, bridging the gap between hardware and intelligent systems.</p>
+            <h3><span class="en">Intelligence Computing</span><span class="ko">지능형 컴퓨팅</span></h3>
+            <p><span class="en">We develop system software based on a deep understanding of applications, bridging the gap between hardware and intelligent systems.</span><span class="ko">애플리케이션에 대한 깊은 이해를 바탕으로 시스템 소프트웨어를 개발하여, 하드웨어와 지능형 시스템 사이의 간극을 잇습니다.</span></p>
           </div>
         </div>
       </div>
@@ -117,62 +120,62 @@
   <!-- STATS:START -->
   <section class="alt">
     <div class="container">
-      <h2 class="section-title">Research Impact</h2>
+      <h2 class="section-title"><span class="en">Research Impact</span><span class="ko">연구 성과</span></h2>
       <div class="impact" data-animate>
         <div class="stats-wrap">
-          <div class="stats stats-main"><span class="row-lbl">Total</span>
-            <div class="stat"><span class="lbl">Citations</span><span class="num" data-count="159">159</span></div>
-            <div class="stat"><span class="lbl">Papers</span><span class="num" data-count="14">14</span></div>
-            <div class="stat"><span class="lbl">Patents</span><span class="num" data-count="6">6</span></div>
+          <div class="stats stats-main"><span class="row-lbl"><span class="en">Total</span><span class="ko">전체</span></span>
+            <div class="stat"><span class="lbl"><span class="en">Citations</span><span class="ko">인용</span></span><span class="num" data-count="159">159</span></div>
+            <div class="stat"><span class="lbl"><span class="en">Papers</span><span class="ko">논문</span></span><span class="num" data-count="14">14</span></div>
+            <div class="stat"><span class="lbl"><span class="en">Patents</span><span class="ko">특허</span></span><span class="num" data-count="6">6</span></div>
           </div>
           <div class="stats-group">
-          <div class="stats stats-sub"><span class="row-lbl">Conference</span>
+          <div class="stats stats-sub"><span class="row-lbl"><span class="en">Conference</span><span class="ko">학술대회</span></span>
             <div class="stat"><span class="lbl">BK21+</span><span class="num" data-count="4">4</span></div>
             <div class="stat"><span class="lbl">KIISE</span><span class="num" data-count="4">4</span></div>
-            <div class="stat"><span class="lbl">Others</span><span class="num" data-count="4">4</span></div>
+            <div class="stat"><span class="lbl"><span class="en">Others</span><span class="ko">기타</span></span><span class="num" data-count="4">4</span></div>
           </div>
-          <div class="stats stats-sub"><span class="row-lbl">Journal</span>
+          <div class="stats stats-sub"><span class="row-lbl"><span class="en">Journal</span><span class="ko">저널</span></span>
             <div class="stat"><span class="lbl">SCIE</span><span class="num" data-count="4">4</span></div>
             <div class="stat"><span class="lbl">KCI</span><span class="num" data-count="2">2</span></div>
-            <div class="stat"><span class="lbl">Others</span><span class="num" data-count="0">0</span></div>
+            <div class="stat"><span class="lbl"><span class="en">Others</span><span class="ko">기타</span></span><span class="num" data-count="0">0</span></div>
           </div>
           </div>
         </div>
         <figure class="cite-chart">
-          <figcaption>Citations per year</figcaption>
+          <figcaption><span class="en">Citations per year</span><span class="ko">연도별 인용 수</span></figcaption>
           <ol class="bars">
-          <li class="bar" style="--h:4%" tabindex="0" aria-label="2018: 2 citations" data-tip="2018: 2 citations"><span class="b"></span><span class="y">&rsquo;18</span></li>
-          <li class="bar" style="--h:2%" tabindex="0" aria-label="2019: 1 citation" data-tip="2019: 1 citation"><span class="b"></span><span class="y">&rsquo;19</span></li>
-          <li class="bar" style="--h:0%" tabindex="0" aria-label="2020: 0 citations" data-tip="2020: 0 citations"><span class="b"></span><span class="y">&rsquo;20</span></li>
-          <li class="bar" style="--h:0%" tabindex="0" aria-label="2021: 0 citations" data-tip="2021: 0 citations"><span class="b"></span><span class="y">&rsquo;21</span></li>
-          <li class="bar" style="--h:11%" tabindex="0" aria-label="2022: 6 citations" data-tip="2022: 6 citations"><span class="b"></span><span class="y">&rsquo;22</span></li>
-          <li class="bar" style="--h:37%" tabindex="0" aria-label="2023: 20 citations" data-tip="2023: 20 citations"><span class="b"></span><span class="y">&rsquo;23</span></li>
-          <li class="bar" style="--h:59%" tabindex="0" aria-label="2024: 32 citations" data-tip="2024: 32 citations"><span class="b"></span><span class="y">&rsquo;24</span></li>
-          <li class="bar" style="--h:100%" tabindex="0" aria-label="2025: 54 citations" data-tip="2025: 54 citations"><span class="v">54</span><span class="b"></span><span class="y">&rsquo;25</span></li>
-          <li class="bar ytd" style="--h:81%" tabindex="0" aria-label="2026: 44 citations (so far)" data-tip="2026: 44 citations (so far)"><span class="b"></span><span class="y">&rsquo;26</span></li>
+          <li class="bar" style="--h:4%" tabindex="0" aria-label="2018: 2 citations" data-tip="2018: 2 citations" data-tip-ko="2018년: 인용 2회"><span class="b"></span><span class="y">&rsquo;18</span></li>
+          <li class="bar" style="--h:2%" tabindex="0" aria-label="2019: 1 citation" data-tip="2019: 1 citation" data-tip-ko="2019년: 인용 1회"><span class="b"></span><span class="y">&rsquo;19</span></li>
+          <li class="bar" style="--h:0%" tabindex="0" aria-label="2020: 0 citations" data-tip="2020: 0 citations" data-tip-ko="2020년: 인용 0회"><span class="b"></span><span class="y">&rsquo;20</span></li>
+          <li class="bar" style="--h:0%" tabindex="0" aria-label="2021: 0 citations" data-tip="2021: 0 citations" data-tip-ko="2021년: 인용 0회"><span class="b"></span><span class="y">&rsquo;21</span></li>
+          <li class="bar" style="--h:11%" tabindex="0" aria-label="2022: 6 citations" data-tip="2022: 6 citations" data-tip-ko="2022년: 인용 6회"><span class="b"></span><span class="y">&rsquo;22</span></li>
+          <li class="bar" style="--h:37%" tabindex="0" aria-label="2023: 20 citations" data-tip="2023: 20 citations" data-tip-ko="2023년: 인용 20회"><span class="b"></span><span class="y">&rsquo;23</span></li>
+          <li class="bar" style="--h:59%" tabindex="0" aria-label="2024: 32 citations" data-tip="2024: 32 citations" data-tip-ko="2024년: 인용 32회"><span class="b"></span><span class="y">&rsquo;24</span></li>
+          <li class="bar" style="--h:100%" tabindex="0" aria-label="2025: 54 citations" data-tip="2025: 54 citations" data-tip-ko="2025년: 인용 54회"><span class="v">54</span><span class="b"></span><span class="y">&rsquo;25</span></li>
+          <li class="bar ytd" style="--h:81%" tabindex="0" aria-label="2026: 44 citations (so far)" data-tip="2026: 44 citations (so far)" data-tip-ko="2026년: 인용 44회 (현재까지)"><span class="b"></span><span class="y">&rsquo;26</span></li>
           </ol>
         </figure>
       </div>
       <div class="keywords" data-animate>
-        <h3>Research Keywords <span>papers per topic</span></h3>
+        <h3><span class="en">Research Keywords</span><span class="ko">연구 키워드</span> <span class="sub"><span class="en">papers per topic</span><span class="ko">주제별 논문 수</span></span></h3>
         <ul>
-          <li style="--w:100%"><span class="k">Processing-in-Memory</span><span class="c" data-count="8">8</span></li>
-          <li style="--w:75%"><span class="k">AI / DNN Acceleration</span><span class="c" data-count="6">6</span></li>
-          <li style="--w:75%"><span class="k">Memory &amp; Cache Systems</span><span class="c" data-count="6">6</span></li>
-          <li style="--w:62%"><span class="k">Processors (CPU/GPU/NPU)</span><span class="c" data-count="5">5</span></li>
-          <li style="--w:50%"><span class="k">Heterogeneous Computing</span><span class="c" data-count="4">4</span></li>
-          <li style="--w:38%"><span class="k">Scheduling &amp; Serving</span><span class="c" data-count="3">3</span></li>
+          <li style="--w:100%"><span class="k"><span class="en">Processing-in-Memory</span><span class="ko">프로세싱 인 메모리</span></span><span class="c" data-count="8">8</span></li>
+          <li style="--w:75%"><span class="k"><span class="en">AI / DNN Acceleration</span><span class="ko">AI / DNN 가속</span></span><span class="c" data-count="6">6</span></li>
+          <li style="--w:75%"><span class="k"><span class="en">Memory &amp; Cache Systems</span><span class="ko">메모리 및 캐시 시스템</span></span><span class="c" data-count="6">6</span></li>
+          <li style="--w:62%"><span class="k"><span class="en">Processors (CPU/GPU/NPU)</span><span class="ko">프로세서 (CPU/GPU/NPU)</span></span><span class="c" data-count="5">5</span></li>
+          <li style="--w:50%"><span class="k"><span class="en">Heterogeneous Computing</span><span class="ko">이종 컴퓨팅</span></span><span class="c" data-count="4">4</span></li>
+          <li style="--w:38%"><span class="k"><span class="en">Scheduling &amp; Serving</span><span class="ko">스케줄링 및 서빙</span></span><span class="c" data-count="3">3</span></li>
         </ul>
       </div>
-      <p class="note">Citation metrics from <a href="https://scholar.google.com/citations?user=mmae918AAAAJ" target="_blank" rel="noopener">Google Scholar</a>. Paper, patent and keyword counts from <a href="publications.html">Publications</a>.</p>
+      <p class="note"><span class="en">Citation metrics from <a href="https://scholar.google.com/citations?user=mmae918AAAAJ" target="_blank" rel="noopener">Google Scholar</a>. Paper, patent and keyword counts from <a href="publications.html">Publications</a>.</span><span class="ko">인용 지표는 <a href="https://scholar.google.com/citations?user=mmae918AAAAJ" target="_blank" rel="noopener">Google Scholar</a>, 논문·특허·키워드 수는 <a href="publications.html">논문</a> 페이지 기준입니다.</span></p>
     </div>
   </section>
   <!-- STATS:END -->
 
   <section>
     <div class="container">
-      <h2 class="section-title">Selected Publications</h2>
-      <p class="note">* First author, ** Corresponding author</p>
+      <h2 class="section-title"><span class="en">Selected Publications</span><span class="ko">대표 논문</span></h2>
+      <p class="note"><span class="en">* First author, ** Corresponding author</span><span class="ko">* 제1저자, ** 교신저자</span></p>
       <ul class="pubs selected">
         <li><span class="venue">CAL'26</span><span class="tag sci">SCIE Q3</span>Wontak Han*, Taeyang Jeong, Yoonah Paik, Byeongho Kim, Jaewan Choi, Sukhan Lee, <span class="me">Hongju Kal</span>**, and Kyomin Sohn, <span class="title">"An Autonomous Hazard-Resolving MAC Unit with Conditional Reduction for DRAM-PIM"</span> <a class="paper-link" href="https://doi.org/10.1109/LCA.2026.3727232" target="_blank" rel="noopener" title="Paper" aria-label="Paper">📄</a></li>
         <li><span class="venue">ISCA'25</span><span class="tag bk">BK21+ IF4</span><span class="tag kiise">KIISE S</span>Jaewon Kwon*, Yongju Lee*, Jiwan Kim, Enhyeok Jang, <span class="me">Hongju Kal</span>, and Won Woo Ro**, <span class="title">"Garibaldi: A Pairwise Instruction-Data Management Scheme for Enhancing Shared Last-Level Cache Performance in Server Workloads"</span> <a class="paper-link" href="https://dl.acm.org/doi/10.1145/3695053.3731029" target="_blank" rel="noopener" title="Paper" aria-label="Paper">📄</a></li>
@@ -183,13 +186,13 @@
         <li><span class="venue">ISCA'21</span><span class="tag bk">BK21+ IF4</span><span class="tag kiise">KIISE S</span><span class="me">Hongju Kal</span>*, Seokmin Lee, Gun Ko, and Won Woo Ro**, <span class="title">"SPACE: Locality-Aware Processing in Heterogeneous Memory for Personalized Recommendations"</span> <a class="paper-link" href="https://dl.acm.org/doi/10.1109/ISCA52012.2021.00059" target="_blank" rel="noopener" title="Paper" aria-label="Paper">📄</a></li>
         <li><span class="venue">Access'21</span><span class="tag sci">SCIE Q2</span>Won Jeon*, Jiwon Lee, Dongseok Kang, <span class="me">Hongju Kal</span>, and Won Woo Ro**, <span class="title">"PIMCaffe: Functional Evaluation of a Machine Learning Framework for In-Memory Neural Processing Unit"</span> <a class="paper-link" href="https://ieeexplore.ieee.org/document/9469808" target="_blank" rel="noopener" title="Paper" aria-label="Paper">📄</a></li>
       </ul>
-      <a class="more-btn" href="publications.html">See all publications &rarr;</a>
+      <a class="more-btn" href="publications.html"><span class="en">See all publications &rarr;</span><span class="ko">전체 논문 보기 &rarr;</span></a>
     </div>
   </section>
 
   <footer class="site-footer">
     <div class="container">
-      <span>&copy; ASCII Lab, Department of Mobility Engineering, Ajou University</span>
+      <span>&copy; ASCII Lab, <span class="en">Department of Mobility Engineering, Ajou University</span><span class="ko">아주대학교 모빌리티공학과</span></span>
       <span><a href="mailto:hjkal@ajou.ac.kr">hjkal@ajou.ac.kr</a></span>
     </div>
   </footer>

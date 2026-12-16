@@ -305,7 +305,7 @@ section[id] { scroll-margin-top: 64px; }
 
 .keywords { margin-top: 28px; }
 .keywords h3 { margin: 0 0 12px; font-size: 1rem; color: var(--text); }
-.keywords h3 span { margin-left: 8px; font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+.keywords h3 .sub { margin-left: 8px; font-size: 0.85rem; font-weight: 400; color: var(--muted); }
 .keywords ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 24px; }
 @media (max-width: 640px) { .keywords ul { grid-template-columns: 1fr; } }
 .keywords li { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 7px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); overflow: hidden; }
@@ -608,3 +608,20 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
   .conf-table td.conf-rate { display: inline-block; width: auto; margin-right: 14px; text-align: left; }
   .conf-table td.conf-rate::before { content: attr(data-label) " "; color: var(--muted); font-weight: 400; }
 }
+
+/* ---------- Language (English / Korean) ---------- */
+html:not(.ko) .ko, html.ko .en { display: none !important; }
+html.ko body { word-break: keep-all; }
+.nav { margin-left: auto; }
+.lang-toggle {
+  display: inline-flex; margin-left: 12px; padding: 0; overflow: hidden; cursor: pointer;
+  background: none; border: 1px solid var(--line); border-radius: 4px; font-family: var(--mono); font-size: 0.85rem;
+}
+.lang-toggle span { padding: 3px 8px; color: var(--muted); }
+.lang-toggle:hover { border-color: var(--muted); }
+html:not(.ko) .lang-toggle .lt-en, html.ko .lang-toggle .lt-ko { background: var(--green); color: var(--bg); font-weight: 700; }
+@media (max-width: 760px) {
+  .lang-toggle { margin-left: auto; margin-right: 10px; order: 1; }
+  .nav-toggle { order: 2; }
+}
+html.ko .bars .bar:hover::after, html.ko .bars .bar:focus::after { content: attr(data-tip-ko); }

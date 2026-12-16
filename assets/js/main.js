@@ -1,5 +1,20 @@
 // Mobile navigation toggle
 document.addEventListener("DOMContentLoaded", function () {
+  // Language: English (default) / Korean. Content carries <span class="en">/<span class="ko"> pairs;
+  // the "ko" class on <html> (set before paint by the inline head script) picks which one shows.
+  var root = document.documentElement;
+  var titleEn = document.title, titleKo = (document.querySelector('meta[name="title-ko"]') || {}).content;
+  var setLang = function (ko) {
+    root.classList.toggle("ko", ko);
+    root.lang = ko ? "ko" : "en";
+    if (titleKo) document.title = ko ? titleKo : titleEn;
+    try { localStorage.setItem("lang", ko ? "ko" : "en"); } catch (e) {}
+  };
+  if (root.classList.contains("ko") && titleKo) document.title = titleKo;
+  var langBtn = document.querySelector(".lang-toggle");
+  if (langBtn) langBtn.addEventListener("click", function () { setLang(!root.classList.contains("ko")); });
+  var L = function (en, ko) { return '<span class="en">' + en + '</span><span class="ko">' + ko + '</span>'; };
+
   var btn = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".nav");
   if (btn && nav) {
@@ -14,10 +29,11 @@ document.addEventListener("DOMContentLoaded", function () {
     news.classList.add("collapsed");
     var more = document.createElement("button");
     more.className = "news-toggle";
-    more.textContent = "Show more";
+    var MORE = L("Show more", "더 보기"), LESS = L("Show less", "접기");
+    more.innerHTML = MORE;
     more.addEventListener("click", function () {
       var collapsed = news.classList.toggle("collapsed");
-      more.textContent = collapsed ? "Show more" : "Show less";
+      more.innerHTML = collapsed ? MORE : LESS;
     });
     news.after(more);
   }
@@ -25,14 +41,14 @@ document.addEventListener("DOMContentLoaded", function () {
   // Gallery: each year can fold behind a "Show N events" button; the latest year starts open
   document.querySelectorAll(".gallery-fold").forEach(function (g, idx) {
     var n = g.children.length;
-    var label = "Show " + n + (n === 1 ? " event" : " events");
+    var label = L("Show " + n + (n === 1 ? " event" : " events"), "행사 " + n + "개 보기"), less = L("Show less", "접기");
     if (idx > 0) g.classList.add("collapsed");
     var btn = document.createElement("button");
     btn.className = "news-toggle gallery-fold-toggle";
-    btn.textContent = idx > 0 ? label : "Show less";
+    btn.innerHTML = idx > 0 ? label : less;
     btn.addEventListener("click", function () {
       var collapsed = g.classList.toggle("collapsed");
-      btn.textContent = collapsed ? label : "Show less";
+      btn.innerHTML = collapsed ? label : less;
     });
     g.after(btn);
   });
@@ -87,7 +103,12 @@ document.addEventListener("DOMContentLoaded", function () {
     // Keep README markup (highlighted keywords): type through its text nodes in order
     var walker = document.createTreeWalker(readme, NodeFilter.SHOW_TEXT);
     var nodes = [];
-    while (walker.nextNode()) nodes.push({ node: walker.currentNode, text: walker.currentNode.nodeValue });
+    // Only the language on screen is typed; the hidden one keeps its text
+    var hiddenLang = root.classList.contains("ko") ? ".en" : ".ko";
+    while (walker.nextNode()) {
+      if (walker.currentNode.parentElement.closest(hiddenLang)) continue;
+      nodes.push({ node: walker.currentNode, text: walker.currentNode.nodeValue });
+    }
     var clearReadme = function () { nodes.forEach(function (n) { n.node.nodeValue = ""; }); };
     var fillReadme = function () { nodes.forEach(function (n) { n.node.nodeValue = n.text; }); };
 
@@ -187,7 +208,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     confTable.querySelectorAll(".conf-dday[data-utc]").forEach(function (el) {
       var t = Date.parse(el.dataset.utc), left = t - now;
-      if (left < 0) { el.textContent = "passed"; el.classList.add("past"); return; }
+      if (left < 0) { el.innerHTML = L("passed", "마감"); el.classList.add("past"); return; }
       var days = Math.floor(left / DAY);
       el.textContent = days === 0 ? "D-day" : "D-" + days;
       if (days <= 14) el.classList.add("soon");
@@ -219,7 +240,8 @@ document.addEventListener("DOMContentLoaded", function () {
       ht.appendChild(grid());
       for (var i = 0; i < NM; i++) {
         var d = new Date(Date.UTC(y0, m0 + i, 1)), mi = d.getUTCMonth();
-        var lab = el("div", "cal-month", MON[mi]);
+        var lab = el("div", "cal-month");
+        lab.innerHTML = L(MON[mi], (mi + 1) + "월");
         if (i === 0 || mi === 0) lab.appendChild(el("span", "cal-year", " " + String(d.getUTCFullYear()).slice(2)));
         lab.style.left = pct(d.getTime()); lab.style.width = (100 / NM) + "%";
         ht.appendChild(lab);
@@ -265,12 +287,12 @@ document.addEventListener("DOMContentLoaded", function () {
         row.appendChild(tr); body.appendChild(row);
       });
       var line = el("div", "cal-today"); line.style.left = "calc(var(--cal-label) + (100% - var(--cal-label)) * " + ((now - t0) / (t1 - t0)).toFixed(4) + ")";
-      line.appendChild(el("span", null, "Today"));
+      var tl = el("span"); tl.innerHTML = L("Today", "오늘"); line.appendChild(tl);
       body.appendChild(line);
       calBox.appendChild(body);
       var lg = el("div", "cal-legend");
-      lg.innerHTML = '<span><i class="cal-dl"></i>Deadline</span><span><i class="cal-dl expected"></i>Expected deadline</span>' +
-        '<span><i class="cal-abs"></i>Abstract</span><span><i class="cal-conf"></i>Conference</span><span><i class="cal-conf expected"></i>Expected conference</span>';
+      lg.innerHTML = '<span><i class="cal-dl"></i>' + L("Deadline", "제출 마감") + '</span><span><i class="cal-dl expected"></i>' + L("Expected deadline", "예상 마감") + '</span>' +
+        '<span><i class="cal-abs"></i>' + L("Abstract", "초록 마감") + '</span><span><i class="cal-conf"></i>' + L("Conference", "학회 기간") + '</span><span><i class="cal-conf expected"></i>' + L("Expected conference", "예상 학회 기간") + '</span>';
       calBox.after(lg);
     }
 

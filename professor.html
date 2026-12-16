@@ -7,8 +7,10 @@
   <link rel="icon" href="assets/img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=67">
-  <script src="assets/js/main.js?v=67" defer></script>
+  <meta name="title-ko" content="지도교수 | ASCII Lab">
+  <script>try{if(localStorage.getItem("lang")==="ko"){document.documentElement.classList.add("ko");document.documentElement.lang="ko"}}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=68">
+  <script src="assets/js/main.js?v=68" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -16,21 +18,22 @@
       <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="">ASCII Lab</a>
       <button class="nav-toggle" aria-label="Menu">&#9776;</button>
       <nav class="nav">
-        <a href="index.html">Home</a>
-        <a href="professor.html" class="active">PI</a>
-        <a href="members.html">Members</a>
-        <a href="research.html">Research</a>
-        <a href="publications.html">Publications</a>
-        <a href="conferences.html">Conferences</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="contact.html">Contact</a>
+        <a href="index.html"><span class="en">Home</span><span class="ko">홈</span></a>
+        <a href="professor.html" class="active"><span class="en">PI</span><span class="ko">교수</span></a>
+        <a href="members.html"><span class="en">Members</span><span class="ko">구성원</span></a>
+        <a href="research.html"><span class="en">Research</span><span class="ko">연구</span></a>
+        <a href="publications.html"><span class="en">Publications</span><span class="ko">논문</span></a>
+        <a href="conferences.html"><span class="en">Conferences</span><span class="ko">학회</span></a>
+        <a href="gallery.html"><span class="en">Gallery</span><span class="ko">갤러리</span></a>
+        <a href="contact.html"><span class="en">Contact</span><span class="ko">연락처</span></a>
       </nav>
+      <button class="lang-toggle" type="button" aria-label="Language: English / 한국어"><span class="lt-en">EN</span><span class="lt-ko">한</span></button>
     </div>
   </header>
 
   <div class="page-banner">
     <div class="container">
-      <h1>PI</h1>
+      <h1><span class="en">PI</span><span class="ko">지도교수</span></h1>
     </div>
   </div>
 
@@ -38,11 +41,11 @@
     <div class="container profile">
       <img class="photo" src="assets/img/hongju-kal.jpg" alt="Hongju Kal">
       <div>
-        <h2>Ph.D. Hongju Kal</h2>
+        <h2><span class="en">Ph.D. Hongju Kal</span><span class="ko">갈홍주 교수</span></h2>
         <ul class="contact-list">
-          <li><strong>Mailing Address</strong>World cup-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Korea</li>
-          <li><strong>Tel</strong>82-31-219-3028</li>
-          <li><strong>E-mail</strong><a href="mailto:hjkal@ajou.ac.kr">hjkal@ajou.ac.kr</a></li>
+          <li><strong><span class="en">Mailing Address</span><span class="ko">주소</span></strong><span class="en">World cup-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Korea</span><span class="ko">경기도 수원시 영통구 월드컵로</span></li>
+          <li><strong><span class="en">Tel</span><span class="ko">전화</span></strong>82-31-219-3028</li>
+          <li><strong><span class="en">E-mail</span><span class="ko">이메일</span></strong><a href="mailto:hjkal@ajou.ac.kr">hjkal@ajou.ac.kr</a></li>
         </ul>
         <div class="social">
           <a href="https://scholar.google.com/citations?hl=ko&amp;user=mmae918AAAAJ" title="Google Scholar"><img src="assets/img/icon-scholar.png" alt="Google Scholar"></a>
@@ -54,75 +57,75 @@
 
   <section class="alt">
     <div class="container">
-      <h2 class="section-title">Education</h2>
+      <h2 class="section-title"><span class="en">Education</span><span class="ko">학력</span></h2>
       <ul class="timeline">
-        <li><span class="when">2024</span><span>Ph.D. in School of Electrical and Electronic Engineering, Yonsei University</span></li>
-        <li><span class="when">2018</span><span>B.S. in Department of Electronic and IT Media Engineering, Seoul Tech</span></li>
+        <li><span class="when">2024</span><span><span class="en">Ph.D. in School of Electrical and Electronic Engineering, Yonsei University</span><span class="ko">연세대학교 전기전자공학부 박사</span></span></li>
+        <li><span class="when">2018</span><span><span class="en">B.S. in Department of Electronic and IT Media Engineering, Seoul Tech</span><span class="ko">서울과학기술대학교 전자IT미디어공학과 학사</span></span></li>
       </ul>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <h2 class="section-title">Employment</h2>
+      <h2 class="section-title"><span class="en">Employment</span><span class="ko">경력</span></h2>
       <ul class="timeline">
-        <li><span class="when">Jan. 2027 ~ Dec. 2029</span><span>Ajou University, Department of Intelligent Semiconductor Engineering, Joint Appointment</span></li>
-        <li><span class="when">Sep. 2025 ~ Present</span><span>Ajou University, Department of Mobility Engineering, Assistant Professor</span></li>
-        <li><span class="when">Mar. 2024 ~ Aug. 2025</span><span>Samsung Electronics, Memory Division, Staff Engineer</span></li>
+        <li><span class="when"><span class="en">Jan. 2027 ~ Dec. 2029</span><span class="ko">2027.01 ~ 2029.12</span></span><span><span class="en">Ajou University, Department of Intelligent Semiconductor Engineering, Joint Appointment</span><span class="ko">아주대학교 지능형반도체공학과 중복배속</span></span></li>
+        <li><span class="when"><span class="en">Sep. 2025 ~ Present</span><span class="ko">2025.09 ~ 현재</span></span><span><span class="en">Ajou University, Department of Mobility Engineering, Assistant Professor</span><span class="ko">아주대학교 모빌리티공학과 조교수</span></span></li>
+        <li><span class="when"><span class="en">Mar. 2024 ~ Aug. 2025</span><span class="ko">2024.03 ~ 2025.08</span></span><span><span class="en">Samsung Electronics, Memory Division, Staff Engineer</span><span class="ko">삼성전자 메모리사업부 책임연구원</span></span></li>
       </ul>
     </div>
   </section>
 
   <section class="alt">
     <div class="container">
-      <h2 class="section-title">Academic Activities</h2>
+      <h2 class="section-title"><span class="en">Academic Activities</span><span class="ko">학술 활동</span></h2>
       <ul class="timeline">
-        <li><span class="when">Feb. 2027</span><span>Registration Chair, HPCAsia 2027</span></li>
-        <li><span class="when">2027</span><span>Reviewer, IEEE International Symposium on Circuits and Systems (ISCAS 2027)</span></li>
-        <li><span class="when">Dec. 2, 2026</span><span>Organizing Committee, 7th Workshop on the Future and Challenges of Memory-Centric Computing, IEIE</span></li>
-        <li><span class="when">Nov. 2026</span><span>Session Chair, IEIE Autumn Conference</span></li>
-        <li><span class="when">Nov. 18, 2026</span><span>Session Chair, KSAE Annual Conference</span></li>
-        <li><span class="when">2026</span><span>Cooperative Director, IEIE</span></li>
-        <li><span class="when">2026</span><span>Reviewer, IEEE Transactions on Computers &amp; IEEE Computer Architecture Letters</span></li>
-        <li><span class="when">Aug. 2026</span><span>Special Course: 'Embodied AI and Embedded GPU', IDEC Academy (Korea Univ.)</span></li>
-        <li><span class="when">Jan. 2026</span><span>Short Talk: 'Automotive and Robotics Studies for Computer System Researchers', Computer System Society</span></li>
-        <li><span class="when">Nov. 29, 2025</span><span>Tutorial: 'Embodied AI Computing in Embedded Systems', IEIE Autumn Conference</span></li>
-        <li><span class="when">Nov. 14, 2025</span><span>Session Chair, KSAE Annual Conference</span></li>
-        <li><span class="when">2025</span><span>Reviewer, IEEE Computer Architecture Letters</span></li>
+        <li><span class="when">Feb. 2027</span><span><span class="en">Registration Chair, HPCAsia 2027</span><span class="ko">HPCAsia 2027 등록 위원장 (Registration Chair)</span></span></li>
+        <li><span class="when">2027</span><span><span class="en">Reviewer, IEEE International Symposium on Circuits and Systems (ISCAS 2027)</span><span class="ko">IEEE ISCAS 2027 심사위원</span></span></li>
+        <li><span class="when">Dec. 2, 2026</span><span><span class="en">Organizing Committee, 7th Workshop on the Future and Challenges of Memory-Centric Computing, IEIE</span><span class="ko">대한전자공학회 제7회 메모리 중심 컴퓨팅의 미래와 도전 워크숍 조직위원</span></span></li>
+        <li><span class="when">Nov. 2026</span><span><span class="en">Session Chair, IEIE Autumn Conference</span><span class="ko">대한전자공학회 추계학술대회 좌장</span></span></li>
+        <li><span class="when">Nov. 18, 2026</span><span><span class="en">Session Chair, KSAE Annual Conference</span><span class="ko">한국자동차공학회 추계학술대회 좌장</span></span></li>
+        <li><span class="when">2026</span><span><span class="en">Cooperative Director, IEIE</span><span class="ko">대한전자공학회 협동이사</span></span></li>
+        <li><span class="when">2026</span><span><span class="en">Reviewer, IEEE Transactions on Computers &amp; IEEE Computer Architecture Letters</span><span class="ko">IEEE Transactions on Computers 및 IEEE Computer Architecture Letters 심사위원</span></span></li>
+        <li><span class="when">Aug. 2026</span><span><span class="en">Special Course: 'Embodied AI and Embedded GPU', IDEC Academy (Korea Univ.)</span><span class="ko">특별 강좌: 'Embodied AI and Embedded GPU', IDEC 아카데미 (고려대학교)</span></span></li>
+        <li><span class="when">Jan. 2026</span><span><span class="en">Short Talk: 'Automotive and Robotics Studies for Computer System Researchers', Computer System Society</span><span class="ko">초청 발표: 'Automotive and Robotics Studies for Computer System Researchers', 컴퓨터시스템소사이어티</span></span></li>
+        <li><span class="when">Nov. 29, 2025</span><span><span class="en">Tutorial: 'Embodied AI Computing in Embedded Systems', IEIE Autumn Conference</span><span class="ko">튜토리얼: 'Embodied AI Computing in Embedded Systems', 대한전자공학회 추계학술대회</span></span></li>
+        <li><span class="when">Nov. 14, 2025</span><span><span class="en">Session Chair, KSAE Annual Conference</span><span class="ko">한국자동차공학회 추계학술대회 좌장</span></span></li>
+        <li><span class="when">2025</span><span><span class="en">Reviewer, IEEE Computer Architecture Letters</span><span class="ko">IEEE Computer Architecture Letters 심사위원</span></span></li>
       </ul>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <h2 class="section-title">Teaching Courses</h2>
+      <h2 class="section-title"><span class="en">Teaching Courses</span><span class="ko">강의</span></h2>
       <ul class="timeline">
-        <li><span class="when">Fall 2026</span><span>Convergence Programming, Computer System Programming, Signals and Systems, Mobility Research</span></li>
-        <li><span class="when">Spring 2026</span><span>Computer Architecture, High-Performance Parallel Processor, System Programming, Capstone Design, Ajou SangSang Project, Mobility Research</span></li>
-        <li><span class="when">Fall 2025</span><span>Convergence Programming, Capstone Design</span></li>
+        <li><span class="when"><span class="en">Fall 2026</span><span class="ko">2026 2학기</span></span><span><span class="en">Convergence Programming, Computer System Programming, Signals and Systems, Mobility Research</span><span class="ko">융합프로그래밍, 컴퓨터시스템프로그래밍, 신호및시스템, 모빌리티연구</span></span></li>
+        <li><span class="when"><span class="en">Spring 2026</span><span class="ko">2026 1학기</span></span><span><span class="en">Computer Architecture, High-Performance Parallel Processor, System Programming, Capstone Design, Ajou SangSang Project, Mobility Research</span><span class="ko">컴퓨터구조, 고성능병렬프로세서, 시스템프로그래밍, 캡스톤디자인, 아주상상프로젝트, 모빌리티연구</span></span></li>
+        <li><span class="when"><span class="en">Fall 2025</span><span class="ko">2025 2학기</span></span><span><span class="en">Convergence Programming, Capstone Design</span><span class="ko">융합프로그래밍, 캡스톤디자인</span></span></li>
       </ul>
     </div>
   </section>
 
   <section class="alt">
     <div class="container">
-      <h2 class="section-title">Service</h2>
+      <h2 class="section-title"><span class="en">Service</span><span class="ko">봉사</span></h2>
       <ul class="timeline">
-        <li><span class="when">Mar. 2026 ~ Present</span><span>Faculty Advisor, Dream-Bedded (Embedded Systems Club), Dept. of Future Mobility Engineering</span></li>
+        <li><span class="when"><span class="en">Mar. 2026 ~ Present</span><span class="ko">2026.03 ~ 현재</span></span><span><span class="en">Faculty Advisor, Dream-Bedded (Embedded Systems Club), Dept. of Future Mobility Engineering</span><span class="ko">미래모빌리티공학과 임베디드 시스템 동아리 Dream-Bedded 지도교수</span></span></li>
       </ul>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <h2 class="section-title">Curriculum Vitae</h2>
+      <h2 class="section-title"><span class="en">Curriculum Vitae</span><span class="ko">이력서</span></h2>
       <p><a href="https://drive.google.com/file/d/1u5OosjDJVoTyjTTRx9DJHRRQKu3FoYN5/view">CV_Hongju Kal_261023.pdf</a></p>
     </div>
   </section>
 
   <footer class="site-footer">
     <div class="container">
-      <span>&copy; ASCII Lab, Department of Mobility Engineering, Ajou University</span>
+      <span>&copy; ASCII Lab, <span class="en">Department of Mobility Engineering, Ajou University</span><span class="ko">아주대학교 모빌리티공학과</span></span>
       <span><a href="mailto:hjkal@ajou.ac.kr">hjkal@ajou.ac.kr</a></span>
     </div>
   </footer>

@@ -60,7 +60,17 @@ RATINGS = {
     "RSS": (2, "A"), "ICRA": (1, "A"), "IROS": (None, "A"), "CoRL": (None, "A"),
     "DAC": (3, "S"), "DATE": (2, "A"),
 }
-KIISE_LABEL = {"S": "최우수", "A": "우수"}
+KIISE_LABEL = {"S": ("Top", "최우수"), "A": ("Excellent", "우수")}
+AREA_KO = {"Architecture": "아키텍처", "Systems": "시스템", "AI/ML": "AI/ML", "Robotics": "로보틱스", "EDA": "EDA"}
+MON_KO = lambda d: f"{d.year}년 {d.month}월"
+
+
+KIISE_URL = "https://www.kiise.or.kr/academy/main/getContent.fa?content_no=86&amp;MENU_ID=130400"
+
+
+def L2(en, ko):
+    """English/Korean pair; the page shows one of them (see the language toggle in main.js)."""
+    return f'<span class="en">{en}</span><span class="ko">{ko}</span>'
 
 # Manual editions keyed by display name, same shape as a ccfddl "confs" entry.
 # They replace a ccfddl edition of the same year, or are added if it's missing.
@@ -242,19 +252,20 @@ def fmt_local(raw):
 def render(rs, today):
     e = html.escape
     cal = json.dumps([r["cal"] for r in rs], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    L = [START, f'<p class="conf-updated">Last updated {today.isoformat()} &middot; times in each venue\'s time zone, with KST in grey</p>',
+    L = [START, '<p class="conf-updated">' + L2(f'Last updated {today.isoformat()} &middot; times in each venue\'s time zone, with KST in grey',
+                                                  f'최종 갱신 {today.isoformat()} &middot; 각 학회 기준 시간대, 회색은 한국 시간(KST)') + '</p>',
          '<div class="conf-cal" aria-label="Deadline calendar"></div>',
          f'<script type="application/json" id="conf-data">{cal}</script>',
          '</div>', '</section>', '', '<section class="alt">', '<div class="container">',
-         '<h2 class="section-title">Target Conferences\' Details</h2>',
+         '<h2 class="section-title">' + L2("Target Conferences' Details", '목표 학회 상세 정보') + '</h2>',
          '<div class="conf-table-wrap"><table class="conf-table">',
-         '<thead><tr><th>Conference</th><th class="conf-rate">BK21 IF</th><th class="conf-rate">KIISE</th>'
-         '<th>Submission deadline</th><th></th><th>Conference date</th><th>Venue</th></tr></thead>',
+         f'<thead><tr><th>{L2("Conference", "학회")}</th><th class="conf-rate">BK21 IF</th><th class="conf-rate">KIISE</th>'
+         f'<th>{L2("Submission deadline", "제출 마감")}</th><th></th><th>{L2("Conference date", "학회 일정")}</th><th>{L2("Venue", "장소")}</th></tr></thead>',
          '<tbody>']
     for r in rs:
         title = f'{e(r["name"])} {e(str(r["year"]))}'
         name = f'<a href="{e(r["link"])}" target="_blank" rel="noopener">{title}</a>' if r["link"] else title
-        conf = (f'<td class="conf-name"><span class="conf-area">{e(r["area"])}</span>{name}'
+        conf = (f'<td class="conf-name"><span class="conf-area">{L2(e(r["area"]), AREA_KO.get(r["area"], e(r["area"])))}</span>{name}'
                 f'<span class="conf-full">{e(r["full"])}</span></td>')
         if r["next"]:
             dl = []
@@ -265,7 +276,7 @@ def render(rs, today):
                     short = c if len(c) <= 48 else c[:46].rsplit(" ", 1)[0] + "…"
                     line += f'<span class="conf-track" title="{e(c)}">{e(short)}</span>'
                 if x["abstract"] and x["abstract"] > dt.datetime.now(dt.timezone.utc):
-                    line += (f'<span class="conf-abs">Abstract: {fmt_local(x["raw_abs"])}'
+                    line += (f'<span class="conf-abs">{L2("Abstract", "초록")}: {fmt_local(x["raw_abs"])}'
                              f' <span class="kst" data-utc="{iso(x["abstract"])}"></span></span>')
                 line += (f'<span class="conf-dl" data-utc="{iso(x["deadline"])}">{fmt_local(x["raw"])}'
                          f' <span class="conf-tz">{e(r["tz"])}</span>'
@@ -274,23 +285,29 @@ def render(rs, today):
             dlcell = f'<td class="conf-dls">{"".join(dl)}</td>'
             dday = f'<td class="conf-dday" data-utc="{iso(r["next"])}"></td>'
         else:
-            info = []
+            info, info_ko = [], []
             if r["last"]:
                 info.append(f'last deadline {r["last"].strftime("%b %-d, %Y")}')
+                info_ko.append(f'지난 마감 {r["last"].strftime("%Y-%m-%d")}')
             if r["expected"]:
                 info.append(f'next expected ~{r["expected"].strftime("%b %Y")}')
-            dlcell = (f'<td class="conf-dls conf-tba">Next call not out yet'
-                      f'<span class="conf-exp">{" &middot; ".join(info)}</span></td>')
+                info_ko.append(f'다음 마감 예상 ~{MON_KO(r["expected"])}')
+            dlcell = (f'<td class="conf-dls conf-tba">{L2("Next call not out yet", "다음 논문 모집 공고 전")}'
+                      f'<span class="conf-exp">{L2(" &middot; ".join(info), " &middot; ".join(info_ko))}</span></td>')
             dday = '<td class="conf-dday tba">TBA</td>'
         bk, ki = RATINGS.get(r["name"], (None, None))
         rate = (f'<td class="conf-rate" data-label="BK21 IF">{bk if bk else "&ndash;"}</td>'
-                f'<td class="conf-rate kiise-{(ki or "none").lower()}" data-label="KIISE">{KIISE_LABEL.get(ki, "&ndash;")}</td>')
+                f'<td class="conf-rate kiise-{(ki or "none").lower()}" data-label="KIISE">{L2(*KIISE_LABEL[ki]) if ki else "&ndash;"}</td>')
         L.append(f'<tr data-area="{e(r["area"])}">{conf}{rate}{dlcell}{dday}'
                  f'<td class="conf-date">{e(r["date"])}</td><td class="conf-place">{e(r["place"])}</td></tr>')
     L += ['</tbody></table></div>',
-          '<p class="conf-source">Data: <a href="https://github.com/ccfddl/ccf-deadlines" target="_blank" rel="noopener">ccfddl/ccf-deadlines</a>, refreshed daily. Always confirm on the official call for papers.<br>'
-          'BK21 IF: 4단계 BK21 Computer Science 분야 우수 국제학술대회 목록 (regular paper 인정 IF; &ndash; = not listed). '
-          'KIISE: <a href="https://www.kiise.or.kr/academy/main/getContent.fa?content_no=86&amp;MENU_ID=130400" target="_blank" rel="noopener">한국정보과학회 2024 우수학술대회 목록</a>.</p>',
+          '<p class="conf-source">' + L2(
+              'Data: <a href="https://github.com/ccfddl/ccf-deadlines" target="_blank" rel="noopener">ccfddl/ccf-deadlines</a>, refreshed daily. Always confirm on the official call for papers.<br>'
+              'BK21 IF: BK21 FOUR list of excellent international conferences in Computer Science (IF for regular papers; &ndash; = not listed). '
+              f'KIISE: <a href="{KIISE_URL}" target="_blank" rel="noopener">KIISE 2024 list of excellent conferences</a> (Top / Excellent).',
+              '데이터: <a href="https://github.com/ccfddl/ccf-deadlines" target="_blank" rel="noopener">ccfddl/ccf-deadlines</a>, 매일 갱신. 제출 전 반드시 공식 논문 모집 공고를 확인하세요.<br>'
+              'BK21 IF: 4단계 BK21 Computer Science 분야 우수 국제학술대회 목록 (Regular 논문 인정 IF; &ndash; = 목록에 없음). '
+              f'KIISE: <a href="{KIISE_URL}" target="_blank" rel="noopener">한국정보과학회 2024 우수학술대회 목록</a> (최우수 / 우수).') + '</p>',
           END]
     return "\n".join(L)
 

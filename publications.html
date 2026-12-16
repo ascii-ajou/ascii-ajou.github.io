@@ -7,8 +7,10 @@
   <link rel="icon" href="assets/img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=67">
-  <script src="assets/js/main.js?v=67" defer></script>
+  <meta name="title-ko" content="논문·특허 | ASCII Lab">
+  <script>try{if(localStorage.getItem("lang")==="ko"){document.documentElement.classList.add("ko");document.documentElement.lang="ko"}}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=68">
+  <script src="assets/js/main.js?v=68" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -16,29 +18,30 @@
       <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="">ASCII Lab</a>
       <button class="nav-toggle" aria-label="Menu">&#9776;</button>
       <nav class="nav">
-        <a href="index.html">Home</a>
-        <a href="professor.html">PI</a>
-        <a href="members.html">Members</a>
-        <a href="research.html">Research</a>
-        <a href="publications.html" class="active">Publications</a>
-        <a href="conferences.html">Conferences</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="contact.html">Contact</a>
+        <a href="index.html"><span class="en">Home</span><span class="ko">홈</span></a>
+        <a href="professor.html"><span class="en">PI</span><span class="ko">교수</span></a>
+        <a href="members.html"><span class="en">Members</span><span class="ko">구성원</span></a>
+        <a href="research.html"><span class="en">Research</span><span class="ko">연구</span></a>
+        <a href="publications.html" class="active"><span class="en">Publications</span><span class="ko">논문</span></a>
+        <a href="conferences.html"><span class="en">Conferences</span><span class="ko">학회</span></a>
+        <a href="gallery.html"><span class="en">Gallery</span><span class="ko">갤러리</span></a>
+        <a href="contact.html"><span class="en">Contact</span><span class="ko">연락처</span></a>
       </nav>
+      <button class="lang-toggle" type="button" aria-label="Language: English / 한국어"><span class="lt-en">EN</span><span class="lt-ko">한</span></button>
     </div>
   </header>
 
   <div class="page-banner">
     <div class="container">
-      <h1>PUBLICATIONS</h1>
+      <h1><span class="en">PUBLICATIONS</span><span class="ko">논문 · 특허</span></h1>
     </div>
   </div>
 
   <section>
     <div class="container">
-      <p class="note">* First author, ** Corresponding author</p>
+      <p class="note"><span class="en">* First author, ** Corresponding author</span><span class="ko">* 제1저자, ** 교신저자</span></p>
 
-      <h2 class="section-title">Conference Papers</h2>
+      <h2 class="section-title"><span class="en">Conference Papers</span><span class="ko">학술대회 논문</span></h2>
       <ul class="pubs">
         <li><span class="id">[C8]</span><span class="tag bk">BK21+ IF4</span><span class="tag kiise">KIISE S</span><span class="title">"Garibaldi: A Pairwise Instruction-Data Management Scheme for Enhancing Shared Last-Level Cache Performance in Server Workloads"</span><br>
           <span class="where">The 52nd International Symposium on Computer Architecture (ISCA 2025)</span><br>
@@ -55,9 +58,9 @@
         <li><span class="id">[C4]</span><span class="title">"Context Swap: Multi-PIM System Preventing Remote Memory Access for Large Embedding Model Acceleration"</span><br>
           <span class="where">The 2023 IEEE International Conference on Artificial Intelligence Circuits and Systems (AICAS 2023)</span><br>
           <span class="authors"><span class="me">Hongju Kal</span>*, Cheolhwan Kim, Minjae Kim, and Won Woo Ro**</span></li>
-        <li><span class="id">[C3]</span><span class="title">"다종의 프로세싱 인 메모리 구조를 활용하기 위한 BLAS 기반의 프레임 워크 구현"</span><br>
-          <span class="where">대한전자공학회 추계학술대회</span><br>
-          <span class="authors">유찬영*, 장은혁, <span class="me">갈홍주</span>, 노원우**</span></li>
+        <li><span class="id">[C3]</span><span class="title"><span class="en">"Implementation of a BLAS-based Framework for Utilizing Diverse Processing-in-Memory Architectures"</span><span class="ko">"다종의 프로세싱 인 메모리 구조를 활용하기 위한 BLAS 기반의 프레임 워크 구현"</span></span><br>
+          <span class="where"><span class="en">IEIE Autumn Conference</span><span class="ko">대한전자공학회 추계학술대회</span></span><br>
+          <span class="authors"><span class="en">Chanyoung Yoo*, Enhyeok Jang, <span class="me">Hongju Kal</span>, and Won Woo Ro**</span><span class="ko">유찬영*, 장은혁, <span class="me">갈홍주</span>, 노원우**</span></span></li>
         <li><span class="id">[C2]</span><span class="title">"PR3D: Processing Recommendation Systems in 3D-Stacked DRAM Adopting Heterogeneous Data Format"</span><br>
           <span class="where">The 21st International Conference on Electronics, Information, and Communication (ICEIC 2022)</span><br>
           <span class="authors">Chanyoung Yoo*, <span class="me">Hongju Kal</span>, and Won Woo Ro**</span></li>
@@ -70,7 +73,7 @@
 
   <section class="alt">
     <div class="container">
-      <h2 class="section-title">Journal Papers</h2>
+      <h2 class="section-title"><span class="en">Journal Papers</span><span class="ko">저널 논문</span></h2>
       <ul class="pubs">
         <li><span class="id">[J6]</span><span class="tag sci">SCIE Q3</span><span class="title">An Autonomous Hazard-Resolving MAC Unit with Conditional Reduction for DRAM-PIM</span><br>
           <span class="where">IEEE Computer Architecture Letters, Vol. 25, No. 2, pp. 339-342, Jul. 2026</span><br>
@@ -96,25 +99,25 @@
 
   <section id="patents">
     <div class="container">
-      <h2 class="section-title">Patent Applications</h2>
+      <h2 class="section-title"><span class="en">Patent Applications</span><span class="ko">특허 출원</span></h2>
       <ul class="pubs">
         <li><span class="id">[A2]</span><span class="title">"Processing-in-memory device for low-precision inference, system including same, and operating method thereof"</span><br>
           <span class="where">US Application: 19/825,397</span><br>
           <span class="authors">Jaehyun Ahn, Kyungwoo Lee, Sangjin Lee, Gayoung Kim, <span class="me">Hongju Kal</span></span></li>
-        <li><span class="id">[A1]</span><span class="title">"저정밀도 추론을 위한 프로세싱-인-메모리 장치, 이를 포함하는 시스템, 및 그 동작 방법"</span><br>
-          <span class="where">출원번호: 10-2026-0140585</span><br>
-          <span class="authors">안재현, 이경우, 이상진, 김가영, <span class="me">갈홍주</span></span></li>
+        <li><span class="id">[A1]</span><span class="title"><span class="en">"Processing-in-memory device for low-precision inference, system including same, and operating method thereof"</span><span class="ko">"저정밀도 추론을 위한 프로세싱-인-메모리 장치, 이를 포함하는 시스템, 및 그 동작 방법"</span></span><br>
+          <span class="where"><span class="en">KR Application: 10-2026-0140585</span><span class="ko">출원번호: 10-2026-0140585</span></span><br>
+          <span class="authors"><span class="en">Jaehyun Ahn, Kyungwoo Lee, Sangjin Lee, Gayoung Kim, <span class="me">Hongju Kal</span></span><span class="ko">안재현, 이경우, 이상진, 김가영, <span class="me">갈홍주</span></span></span></li>
       </ul>
     </div>
   </section>
 
   <section class="alt">
     <div class="container">
-      <h2 class="section-title">Patent Registrations</h2>
+      <h2 class="section-title"><span class="en">Patent Registrations</span><span class="ko">특허 등록</span></h2>
       <ul class="pubs">
         <li><span class="id">[R4]</span><span class="title">"Memory system using heterogeneous data format and method of controlling the same"</span><br>
           <span class="where">KR Patent 10-3030204</span><br>
-          <span class="authors"><span class="me">갈홍주</span>, 유찬영, 권재원, 노원우</span></li>
+          <span class="authors"><span class="en"><span class="me">Hongju Kal</span>, Chanyoung Yoo, Jaewon Kwon, Won Woo Ro</span><span class="ko"><span class="me">갈홍주</span>, 유찬영, 권재원, 노원우</span></span></li>
         <li><span class="id">[R3]</span><span class="title">"Memory system using heterogeneous data format and method of controlling the same"</span><br>
           <span class="where">US Patent 12,282,517</span><br>
           <span class="authors">Chanyoung Yoo, <span class="me">Hongju Kal</span>, Won Woo Ro</span></li>
@@ -130,21 +133,21 @@
 
   <section>
     <div class="container">
-      <h2 class="section-title">Under Review</h2>
+      <h2 class="section-title"><span class="en">Under Review</span><span class="ko">심사 중</span></h2>
       <ul class="pubs review">
-        <li><span class="tag top">Top-Tier</span><span class="title">Robot Action Generation</span></li>
-        <li><span class="tag top">Top-Tier</span><span class="title">GNN Serving System</span></li>
-        <li><span class="tag sci">SCIE</span><span class="title">Robot Reasoning</span></li>
-        <li><span class="tag sci">SCIE</span><span class="title">DNN Scheduling</span></li>
-        <li><span class="tag sci">SCIE</span><span class="title">PIM Architecture</span></li>
-        <li><span class="tag sci">SCIE</span><span class="title">PIM &amp; AI Co-design</span></li>
+        <li><span class="tag top">Top-Tier</span><span class="title"><span class="en">Robot Action Generation</span><span class="ko">로봇 행동 생성</span></span></li>
+        <li><span class="tag top">Top-Tier</span><span class="title"><span class="en">GNN Serving System</span><span class="ko">GNN 서빙 시스템</span></span></li>
+        <li><span class="tag sci">SCIE</span><span class="title"><span class="en">Robot Reasoning</span><span class="ko">로봇 추론</span></span></li>
+        <li><span class="tag sci">SCIE</span><span class="title"><span class="en">DNN Scheduling</span><span class="ko">DNN 스케줄링</span></span></li>
+        <li><span class="tag sci">SCIE</span><span class="title"><span class="en">PIM Architecture</span><span class="ko">PIM 아키텍처</span></span></li>
+        <li><span class="tag sci">SCIE</span><span class="title"><span class="en">PIM &amp; AI Co-design</span><span class="ko">PIM 및 AI 공동 설계</span></span></li>
       </ul>
     </div>
   </section>
 
   <footer class="site-footer">
     <div class="container">
-      <span>&copy; ASCII Lab, Department of Mobility Engineering, Ajou University</span>
+      <span>&copy; ASCII Lab, <span class="en">Department of Mobility Engineering, Ajou University</span><span class="ko">아주대학교 모빌리티공학과</span></span>
       <span><a href="mailto:hjkal@ajou.ac.kr">hjkal@ajou.ac.kr</a></span>
     </div>
   </footer>

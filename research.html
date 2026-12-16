@@ -7,8 +7,10 @@
   <link rel="icon" href="assets/img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=67">
-  <script src="assets/js/main.js?v=67" defer></script>
+  <meta name="title-ko" content="연구 | ASCII Lab">
+  <script>try{if(localStorage.getItem("lang")==="ko"){document.documentElement.classList.add("ko");document.documentElement.lang="ko"}}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=68">
+  <script src="assets/js/main.js?v=68" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -16,21 +18,22 @@
       <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="">ASCII Lab</a>
       <button class="nav-toggle" aria-label="Menu">&#9776;</button>
       <nav class="nav">
-        <a href="index.html">Home</a>
-        <a href="professor.html">PI</a>
-        <a href="members.html">Members</a>
-        <a href="research.html" class="active">Research</a>
-        <a href="publications.html">Publications</a>
-        <a href="conferences.html">Conferences</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="contact.html">Contact</a>
+        <a href="index.html"><span class="en">Home</span><span class="ko">홈</span></a>
+        <a href="professor.html"><span class="en">PI</span><span class="ko">교수</span></a>
+        <a href="members.html"><span class="en">Members</span><span class="ko">구성원</span></a>
+        <a href="research.html" class="active"><span class="en">Research</span><span class="ko">연구</span></a>
+        <a href="publications.html"><span class="en">Publications</span><span class="ko">논문</span></a>
+        <a href="conferences.html"><span class="en">Conferences</span><span class="ko">학회</span></a>
+        <a href="gallery.html"><span class="en">Gallery</span><span class="ko">갤러리</span></a>
+        <a href="contact.html"><span class="en">Contact</span><span class="ko">연락처</span></a>
       </nav>
+      <button class="lang-toggle" type="button" aria-label="Language: English / 한국어"><span class="lt-en">EN</span><span class="lt-ko">한</span></button>
     </div>
   </header>
 
   <div class="page-banner">
     <div class="container">
-      <h1>RESEARCH</h1>
+      <h1><span class="en">RESEARCH</span><span class="ko">연구</span></h1>
     </div>
   </div>
 
@@ -39,9 +42,9 @@
       <div class="project">
         <img src="assets/img/research-overview.png" alt="Architectures, Systems, and Computing for Intelligence Innovations">
         <div class="text areas">
-          <p><strong>Architectures:</strong> We design memory-centric computing systems, neural processing units, and specialized accelerators that minimize data movement and overcome the memory wall, enabling efficient AI training, inference, and real-time failure monitoring from edge to datacenter.</p>
-          <p><strong>Systems:</strong> Embodied AI demands heavy computation and seamless sensor integration, while embedded robots are tightly constrained in power and memory. We bridge this gap with specialized computing and intelligent I/O architectures built on SmartNICs and DPUs.</p>
-          <p><strong>Computing:</strong> We optimize AI and robotic frameworks through context-aware dynamic optimization and hardware–software co-design, reducing memory footprint and latency while preserving accuracy.</p>
+          <p><span class="en"><strong>Architectures:</strong> We design memory-centric computing systems, neural processing units, and specialized accelerators that minimize data movement and overcome the memory wall, enabling efficient AI training, inference, and real-time failure monitoring from edge to datacenter.</span><span class="ko"><strong>아키텍처:</strong> 데이터 이동을 최소화하고 메모리 장벽(memory wall)을 극복하는 메모리 중심 컴퓨팅 시스템, 신경망 처리 장치(NPU), 특화 가속기를 설계하여, 엣지부터 데이터센터까지 효율적인 AI 학습·추론과 실시간 고장 모니터링을 가능하게 합니다.</span></p>
+          <p><span class="en"><strong>Systems:</strong> Embodied AI demands heavy computation and seamless sensor integration, while embedded robots are tightly constrained in power and memory. We bridge this gap with specialized computing and intelligent I/O architectures built on SmartNICs and DPUs.</span><span class="ko"><strong>시스템:</strong> 임바디드 AI는 많은 연산과 원활한 센서 통합을 요구하지만, 임베디드 로봇은 전력과 메모리 제약이 큽니다. SmartNIC과 DPU 기반의 특화 컴퓨팅 및 지능형 I/O 아키텍처로 이 간극을 해소합니다.</span></p>
+          <p><span class="en"><strong>Computing:</strong> We optimize AI and robotic frameworks through context-aware dynamic optimization and hardware–software co-design, reducing memory footprint and latency while preserving accuracy.</span><span class="ko"><strong>컴퓨팅:</strong> 상황 인지 동적 최적화와 하드웨어–소프트웨어 공동 설계로 AI 및 로보틱스 프레임워크를 최적화하여, 정확도를 유지하면서 메모리 사용량과 지연 시간을 줄입니다.</span></p>
         </div>
       </div>
     </div>
@@ -49,29 +52,29 @@
 
   <section class="alt">
     <div class="container">
-      <h2 class="section-title">Research Projects</h2>
+      <h2 class="section-title"><span class="en">Research Projects</span><span class="ko">연구 프로젝트</span></h2>
 
       <div class="project">
-        <h3>Context-Aware Dynamic Optimization for Physical AI</h3>
+        <h3><span class="en">Context-Aware Dynamic Optimization for Physical AI</span><span class="ko">Physical AI를 위한 상황 인지 동적 최적화</span></h3>
         <img src="assets/img/research-dynamic-opt.png" alt="Context-aware dynamic optimization">
         <div class="text">
-          <p>Physical AI models such as WAMs and VLAs must perceive and act in real time on resource-constrained robots. Going beyond static model compression, we use intermediate latent representations to gauge situational complexity and adapt computation on the fly through Early Exit, Dynamic Pruning, and Adaptive Attention Masking — saving compute in simple situations while keeping accuracy in critical ones.</p>
+          <p><span class="en">Physical AI models such as WAMs and VLAs must perceive and act in real time on resource-constrained robots. Going beyond static model compression, we use intermediate latent representations to gauge situational complexity and adapt computation on the fly through Early Exit, Dynamic Pruning, and Adaptive Attention Masking — saving compute in simple situations while keeping accuracy in critical ones.</span><span class="ko">WAM, VLA와 같은 Physical AI 모델은 자원이 제한된 로봇에서 실시간으로 인지하고 행동해야 합니다. 정적인 모델 압축을 넘어, 중간 잠재 표현(latent representation)으로 상황의 복잡도를 판단하고 Early Exit, Dynamic Pruning, Adaptive Attention Masking을 통해 연산량을 실시간으로 조절합니다. 단순한 상황에서는 연산을 아끼고, 중요한 상황에서는 정확도를 유지합니다.</span></p>
         </div>
       </div>
 
       <div class="project">
-        <h3>Robotic Networking &amp; Intelligent I/O Systems</h3>
+        <h3><span class="en">Robotic Networking &amp; Intelligent I/O Systems</span><span class="ko">로봇 네트워킹 및 지능형 I/O 시스템</span></h3>
         <img src="assets/img/research-io.png" alt="Robotic networking and intelligent I/O architecture">
         <div class="text">
-          <p>Robots must process massive, heterogeneous sensor streams (CAN, cameras, LiDAR) in real time, which causes CPU overhead, resource contention, and latency. We offload data processing and sensor fusion to SmartNICs and DPUs, streamlining the end-to-end data path from sensors to AI accelerators for low-latency, reliable robotic computing.</p>
+          <p><span class="en">Robots must process massive, heterogeneous sensor streams (CAN, cameras, LiDAR) in real time, which causes CPU overhead, resource contention, and latency. We offload data processing and sensor fusion to SmartNICs and DPUs, streamlining the end-to-end data path from sensors to AI accelerators for low-latency, reliable robotic computing.</span><span class="ko">로봇은 CAN, 카메라, LiDAR 등 대량의 이종 센서 데이터를 실시간으로 처리해야 하며, 이로 인해 CPU 오버헤드, 자원 경합, 지연이 발생합니다. 데이터 처리와 센서 퓨전을 SmartNIC과 DPU로 오프로딩하여 센서에서 AI 가속기까지의 데이터 경로를 간소화하고, 지연이 낮고 신뢰성 높은 로봇 컴퓨팅을 구현합니다.</span></p>
         </div>
       </div>
 
       <div class="project">
-        <h3>Real-Time Failure Prediction &amp; Memory-Centric Acceleration for Physical AI</h3>
+        <h3><span class="en">Real-Time Failure Prediction &amp; Memory-Centric Acceleration for Physical AI</span><span class="ko">Physical AI를 위한 실시간 실패 예측 및 메모리 중심 가속</span></h3>
         <img src="assets/img/research-failure.png" alt="Real-time failure prediction">
         <div class="text">
-          <p>Because Physical AI acts in the real world, failures can cause physical accidents. We build lightweight networks that predict failures before actions are executed, using latent representations from the primary WAM/VLA model, and memory-centric accelerators that reuse in-memory data so failure monitoring runs in parallel without slowing primary inference.</p>
+          <p><span class="en">Because Physical AI acts in the real world, failures can cause physical accidents. We build lightweight networks that predict failures before actions are executed, using latent representations from the primary WAM/VLA model, and memory-centric accelerators that reuse in-memory data so failure monitoring runs in parallel without slowing primary inference.</span><span class="ko">Physical AI는 실제 세계에서 동작하므로 오작동이 물리적 사고로 이어질 수 있습니다. 주 WAM/VLA 모델의 잠재 표현을 활용해 행동 실행 전에 실패를 예측하는 경량 네트워크와, 메모리 내 데이터를 재사용해 주 추론을 늦추지 않고 실패 모니터링을 병렬로 수행하는 메모리 중심 가속기를 연구합니다.</span></p>
         </div>
       </div>
     </div>
@@ -79,18 +82,18 @@
 
   <section>
     <div class="container">
-      <h2 class="section-title">Funded Projects</h2>
+      <h2 class="section-title"><span class="en">Funded Projects</span><span class="ko">수행 과제</span></h2>
       <ul class="timeline">
-        <li><span class="when">2025.09 ~ 2027.08</span><span>Embedded System Design for Embodied AI <span class="sponsor">· Ajou University Internal Grant</span></span></li>
-        <li><span class="when">2026.03 ~ 2031.02</span><span>SDV 기반 AI 전문 인력 양성 사업 <span class="sponsor">· KIAT</span></span></li>
-        <li><span class="when">2026.08 ~ 2026.12</span><span>Latent-Space-Based Lightweight Techniques for Vehicle AI Models <span class="sponsor">· KEA</span></span></li>
+        <li><span class="when">2025.09 ~ 2027.08</span><span><span class="en">Embedded System Design for Embodied AI <span class="sponsor">· Ajou University Internal Grant</span></span><span class="ko">임바디드 AI를 위한 임베디드 시스템 설계 <span class="sponsor">· 아주대학교 교내 연구비</span></span></span></li>
+        <li><span class="when">2026.03 ~ 2031.02</span><span><span class="en">SDV-Based AI Workforce Development Program <span class="sponsor">· KIAT</span></span><span class="ko">SDV 기반 AI 전문 인력 양성 사업 <span class="sponsor">· 한국산업기술진흥원(KIAT)</span></span></span></li>
+        <li><span class="when">2026.08 ~ 2026.12</span><span><span class="en">Latent-Space-Based Lightweight Techniques for Vehicle AI Models <span class="sponsor">· KEA</span></span><span class="ko">잠재 공간 기반 차량 AI 모델 경량화 기법 <span class="sponsor">· 한국전자정보통신산업진흥회(KEA)</span></span></span></li>
       </ul>
     </div>
   </section>
 
   <footer class="site-footer">
     <div class="container">
-      <span>&copy; ASCII Lab, Department of Mobility Engineering, Ajou University</span>
+      <span>&copy; ASCII Lab, <span class="en">Department of Mobility Engineering, Ajou University</span><span class="ko">아주대학교 모빌리티공학과</span></span>
       <span><a href="mailto:hjkal@ajou.ac.kr">hjkal@ajou.ac.kr</a></span>
     </div>
   </footer>

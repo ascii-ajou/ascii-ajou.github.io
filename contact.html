@@ -7,8 +7,10 @@
   <link rel="icon" href="assets/img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=67">
-  <script src="assets/js/main.js?v=67" defer></script>
+  <meta name="title-ko" content="연락처 | ASCII Lab">
+  <script>try{if(localStorage.getItem("lang")==="ko"){document.documentElement.classList.add("ko");document.documentElement.lang="ko"}}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=68">
+  <script src="assets/js/main.js?v=68" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -16,29 +18,30 @@
       <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="">ASCII Lab</a>
       <button class="nav-toggle" aria-label="Menu">&#9776;</button>
       <nav class="nav">
-        <a href="index.html">Home</a>
-        <a href="professor.html">PI</a>
-        <a href="members.html">Members</a>
-        <a href="research.html">Research</a>
-        <a href="publications.html">Publications</a>
-        <a href="conferences.html">Conferences</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="contact.html" class="active">Contact</a>
+        <a href="index.html"><span class="en">Home</span><span class="ko">홈</span></a>
+        <a href="professor.html"><span class="en">PI</span><span class="ko">교수</span></a>
+        <a href="members.html"><span class="en">Members</span><span class="ko">구성원</span></a>
+        <a href="research.html"><span class="en">Research</span><span class="ko">연구</span></a>
+        <a href="publications.html"><span class="en">Publications</span><span class="ko">논문</span></a>
+        <a href="conferences.html"><span class="en">Conferences</span><span class="ko">학회</span></a>
+        <a href="gallery.html"><span class="en">Gallery</span><span class="ko">갤러리</span></a>
+        <a href="contact.html" class="active"><span class="en">Contact</span><span class="ko">연락처</span></a>
       </nav>
+      <button class="lang-toggle" type="button" aria-label="Language: English / 한국어"><span class="lt-en">EN</span><span class="lt-ko">한</span></button>
     </div>
   </header>
 
   <div class="page-banner">
     <div class="container">
-      <h1>CONTACT</h1>
+      <h1><span class="en">CONTACT</span><span class="ko">연락처</span></h1>
     </div>
   </div>
 
   <section class="alt" id="join">
     <div class="container">
-      <h2 class="section-title">Join Us</h2>
+      <h2 class="section-title"><span class="en">Join Us</span><span class="ko">함께해요</span></h2>
       <div class="join">
-        <div class="join-card" lang="en">
+        <div class="join-card en" lang="en">
           <h3>We'd love to work with you if you…</h3>
           <ul>
             <li>are interested in computing for autonomous systems</li>
@@ -52,7 +55,7 @@
             <li>Student scholarships and research stipends</li>
           </ul>
         </div>
-        <div class="join-card" lang="ko">
+        <div class="join-card ko" lang="ko">
           <h3>이런 분과 함께하고 싶습니다</h3>
           <ul>
             <li>자율시스템의 컴퓨팅에 관심이 있는 분</li>
@@ -67,21 +70,20 @@
           </ul>
         </div>
       </div>
-      <p class="join-cta">Interested? Feel free to reach out at <a href="mailto:hjkal@ajou.ac.kr">hjkal@ajou.ac.kr</a>.<br>
-      관심 있으신 분은 <a href="mailto:hjkal@ajou.ac.kr">hjkal@ajou.ac.kr</a> 로 편하게 연락 주세요.</p>
+      <p class="join-cta"><span class="en">Interested? Feel free to reach out at <a href="mailto:hjkal@ajou.ac.kr">hjkal@ajou.ac.kr</a>.</span><span class="ko">관심 있으신 분은 <a href="mailto:hjkal@ajou.ac.kr">hjkal@ajou.ac.kr</a> 로 편하게 연락 주세요.</span></p>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <h2 class="section-title">Location &amp; Contact</h2>
+      <h2 class="section-title"><span class="en">Location &amp; Contact</span><span class="ko">위치 및 연락처</span></h2>
       <ul class="contact-list">
-        <li><strong>Mailing Address</strong>World cup-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Korea</li>
-        <li><strong>PI Office</strong>Room 204, West Building <span class="ko-note">(서관 204호)</span></li>
-        <li><strong>Student Lab</strong>Room 231-1, Industry-Academic Cooperation Building <span class="ko-note">(산학협력원 231-1호)</span></li>
-        <li><strong>Server Room</strong>IDC Server Room, Energy Center <span class="ko-note">(에너지센터 IDC 서버실)</span></li>
-        <li><strong>Tel</strong>82-31-219-3028</li>
-        <li><strong>E-mail</strong><a href="mailto:hjkal@ajou.ac.kr">hjkal@ajou.ac.kr</a></li>
+        <li><strong><span class="en">Mailing Address</span><span class="ko">주소</span></strong><span class="en">World cup-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Korea</span><span class="ko">경기도 수원시 영통구 월드컵로</span></li>
+        <li><strong><span class="en">PI Office</span><span class="ko">교수 연구실</span></strong><span class="en">Room 204, West Building</span><span class="ko">서관 204호</span></li>
+        <li><strong><span class="en">Student Lab</span><span class="ko">학생 연구실</span></strong><span class="en">Room 231-1, Industry-Academic Cooperation Building</span><span class="ko">산학협력원 231-1호</span></li>
+        <li><strong><span class="en">Server Room</span><span class="ko">서버실</span></strong><span class="en">IDC Server Room, Energy Center</span><span class="ko">에너지센터 IDC 서버실</span></li>
+        <li><strong><span class="en">Tel</span><span class="ko">전화</span></strong>82-31-219-3028</li>
+        <li><strong><span class="en">E-mail</span><span class="ko">이메일</span></strong><a href="mailto:hjkal@ajou.ac.kr">hjkal@ajou.ac.kr</a></li>
       </ul>
       <figure class="campus-photo">
         <a href="assets/img/lab/pioneer-statue.jpg" target="_blank" rel="noopener"><img src="assets/img/lab/pioneer-statue.jpg" alt="Pioneer Statue (선구자상), Ajou University" loading="lazy"></a>
@@ -99,7 +101,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <span>&copy; ASCII Lab, Department of Mobility Engineering, Ajou University</span>
+      <span>&copy; ASCII Lab, <span class="en">Department of Mobility Engineering, Ajou University</span><span class="ko">아주대학교 모빌리티공학과</span></span>
       <span><a href="mailto:hjkal@ajou.ac.kr">hjkal@ajou.ac.kr</a></span>
     </div>
   </footer>

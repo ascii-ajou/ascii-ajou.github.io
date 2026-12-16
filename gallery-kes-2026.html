@@ -7,8 +7,10 @@
   <link rel="icon" href="assets/img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=67">
-  <script src="assets/js/main.js?v=67" defer></script>
+  <meta name="title-ko" content="KES 2026 | ASCII Lab">
+  <script>try{if(localStorage.getItem("lang")==="ko"){document.documentElement.classList.add("ko");document.documentElement.lang="ko"}}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=68">
+  <script src="assets/js/main.js?v=68" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -16,31 +18,33 @@
       <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="">ASCII Lab</a>
       <button class="nav-toggle" aria-label="Menu">&#9776;</button>
       <nav class="nav">
-        <a href="index.html">Home</a>
-        <a href="professor.html">PI</a>
-        <a href="members.html">Members</a>
-        <a href="research.html">Research</a>
-        <a href="publications.html">Publications</a>
-        <a href="conferences.html">Conferences</a>
-        <a href="gallery.html" class="active">Gallery</a>
-        <a href="contact.html">Contact</a>
+        <a href="index.html"><span class="en">Home</span><span class="ko">홈</span></a>
+        <a href="professor.html"><span class="en">PI</span><span class="ko">교수</span></a>
+        <a href="members.html"><span class="en">Members</span><span class="ko">구성원</span></a>
+        <a href="research.html"><span class="en">Research</span><span class="ko">연구</span></a>
+        <a href="publications.html"><span class="en">Publications</span><span class="ko">논문</span></a>
+        <a href="conferences.html"><span class="en">Conferences</span><span class="ko">학회</span></a>
+        <a href="gallery.html" class="active"><span class="en">Gallery</span><span class="ko">갤러리</span></a>
+        <a href="contact.html"><span class="en">Contact</span><span class="ko">연락처</span></a>
       </nav>
+      <button class="lang-toggle" type="button" aria-label="Language: English / 한국어"><span class="lt-en">EN</span><span class="lt-ko">한</span></button>
     </div>
   </header>
 
   <div class="page-banner">
     <div class="container">
-      <h1>GALLERY</h1>
+      <h1><span class="en">GALLERY</span><span class="ko">갤러리</span></h1>
     </div>
   </div>
 
   <section>
     <div class="container">
-      <p class="back-link"><a href="gallery.html">&larr; Back to Gallery</a></p>
-      <h2 class="section-title">Korea Electronics Show (KES 2026)</h2>
+      <p class="back-link"><a href="gallery.html"><span class="en">&larr; Back to Gallery</span><span class="ko">&larr; 갤러리로 돌아가기</span></a></p>
+      <h2 class="section-title"><span class="en">Korea Electronics Show (KES 2026)</span><span class="ko">한국전자전 (KES 2026)</span></h2>
       <p class="event-meta"><span class="date">Oct. 13–16, 2026</span></p>
-      <p>We participated in the Korea Electronics Show (KES 2026) and exhibited our lightweight AI models.<br>
-      The exhibited technology was developed in collaboration with Prof. Cheonjun Park's <a href="https://sites.google.com/hufs.ac.kr/shannon/shannon-lab" target="_blank" rel="noopener">SHANNon Lab</a> at Hankuk University of Foreign Studies (HUFS).</p>
+      <p><span class="en">We participated in the Korea Electronics Show (KES 2026) and exhibited our lightweight AI models.<br>
+      The exhibited technology was developed in collaboration with Prof. Cheonjun Park's <a href="https://sites.google.com/hufs.ac.kr/shannon/shannon-lab" target="_blank" rel="noopener">SHANNon Lab</a> at Hankuk University of Foreign Studies (HUFS).</span><span class="ko">한국전자전(KES 2026)에 참가하여 경량 AI 모델을 전시했습니다.<br>
+      전시 기술은 한국외국어대학교 박천준 교수님의 <a href="https://sites.google.com/hufs.ac.kr/shannon/shannon-lab" target="_blank" rel="noopener">SHANNon Lab</a>과 공동으로 개발했습니다.</span></p>
 
       <div class="event-video">
         <video controls preload="metadata" poster="assets/img/gallery/kes-2026/kes-video-poster.jpg">
@@ -59,7 +63,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <span>&copy; ASCII Lab, Department of Mobility Engineering, Ajou University</span>
+      <span>&copy; ASCII Lab, <span class="en">Department of Mobility Engineering, Ajou University</span><span class="ko">아주대학교 모빌리티공학과</span></span>
       <span><a href="mailto:hjkal@ajou.ac.kr">hjkal@ajou.ac.kr</a></span>
     </div>
   </footer>

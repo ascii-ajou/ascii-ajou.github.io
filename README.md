@@ -45,3 +45,13 @@ Browsers cache assets for ~10 min. After changing `style.css` or `main.js`, bump
   drawn from the JSON in `#conf-data`) are computed in the browser (`main.js`).
 - The same daily cron (`scripts/daily_stats.sh`) runs it and pushes when the table changes.
 - Don't edit the block by hand; run `python3 scripts/update_conferences.py`.
+
+## English / Korean mode
+The header button (EN / 한) switches language; the choice is kept in `localStorage`. English is the default.
+- Every translatable text is a pair: `<span class="en">…</span><span class="ko">…</span>`.
+  CSS hides one of them depending on the `ko` class on `<html>`, which a small inline script in `<head>`
+  sets before the page paints. Each page also has `<meta name="title-ko">` for the Korean tab title.
+- When adding content, add both spans. Leave proper nouns, paper titles, author names and venue names in
+  English in both modes (no forced translation). Korean-only items (e.g. domestic papers) get an English
+  rendering in the `en` span and keep the original in the `ko` span.
+- The generated blocks (`update_stats.py`, `update_conferences.py`) emit the same pairs.

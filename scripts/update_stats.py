@@ -53,12 +53,20 @@ def fetch_scholar():
 
 
 def section(page, title):
-    m = re.search(r'<h2 class="section-title">' + re.escape(title) + r'</h2>(.*?)</ul>', page, re.S)
+    # the heading may carry an English/Korean pair: <span class="en">Title</span><span class="ko">..</span>
+    m = re.search(r'<h2 class="section-title">(?:<span class="en">)?' + re.escape(title) + r'(?:</span>[^\n]*?)?</h2>(.*?)</ul>', page, re.S)
     return m.group(1) if m else ""
 
 
 # Research keywords: each label is counted over paper titles (conference, journal, under review).
 # Counts update automatically; add a row here when the lab starts a new topic.
+L = lambda en, ko: f'<span class="en">{en}</span><span class="ko">{ko}</span>'
+KO = {"Processing-in-Memory": "프로세싱 인 메모리", "AI / DNN Acceleration": "AI / DNN 가속",
+      "Memory & Cache Systems": "메모리 및 캐시 시스템", "Processors (CPU/GPU/NPU)": "프로세서 (CPU/GPU/NPU)",
+      "Heterogeneous Computing": "이종 컴퓨팅", "Robotics & Embodied AI": "로보틱스 및 임바디드 AI",
+      "Recommendation Systems": "추천 시스템", "Scheduling & Serving": "스케줄링 및 서빙",
+      "Error Correction Codes": "오류 정정 부호"}  # Korean label per keyword (falls back to English)
+
 KEYWORDS = [
     ("Processing-in-Memory", r"processing[- ]in[- ]memory|\bPIM\b|in-memory|프로세싱.?인.?메모리"),
     ("AI / DNN Acceleration", r"neural|\bDNN\b|\bGNN\b|machine learning|quantization|embedding|\bAI\b"),
@@ -111,25 +119,26 @@ def render(s, c):
         h = max(round(v / peak * 100), 2 if v else 0)
         cls = "bar ytd" if y == this_year else "bar"
         lab = f"{y}: {v} citation{'s' if v != 1 else ''}" + (" (so far)" if y == this_year else "")
+        lab_ko = f"{y}년: 인용 {v}회" + (" (현재까지)" if y == this_year else "")
         val = f'<span class="v">{v}</span>' if v == peak else ""
-        bars.append(f'          <li class="{cls}" style="--h:{h}%" tabindex="0" aria-label="{lab}" data-tip="{lab}">'
+        bars.append(f'          <li class="{cls}" style="--h:{h}%" tabindex="0" aria-label="{lab}" data-tip="{lab}" data-tip-ko="{lab_ko}">'
                     f'{val}<span class="b"></span><span class="y">&rsquo;{y[2:]}</span></li>')
     num = lambda v: f'<span class="num" data-count="{v}">{v}</span>'
     tile = lambda inner, l: f'          <div class="stat"><span class="lbl">{l}</span>{inner}</div>'
     row = lambda name, items: (f'          <div class="stats stats-sub"><span class="row-lbl">{name}</span>\n'
                                + "\n".join("  " + tile(num(v), l) for v, l in items) + "\n          </div>")
-    main_tiles = row("Total", [(s["citations"], "Citations"), (c["papers"], "Papers"), (c["patents"], "Patents")]) \
+    main_tiles = row(L("Total", "전체"), [(s["citations"], L("Citations", "인용")), (c["papers"], L("Papers", "논문")), (c["patents"], L("Patents", "특허"))]) \
         .replace("stats stats-sub", "stats stats-main", 1)
-    sub_tiles = row("Conference", [(c["conf_bk"], "BK21+"), (c["conf_kiise"], "KIISE"), (c["conf_other"], "Others")]) + "\n" + \
-        row("Journal", [(c["jour_scie"], "SCIE"), (c["jour_kci"], "KCI"), (c["jour_other"], "Others")])
+    sub_tiles = row(L("Conference", "학술대회"), [(c["conf_bk"], "BK21+"), (c["conf_kiise"], "KIISE"), (c["conf_other"], L("Others", "기타"))]) + "\n" + \
+        row(L("Journal", "저널"), [(c["jour_scie"], "SCIE"), (c["jour_kci"], "KCI"), (c["jour_other"], L("Others", "기타"))])
     top = c["keywords"][0][1] if c["keywords"] else 1
     kw_html = "\n".join(
-        f'          <li style="--w:{round(n / top * 100)}%"><span class="k">{html.escape(k)}</span>'
+        f'          <li style="--w:{round(n / top * 100)}%"><span class="k">{L(html.escape(k), html.escape(KO.get(k, k)))}</span>'
         f'<span class="c" data-count="{n}">{n}</span></li>' for k, n in c["keywords"])
     return f"""{START}
   <section class="alt">
     <div class="container">
-      <h2 class="section-title">Research Impact</h2>
+      <h2 class="section-title">{L("Research Impact", "연구 성과")}</h2>
       <div class="impact" data-animate>
         <div class="stats-wrap">
 {main_tiles}
@@ -138,19 +147,19 @@ def render(s, c):
           </div>
         </div>
         <figure class="cite-chart">
-          <figcaption>Citations per year</figcaption>
+          <figcaption>{L("Citations per year", "연도별 인용 수")}</figcaption>
           <ol class="bars">
 {chr(10).join(bars)}
           </ol>
         </figure>
       </div>
       <div class="keywords" data-animate>
-        <h3>Research Keywords <span>papers per topic</span></h3>
+        <h3>{L("Research Keywords", "연구 키워드")} <span class="sub">{L("papers per topic", "주제별 논문 수")}</span></h3>
         <ul>
 {kw_html}
         </ul>
       </div>
-      <p class="note">Citation metrics from <a href="https://scholar.google.com/citations?user={SCHOLAR_USER}" target="_blank" rel="noopener">Google Scholar</a>. Paper, patent and keyword counts from <a href="publications.html">Publications</a>.</p>
+      <p class="note">{L(f'Citation metrics from <a href="https://scholar.google.com/citations?user={SCHOLAR_USER}" target="_blank" rel="noopener">Google Scholar</a>. Paper, patent and keyword counts from <a href="publications.html">Publications</a>.', f'인용 지표는 <a href="https://scholar.google.com/citations?user={SCHOLAR_USER}" target="_blank" rel="noopener">Google Scholar</a>, 논문·특허·키워드 수는 <a href="publications.html">논문</a> 페이지 기준입니다.')}</p>
     </div>
   </section>
   {END}"""
