@@ -6,7 +6,7 @@ Plain HTML/CSS static site — no build step. Works directly on GitHub Pages.
 
 ## Structure
 - `index.html` — Home (intro, recruiting, news, research interests, selected publications)
-- `professor.html`, `members.html`, `research.html`, `publications.html`, `contact.html`
+- `professor.html`, `members.html`, `research.html`, `publications.html`, `conferences.html`, `contact.html`
 - `assets/css/style.css` — all styles (colors at the top, `:root`)
 - `assets/img/` — logo, photos, research figures
 
@@ -33,3 +33,14 @@ Browsers cache assets for ~10 min. After changing `style.css` or `main.js`, bump
 - `scripts/daily_stats.sh` runs it daily from cron on the lab server and pushes only when values change:
   `0 6 * * * /home2/hongju/CLAUDE/HOME_PAGE/scripts/daily_stats.sh >> /home2/hongju/CLAUDE/HOME_PAGE/scripts/daily_stats.log 2>&1`
 - Don't edit the block by hand; run `python3 scripts/update_stats.py` after changing publications.
+
+## Conference deadlines (Conferences tab)
+`conferences.html` has a generated table between `<!-- CONF:START -->` and `<!-- CONF:END -->`.
+- `scripts/update_conferences.py` pulls deadlines, dates and venues from
+  [ccfddl/ccf-deadlines](https://github.com/ccfddl/ccf-deadlines) for the venues in `CONFS`
+  (add/remove a row there). Use `OVERRIDES` for an edition ccfddl lacks or gets wrong.
+  Failed fetches fall back to `scripts/conferences-cache.json`.
+- Rows are sorted by the nearest upcoming deadline; venues whose next call isn't out yet show the last
+  deadline and an expected month. D-day countdowns and KST times are computed in the browser (`main.js`).
+- The same daily cron (`scripts/daily_stats.sh`) runs it and pushes when the table changes.
+- Don't edit the block by hand; run `python3 scripts/update_conferences.py`.

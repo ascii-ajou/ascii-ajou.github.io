@@ -168,4 +168,39 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
   }
+
+  // Conferences: D-day countdowns, KST times, area filter
+  var confTable = document.querySelector(".conf-table");
+  if (confTable) {
+    var now = Date.now(), DAY = 86400000;
+    var kst = function (ms) {
+      var d = new Date(ms + 9 * 3600000);
+      var mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()];
+      var hh = ("0" + d.getUTCHours()).slice(-2), mm = ("0" + d.getUTCMinutes()).slice(-2);
+      return "(KST " + mon + " " + d.getUTCDate() + ", " + hh + ":" + mm + ")";
+    };
+    confTable.querySelectorAll(".kst[data-utc]").forEach(function (el) {
+      el.textContent = kst(Date.parse(el.dataset.utc));
+    });
+    confTable.querySelectorAll(".conf-dl[data-utc]").forEach(function (el) {
+      if (Date.parse(el.dataset.utc) < now) el.classList.add("passed");
+    });
+    confTable.querySelectorAll(".conf-dday[data-utc]").forEach(function (el) {
+      var t = Date.parse(el.dataset.utc), left = t - now;
+      if (left < 0) { el.textContent = "passed"; el.classList.add("past"); return; }
+      var days = Math.floor(left / DAY);
+      el.textContent = days === 0 ? "D-day" : "D-" + days;
+      if (days <= 14) el.classList.add("soon");
+      else if (days <= 45) el.classList.add("near");
+    });
+    document.querySelectorAll(".conf-filter button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll(".conf-filter button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        var a = b.dataset.area;
+        confTable.querySelectorAll("tbody tr").forEach(function (tr) {
+          tr.hidden = a !== "all" && tr.dataset.area !== a;
+        });
+      });
+    });
+  }
 });

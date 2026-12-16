@@ -492,3 +492,56 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 .lightbox.open { display: flex; }
 .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; cursor: default; pointer-events: none; }
 .lightbox-close { position: absolute; top: 12px; right: 16px; background: none; border: 0; color: #fff; font-size: 2.4rem; line-height: 1; cursor: pointer; }
+
+/* ---------- Conferences ---------- */
+.conf-intro { margin: 0 0 14px; color: var(--muted); }
+.conf-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.conf-filter button {
+  background: none; border: 1px solid var(--line); color: var(--muted);
+  border-radius: 4px; padding: 4px 12px; font-family: var(--mono); font-size: 0.9rem; cursor: pointer;
+}
+.conf-filter button:hover { color: var(--text); border-color: var(--muted); }
+.conf-filter button.on { color: var(--bg); background: var(--green); border-color: var(--green); }
+.conf-updated, .conf-source { font-size: 0.85rem; color: var(--muted); margin: 0 0 10px; }
+.conf-source { margin-top: 14px; }
+.conf-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+.conf-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+.conf-table th {
+  text-align: left; font-family: var(--mono); font-weight: 700; color: var(--green);
+  background: var(--panel); padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.conf-table td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.conf-table tbody tr:last-child td { border-bottom: none; }
+.conf-table tbody tr:hover { background: var(--bg-alt); }
+.conf-name a { font-family: var(--mono); font-weight: 700; font-size: 1.05rem; text-decoration: none; }
+.conf-area {
+  display: inline-block; margin-right: 8px; padding: 0 6px; border: 1px solid var(--line); border-radius: 3px;
+  font-family: var(--mono); font-size: 0.75rem; color: var(--muted); vertical-align: 2px;
+}
+.conf-full { display: block; color: var(--muted); font-size: 0.82rem; line-height: 1.35; margin-top: 2px; max-width: 300px; }
+.conf-dl-item + .conf-dl-item { margin-top: 8px; }
+.conf-track { display: block; font-size: 0.8rem; color: var(--yellow); }
+.conf-abs { display: block; font-size: 0.85rem; color: var(--muted); }
+.conf-dl { display: block; white-space: nowrap; }
+.conf-dl.passed { text-decoration: line-through; color: var(--muted); }
+.conf-tz { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.kst { display: block; font-size: 0.8rem; color: var(--muted); }
+.conf-abs .kst { display: inline; }
+.conf-tba { color: var(--muted); }
+.conf-exp { display: block; font-size: 0.82rem; }
+.conf-dday { font-family: var(--mono); font-weight: 700; white-space: nowrap; color: var(--blue); text-align: right; }
+.conf-dday.near { color: var(--yellow); }
+.conf-dday.soon { color: #ef2929; }
+.conf-dday.past, .conf-dday.tba { color: var(--muted); font-weight: 400; }
+.conf-date { white-space: normal; min-width: 130px; }
+.conf-place { color: var(--muted); min-width: 140px; }
+@media (max-width: 760px) {
+  .conf-table thead { display: none; }
+  .conf-table, .conf-table tbody, .conf-table tr, .conf-table td { display: block; width: 100%; }
+  .conf-table tr { position: relative; padding: 12px; border-bottom: 1px solid var(--line); }
+  .conf-table tr[hidden] { display: none; }
+  .conf-table td { padding: 2px 0; border: none; }
+  .conf-dday { position: absolute; top: 12px; right: 12px; width: auto !important; }
+  .conf-full { max-width: none; padding-right: 60px; }
+  .conf-dls { margin-top: 6px; }
+}

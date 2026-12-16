@@ -1,0 +1,1665 @@
+{
+ "ASPLOS": {
+  "confs": [
+   {
+    "date": "April 19-23, 2021",
+    "id": "asplos21",
+    "link": "https://asplos-conference.org/",
+    "place": "Virtual",
+    "timeline": [
+     {
+      "abstract_deadline": "2020-08-14 14:59:59",
+      "deadline": "2020-08-21 14:59:59"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2021
+   },
+   {
+    "date": "March 2-4, 2022",
+    "id": "asplos22",
+    "link": "https://asplos-conference.org/",
+    "place": "Lausanne, Switzerland",
+    "timeline": [
+     {
+      "abstract_deadline": "2021-08-06 14:59:59",
+      "deadline": "2021-08-13 14:59:59"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2022
+   },
+   {
+    "date": "March 27-29, 2023",
+    "id": "asplos23",
+    "link": "https://asplos-conference.org/asplos-2023-cfp/",
+    "place": "Vancouver, Canada",
+    "timeline": [
+     {
+      "abstract_deadline": "2022-03-24 19:59:59",
+      "comment": "Spring Submission Deadline",
+      "deadline": "2022-03-31 18:00:00"
+     },
+     {
+      "abstract_deadline": "2022-06-30 18:00:00",
+      "comment": "Summer Submission Deadline",
+      "deadline": "2022-07-07 18:00:00"
+     },
+     {
+      "abstract_deadline": "2022-10-13 18:00:00",
+      "comment": "Fall; later portal upload cutoff has unconfirmed scope",
+      "deadline": "2022-10-20 18:00:00"
+     }
+    ],
+    "timezone": "UTC-4",
+    "year": 2023
+   },
+   {
+    "date": "April 28-May 1, 2024",
+    "id": "asplos24",
+    "link": "https://www.asplos-conference.org/asplos2024/cfp/",
+    "place": "San Diego, CA, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2023-04-14 03:00:00",
+      "comment": "Spring Submission Deadline",
+      "deadline": "2023-04-21 03:00:00"
+     },
+     {
+      "abstract_deadline": "2023-08-04 03:00:00",
+      "comment": "Summer Submission Deadline",
+      "deadline": "2023-08-11 03:00:00"
+     },
+     {
+      "abstract_deadline": "2023-11-25 04:00:00",
+      "comment": "Fall Submission Deadline",
+      "deadline": "2023-12-01 04:00:00"
+     }
+    ],
+    "timezone": "UTC+8",
+    "year": 2024
+   },
+   {
+    "date": "April 1-3, 2025",
+    "id": "asplos25",
+    "link": "https://www.asplos-conference.org/asplos2025/cfp/",
+    "place": "Rotterdam, The Netherlands",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-02-23 23:59:59",
+      "comment": "Spring Submission Deadline",
+      "deadline": "2024-03-01 23:59:59"
+     },
+     {
+      "abstract_deadline": "2024-06-18 02:59:00",
+      "comment": "Summer Submission Deadline",
+      "deadline": "2024-06-24 23:59:59"
+     },
+     {
+      "comment": "Fall Submission Deadline",
+      "deadline": "2024-10-18 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2025
+   },
+   {
+    "date": "March 23-26, 2026",
+    "id": "asplos26",
+    "link": "https://www.asplos-conference.org/asplos2026/cfp/",
+    "place": "Pittsburgh, PA, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-03-06 00:59:59",
+      "comment": "Spring; later portal upload cutoff has unconfirmed scope",
+      "deadline": "2025-03-12 23:59:59"
+     },
+     {
+      "abstract_deadline": "2025-08-14 07:59:00",
+      "comment": "Summer; later portal upload cutoff has unconfirmed scope",
+      "deadline": "2025-08-20 23:59:59"
+     }
+    ],
+    "timezone": "UTC-4",
+    "year": 2026
+   },
+   {
+    "date": "April 11-15, 2027",
+    "id": "asplos27",
+    "link": "https://www.asplos-conference.org/asplos2027/cfp/",
+    "place": "Heraklion, Crete, Greece",
+    "timeline": [
+     {
+      "comment": "April Cycle Submission Deadline",
+      "deadline": "2026-04-15 23:59:59",
+      "rebuttal_deadline": "2026-07-09 23:59:59"
+     },
+     {
+      "comment": "September Cycle Submission Deadline",
+      "deadline": "2026-09-09 23:59:59",
+      "rebuttal_deadline": "2026-12-04 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2027
+   }
+  ],
+  "dblp": "asplos",
+  "description": "International Conference on Architectural Support for Programming Languages and Operating Systems",
+  "rank": {
+   "ccf": "A",
+   "core": "A*",
+   "thcpl": "A"
+  },
+  "sub": "DS",
+  "title": "ASPLOS"
+ },
+ "CoRL": {
+  "confs": [
+   {
+    "date": "November 8-11, 2021",
+    "id": "corl21",
+    "link": "https://2021.corl.org/",
+    "place": "London, UK (Hybrid)",
+    "timeline": [
+     {
+      "deadline": "2021-06-18 23:59:59"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2021
+   },
+   {
+    "date": "December 15-18, 2022",
+    "id": "corl22",
+    "link": "https://web.archive.org/web/20221215143549/https://corl2022.org/",
+    "place": "Auckland, New Zealand (Hybrid)",
+    "timeline": [
+     {
+      "comment": "Conflicting official submission cutoffs.",
+      "deadline": "TBD"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2022
+   },
+   {
+    "date": "November 7-9, 2023",
+    "id": "corl23",
+    "link": "https://www.corl2023.org/",
+    "place": "Atlanta, Georgia, USA (Hybrid)",
+    "timeline": [
+     {
+      "deadline": "2023-06-08 23:59:59"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2023
+   },
+   {
+    "date": "November 6-8, 2024",
+    "id": "corl24",
+    "link": "https://2024.corl.org/",
+    "place": "Munich, Germany (Hybrid)",
+    "timeline": [
+     {
+      "deadline": "2024-06-06 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2024
+   },
+   {
+    "date": "September 28-30, 2025",
+    "id": "corl25",
+    "link": "https://2025.corl.org/",
+    "place": "Seoul, Korea",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-04-23 23:59:59",
+      "deadline": "2025-04-30 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2025
+   },
+   {
+    "date": "November 9-11, 2026",
+    "id": "corl26",
+    "link": "https://www.corl.org/",
+    "place": "Austin, Texas, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-05-25 23:59:59",
+      "deadline": "2026-05-28 23:59:59",
+      "decision_deadline": "2026-09-04 23:59:59",
+      "rebuttal_deadline": "2026-08-11 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2026
+   }
+  ],
+  "dblp": "corl",
+  "description": "The Conference on Robot Learning",
+  "rank": {
+   "ccf": "N",
+   "core": "N",
+   "thcpl": "N"
+  },
+  "sub": "AI",
+  "title": "CoRL"
+ },
+ "DAC": {
+  "confs": [
+   {
+    "date": "December 6-9, 2021",
+    "id": "dac21",
+    "link": "https://dac.com/58th-dac",
+    "place": "San Francisco, CA, USA / Hybrid",
+    "timeline": [
+     {
+      "abstract_deadline": "2020-11-16 17:00:00",
+      "deadline": "2020-11-23 17:00:00"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2021
+   },
+   {
+    "date": "July 11-14, 2022",
+    "id": "dac22",
+    "link": "https://www.dac.com/DAC-2022",
+    "place": "San Francisco, CA",
+    "timeline": [
+     {
+      "abstract_deadline": "2021-11-15 17:00:00",
+      "deadline": "2021-11-22 17:00:00"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2022
+   },
+   {
+    "date": "July 10-13, 2023",
+    "id": "dac23",
+    "link": "https://www.dac.com/Conference/2023-Call-for-Contributions",
+    "place": "San Francisco, CA",
+    "timeline": [
+     {
+      "abstract_deadline": "2022-11-14 17:00:00",
+      "deadline": "2022-11-21 17:00:00"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2023
+   },
+   {
+    "date": "June 23-27, 2024",
+    "id": "dac24",
+    "link": "https://www.dac.com/Conference/2024-Call-for-Contributions",
+    "place": "San Francisco, CA",
+    "timeline": [
+     {
+      "abstract_deadline": "2023-11-13 17:00:00",
+      "deadline": "2023-11-20 17:00:00"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2024
+   },
+   {
+    "date": "June 22-25, 2025",
+    "id": "dac25",
+    "link": "https://www.dac.com/Conference/2025-Call-for-Contributions",
+    "place": "San Francisco, CA",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-11-12 17:00:00",
+      "deadline": "2024-11-20 17:00:00"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2025
+   },
+   {
+    "date": "July 26-29, 2026",
+    "id": "dac26",
+    "link": "https://dac.com/2026/call-for-contributions",
+    "place": "Long Beach, CA",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-11-11 17:00:00",
+      "deadline": "2025-11-19 17:00:00"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2026
+   },
+   {
+    "date": "July 11-14, 2027",
+    "id": "dac27",
+    "link": "https://dac.com/2027/authors/call-for-contributions",
+    "place": "San Jose, CA",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-11-11 17:00:00",
+      "deadline": "2026-11-18 17:00:00",
+      "decision_deadline": "2027-03-09 03:59:59"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2027
+   }
+  ],
+  "dblp": "dac",
+  "description": "Design Automation Conference",
+  "rank": {
+   "ccf": "A",
+   "core": "A*",
+   "thcpl": "A"
+  },
+  "sub": "DS",
+  "title": "DAC"
+ },
+ "DATE": {
+  "confs": [
+   {
+    "date": "February 2-4, 2021",
+    "id": "date2021",
+    "link": "https://date21.date-conference.com/",
+    "place": "Virtual",
+    "timeline": [
+     {
+      "abstract_deadline": "2020-09-14 23:59:59",
+      "deadline": "2020-09-21 23:59:59"
+     }
+    ],
+    "timezone": "UTC+1",
+    "year": 2021
+   },
+   {
+    "date": "March 14-23, 2022",
+    "id": "date2022",
+    "link": "https://date22.date-conference.com/",
+    "place": "Virtual",
+    "timeline": [
+     {
+      "abstract_deadline": "2021-09-12 23:59:59",
+      "deadline": "2021-09-19 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2022
+   },
+   {
+    "date": "April 17-19, 2023",
+    "id": "date2023",
+    "link": "https://www.date-conference.com/",
+    "place": "Antwerp, BE",
+    "timeline": [
+     {
+      "abstract_deadline": "2022-09-18 23:59:59",
+      "deadline": "2022-09-25 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2023
+   },
+   {
+    "date": "March 25-27, 2024",
+    "id": "date2024",
+    "link": "https://www.date-conference.com/",
+    "place": "Valencia, Spain",
+    "timeline": [
+     {
+      "abstract_deadline": "2023-09-10 23:59:59",
+      "deadline": "2023-09-17 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2024
+   },
+   {
+    "date": "March 31- April 2, 2025",
+    "id": "date2025",
+    "link": "https://www.date-conference.com/date-2025-call-papers",
+    "place": "Palais des congrès de Lyon, Lyon, France",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-09-15 23:59:59",
+      "deadline": "2024-09-22 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2025
+   },
+   {
+    "date": "April 20- April 22, 2026",
+    "id": "date2026",
+    "link": "https://www.date-conference.com/call-for-papers",
+    "place": "Verona, Italy",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-09-07 23:59:59",
+      "deadline": "2025-09-14 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2026
+   },
+   {
+    "date": "March 22-24, 2027",
+    "id": "date2027",
+    "link": "https://www.date-conference.com/call-for-papers",
+    "place": "Dresden, Germany",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-09-13 23:59:00",
+      "deadline": "2026-09-20 23:59:00",
+      "decision_deadline": "2026-11-23 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2027
+   }
+  ],
+  "dblp": "date",
+  "description": "Design, Automation & Test in Europe",
+  "rank": {
+   "ccf": "B",
+   "core": "A",
+   "thcpl": "B"
+  },
+  "sub": "DS",
+  "title": "DATE"
+ },
+ "HPCA": {
+  "confs": [
+   {
+    "date": "March 1-3, 2021",
+    "id": "hpca21",
+    "link": "https://hpca-conf.org/2021/",
+    "place": "Virtual",
+    "timeline": [
+     {
+      "abstract_deadline": "2020-07-24 23:59:59",
+      "deadline": "2020-07-31 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2021
+   },
+   {
+    "date": "April 4-6, 2022",
+    "id": "hpca22",
+    "link": "https://hpca-conf.org/2022/",
+    "place": "Virtual",
+    "timeline": [
+     {
+      "abstract_deadline": "2021-07-23 23:59:59",
+      "deadline": "2021-07-30 23:59:59"
+     }
+    ],
+    "timezone": "UTC+0",
+    "year": 2022
+   },
+   {
+    "date": "February 27-March 1, 2023",
+    "id": "hpca23",
+    "link": "https://hpca-conf.org/2023/",
+    "place": "Montreal, QC, Canada",
+    "timeline": [
+     {
+      "abstract_deadline": "2022-07-25 23:59:59",
+      "deadline": "2022-08-01 23:59:59"
+     }
+    ],
+    "timezone": "UTC",
+    "year": 2023
+   },
+   {
+    "date": "March 4-6, 2024",
+    "id": "hpca24",
+    "link": "https://hpca-conf.org/2024/",
+    "place": "Edinburgh, Scotland, UK",
+    "timeline": [
+     {
+      "abstract_deadline": "2023-07-28 23:59:59",
+      "deadline": "2023-08-04 23:59:59"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2024
+   },
+   {
+    "date": "March 3-5, 2025",
+    "id": "hpca25",
+    "link": "https://hpca-conf.org/2025/",
+    "place": "Las Vegas, USA.",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-07-27 06:59:59",
+      "deadline": "2024-08-03 06:59:59"
+     }
+    ],
+    "timezone": "UTC",
+    "year": 2025
+   },
+   {
+    "date": "February 2-4, 2026",
+    "id": "hpca26",
+    "link": "https://hpca-conf.org/2026/",
+    "place": "Sydney, NSW, Australia",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-07-25 23:59:59",
+      "deadline": "2025-08-01 23:59:59"
+     }
+    ],
+    "timezone": "UTC",
+    "year": 2026
+   },
+   {
+    "date": "March 20-24, 2027",
+    "id": "hpca27",
+    "link": "https://conf.researchr.org/home/hpca-2027",
+    "place": "Salt Lake City, Utah",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-07-24 23:59:59",
+      "deadline": "2026-07-31 23:59:59",
+      "decision_deadline": "2026-11-06 23:59:59",
+      "rebuttal_deadline": "2026-10-11 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2027
+   }
+  ],
+  "dblp": "hpca",
+  "description": "IEEE International Symposium on High-Performance Computer Architecture",
+  "rank": {
+   "ccf": "A",
+   "core": "A*",
+   "thcpl": "A"
+  },
+  "sub": "DS",
+  "title": "HPCA"
+ },
+ "ICLR": {
+  "confs": [
+   {
+    "date": "May 3-7, 2021",
+    "id": "iclr21",
+    "link": "https://iclr.cc/Conferences/2021",
+    "place": "Virtual conference",
+    "timeline": [
+     {
+      "abstract_deadline": "2020-09-28 08:00:00",
+      "deadline": "2020-10-02 08:00:00"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2021
+   },
+   {
+    "date": "April 25-29, 2022",
+    "id": "iclr22",
+    "link": "https://iclr.cc/Conferences/2022",
+    "place": "Virtual conference",
+    "timeline": [
+     {
+      "abstract_deadline": "2021-09-28 17:00:00",
+      "deadline": "2021-10-05 17:00:00"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2022
+   },
+   {
+    "date": "May 01-04, 2023",
+    "id": "iclr23",
+    "link": "https://iclr.cc/Conferences/2023",
+    "place": "Kigali, Rwanda (Hybrid)",
+    "timeline": [
+     {
+      "abstract_deadline": "2022-09-21 23:59:59",
+      "deadline": "2022-09-28 23:59:59"
+     }
+    ],
+    "timezone": "UTC-12",
+    "year": 2023
+   },
+   {
+    "date": "May 07-10, 2024",
+    "id": "iclr24",
+    "link": "https://iclr.cc/Conferences/2024",
+    "place": "Vienna, Austria",
+    "timeline": [
+     {
+      "abstract_deadline": "2023-09-23 23:59:59",
+      "deadline": "2023-09-28 23:59:59"
+     }
+    ],
+    "timezone": "UTC-12",
+    "year": 2024
+   },
+   {
+    "date": "April 24-26, 2025",
+    "id": "iclr25",
+    "link": "https://iclr.cc/Conferences/2025",
+    "place": "Singapore",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-09-27 23:59:59",
+      "deadline": "2024-10-01 23:59:59"
+     }
+    ],
+    "timezone": "UTC-12",
+    "year": 2025
+   },
+   {
+    "date": "April 23-25, 2026",
+    "id": "iclr26",
+    "link": "https://iclr.cc/Conferences/2026",
+    "place": "Rio de Janeiro, Brazil",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-09-19 23:59:59",
+      "deadline": "2025-09-24 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2026
+   },
+   {
+    "date": "April 26-28, 2027",
+    "id": "iclr27",
+    "link": "https://iclr.cc/Conferences/2027",
+    "place": "San Francisco, CA, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-09-18 23:59:59",
+      "deadline": "2026-09-25 23:59:59",
+      "decision_deadline": "2026-12-16 23:59:59",
+      "rebuttal_deadline": "2026-11-18 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2027
+   }
+  ],
+  "dblp": "iclr",
+  "description": "International Conference on Learning Representations",
+  "rank": {
+   "ccf": "A",
+   "core": "A*",
+   "thcpl": "A"
+  },
+  "sub": "AI",
+  "title": "ICLR"
+ },
+ "ICRA": {
+  "confs": [
+   {
+    "date": "TBD",
+    "id": "icra21",
+    "link": "https://web.archive.org/web/20210615211913/http://ieee-icra.org/",
+    "place": "Xi'an, China (Hybrid)",
+    "timeline": [
+     {
+      "comment": "RA-L with ICRA option",
+      "deadline": "2020-10-15 23:59:59"
+     },
+     {
+      "comment": "Conference papers",
+      "deadline": "2020-10-31 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2021
+   },
+   {
+    "date": "May 24-26, 2022",
+    "id": "icra22",
+    "link": "https://ewh.ieee.org/soc/ras/conf/fullysponsored/icra/2022/icra2022.org/",
+    "place": "Philadelphia (PA), USA (Hybrid)",
+    "timeline": [
+     {
+      "comment": "RA-L with ICRA option",
+      "deadline": "2021-09-09 23:59:59"
+     },
+     {
+      "comment": "Conference papers",
+      "deadline": "2021-09-15 23:59:59"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2022
+   },
+   {
+    "date": "May 30 - June 1, 2023",
+    "id": "icra23",
+    "link": "https://ewh.ieee.org/soc/ras/conf/fullysponsored/icra/ICRA%202023/www.icra2023.org/",
+    "place": "ExCeL London, UK (Hybrid)",
+    "timeline": [
+     {
+      "deadline": "2022-09-15 23:59:59"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2023
+   },
+   {
+    "date": "May 14-16, 2024",
+    "id": "icra24",
+    "link": "https://2024.ieee-icra.org",
+    "place": "Yokohama, Japan (Hybrid)",
+    "timeline": [
+     {
+      "deadline": "2023-09-15 23:59:59"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2024
+   },
+   {
+    "date": "May 20-22, 2025",
+    "id": "icra25",
+    "link": "https://2025.ieee-icra.org",
+    "place": "Atlanta (GA), USA",
+    "timeline": [
+     {
+      "deadline": "2024-09-16 23:59:59"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2025
+   },
+   {
+    "date": "June 2-4, 2026",
+    "id": "icra26",
+    "link": "https://2026.ieee-icra.org/",
+    "place": "Vienna, Austria",
+    "timeline": [
+     {
+      "deadline": "2025-09-15 23:59:59"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2026
+   },
+   {
+    "date": "May 24-28, 2027",
+    "id": "icra27",
+    "link": "https://2027.ieee-icra.org/",
+    "place": "Seoul, Republic of Korea",
+    "timeline": [
+     {
+      "comment": "Extended submission deadline",
+      "deadline": "2026-09-16 23:59:59",
+      "decision_deadline": "2027-02-01 03:59:59"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2027
+   }
+  ],
+  "dblp": "icra",
+  "description": "IEEE International Conference on Robotics and Automation",
+  "rank": {
+   "ccf": "B",
+   "core": "A*",
+   "thcpl": "A"
+  },
+  "sub": "AI",
+  "title": "ICRA"
+ },
+ "IROS": {
+  "confs": [
+   {
+    "date": "September 28-30, 2021",
+    "id": "iros21",
+    "link": "https://www.iros2021.org/",
+    "place": "Virtual",
+    "timeline": [
+     {
+      "comment": "RA-L with IROS option",
+      "deadline": "2021-02-24 23:59:59"
+     },
+     {
+      "comment": "Conference papers",
+      "deadline": "2021-03-05 23:59:59"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2021
+   },
+   {
+    "date": "October 23-26, 2022",
+    "id": "iros22",
+    "link": "https://iros2022.org/",
+    "place": "Kyoto, Japan (Hybrid)",
+    "timeline": [
+     {
+      "comment": "RA-L with IROS option",
+      "deadline": "2022-02-24 23:59:59"
+     },
+     {
+      "comment": "Conference papers",
+      "deadline": "2022-03-01 23:59:59"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2022
+   },
+   {
+    "date": "October 2-4, 2023",
+    "id": "iros23",
+    "link": "https://2023.ieee-iros.org/",
+    "place": "Detroit, Michigan, USA",
+    "timeline": [
+     {
+      "deadline": "2023-03-02 23:59:59"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2023
+   },
+   {
+    "date": "October 15-18, 2024",
+    "id": "iros24",
+    "link": "http://iros2024-abudhabi.org/",
+    "place": "Abu Dhabi, UAE",
+    "timeline": [
+     {
+      "deadline": "2024-03-15 23:59:59"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2024
+   },
+   {
+    "date": "October 21-23, 2025",
+    "id": "iros25",
+    "link": "http://www.iros25.org/",
+    "place": "Hangzhou, China",
+    "timeline": [
+     {
+      "deadline": "2025-03-01 23:59:59"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2025
+   },
+   {
+    "date": "September 27 - October 1, 2026",
+    "id": "iros26",
+    "link": "https://2026.ieee-iros.org/",
+    "place": "Pittsburgh, PA, USA",
+    "timeline": [
+     {
+      "deadline": "2026-03-02 23:59:59"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2026
+   },
+   {
+    "date": "September 27 - October 1, 2027",
+    "id": "iros27",
+    "link": "https://2027.ieee-iros.org/",
+    "place": "Florence, Italy",
+    "timeline": [
+     {
+      "comment": "Paper submission deadline: March 1, 2027; exact cutoff time and timezone not specified on the official IEEE RAS event page",
+      "deadline": "2027-03-01 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2027
+   }
+  ],
+  "dblp": "iros",
+  "description": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
+  "rank": {
+   "ccf": "C",
+   "core": "A",
+   "thcpl": "B"
+  },
+  "sub": "AI",
+  "title": "IROS"
+ },
+ "ISCA": {
+  "confs": [
+   {
+    "date": "June 14-16, 2021",
+    "id": "isca21",
+    "link": "https://www.iscaconf.org/isca2021/",
+    "place": "Virtual",
+    "timeline": [
+     {
+      "abstract_deadline": "2020-11-20 11:59:59",
+      "deadline": "2020-11-24 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2021
+   },
+   {
+    "date": "June 19-22, 2022",
+    "id": "isca22",
+    "link": "https://www.iscaconf.org/isca2022/",
+    "place": "New York City, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2021-11-16 23:59:59",
+      "deadline": "2021-11-23 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2022
+   },
+   {
+    "date": "June 19-21, 2023",
+    "id": "isca23",
+    "link": "https://www.iscaconf.org/isca2023/",
+    "place": "Orlando, FL, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2022-11-14 23:59:59",
+      "deadline": "2022-11-21 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2023
+   },
+   {
+    "date": "July 1-3, 2024",
+    "id": "isca24",
+    "link": "https://iscaconf.org/isca2024/",
+    "place": "Buenos Aires, Argentina",
+    "timeline": [
+     {
+      "abstract_deadline": "2023-11-14 23:59:59",
+      "deadline": "2023-11-21 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2024
+   },
+   {
+    "date": "June 22-25, 2025",
+    "id": "isca25",
+    "link": "https://iscaconf.org/isca2025/",
+    "place": "Tokyo, Japan",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-11-15 23:59:59",
+      "deadline": "2024-11-22 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2025
+   },
+   {
+    "date": "June 29-July 1, 2026",
+    "id": "isca26",
+    "link": "https://iscaconf.org/isca2026/",
+    "place": "Raleigh, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-11-10 23:59:59",
+      "deadline": "2025-11-17 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2026
+   },
+   {
+    "date": "June 5-9, 2027",
+    "id": "isca27",
+    "link": "https://iscaconf.org/isca2027/",
+    "place": "Atlanta, Georgia, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-11-09 23:59:59",
+      "comment": "Main Track; rebuttal/revision period: February 16-March 8, 2027",
+      "deadline": "2026-11-16 23:59:59",
+      "decision_deadline": "2027-03-26 23:59:59",
+      "rebuttal_deadline": "2027-03-08 23:59:59"
+     },
+     {
+      "abstract_deadline": "2026-12-06 23:59:59",
+      "comment": "Industry Track; rebuttal period: February 15-26, 2027",
+      "deadline": "2026-12-13 23:59:59",
+      "decision_deadline": "2027-03-26 23:59:59",
+      "rebuttal_deadline": "2027-02-26 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2027
+   }
+  ],
+  "dblp": "isca",
+  "description": "International Symposium on Computer Architecture",
+  "rank": {
+   "ccf": "A",
+   "core": "A*",
+   "thcpl": "A"
+  },
+  "sub": "DS",
+  "title": "ISCA"
+ },
+ "MICRO": {
+  "confs": [
+   {
+    "date": "October 19-21, 2021",
+    "id": "micro21",
+    "link": "https://www.microarch.org/micro54/",
+    "place": "Virtual",
+    "timeline": [
+     {
+      "abstract_deadline": "2021-04-09 23:59:59",
+      "deadline": "2021-04-16 23:59:59"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2021
+   },
+   {
+    "date": "October 3-5, 2022",
+    "id": "micro22",
+    "link": "https://www.microarch.org/micro55/",
+    "place": "Chicago, Illinois, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2022-04-14 23:59:59",
+      "deadline": "2022-04-21 23:59:59"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2022
+   },
+   {
+    "date": "October 30-November 1, 2023",
+    "id": "micro23",
+    "link": "https://www.microarch.org/micro56/",
+    "place": "Toronto, Canada",
+    "timeline": [
+     {
+      "abstract_deadline": "2023-04-21 23:59:59",
+      "deadline": "2023-04-28 23:59:59"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2023
+   },
+   {
+    "date": "November 4-6, 2024",
+    "id": "micro24",
+    "link": "https://microarch.org/micro57/",
+    "place": "Austin, Texas, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-04-11 23:59:59",
+      "deadline": "2024-04-18 23:59:59"
+     }
+    ],
+    "timezone": "UTC-5",
+    "year": 2024
+   },
+   {
+    "date": "October 20-22, 2025",
+    "id": "micro25",
+    "link": "https://microarch.org/micro58/",
+    "place": "Seoul, Korea",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-04-04 23:59:59",
+      "deadline": "2025-04-11 23:59:59"
+     }
+    ],
+    "timezone": "UTC-4",
+    "year": 2025
+   },
+   {
+    "date": "November 2-4, 2026",
+    "id": "micro26",
+    "link": "https://microarch.org/micro59/",
+    "place": "Athens, Greece",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-03-31 23:59:59",
+      "deadline": "2026-04-07 23:59:59"
+     }
+    ],
+    "timezone": "UTC-4",
+    "year": 2026
+   }
+  ],
+  "dblp": "micro",
+  "description": "IEEE/ACM International Symposium on Microarchitecture",
+  "rank": {
+   "ccf": "A",
+   "core": "A",
+   "thcpl": "A"
+  },
+  "sub": "DS",
+  "title": "MICRO"
+ },
+ "MLSys": {
+  "confs": [
+   {
+    "date": "April 6-8, 2021",
+    "id": "mlsys21",
+    "link": "https://mlsys.org/Conferences/2021",
+    "place": "virtual",
+    "timeline": [
+     {
+      "deadline": "2020-10-11 00:00:00"
+     }
+    ],
+    "timezone": "UTC",
+    "year": 2021
+   },
+   {
+    "date": "August 29-31, 2022",
+    "id": "mlsys22",
+    "link": "https://mlsys.org/Conferences/2022",
+    "place": "Santa Clara, USA",
+    "timeline": [
+     {
+      "deadline": "2021-10-15 20:00:00"
+     }
+    ],
+    "timezone": "UTC",
+    "year": 2022
+   },
+   {
+    "date": "June 5-7, 2023",
+    "id": "mlsys23",
+    "link": "https://mlsys.org/Conferences/2023",
+    "place": "Miami, USA",
+    "timeline": [
+     {
+      "deadline": "2022-10-28 20:00:00"
+     }
+    ],
+    "timezone": "UTC",
+    "year": 2023
+   },
+   {
+    "date": "May 14-16, 2024",
+    "id": "mlsys24",
+    "link": "https://mlsys.org/Conferences/2024",
+    "place": "Santa Clara, USA",
+    "timeline": [
+     {
+      "comment": "October 27, 2023 clock conflict: CFP 20:00 UTC; Dates page 04:00 UTC.",
+      "deadline": "TBD"
+     }
+    ],
+    "timezone": "UTC",
+    "year": 2024
+   },
+   {
+    "date": "May 13-15, 2025",
+    "id": "mlsys25",
+    "link": "https://mlsys.org/Conferences/2025",
+    "place": "Santa Clara, USA",
+    "timeline": [
+     {
+      "deadline": "2024-10-31 20:00:00"
+     }
+    ],
+    "timezone": "UTC",
+    "year": 2025
+   },
+   {
+    "date": "May 19-21, 2026",
+    "id": "mlsys26",
+    "link": "https://mlsys.org/Conferences/2026",
+    "place": "Bellevue, Washington, USA",
+    "timeline": [
+     {
+      "deadline": "2025-10-30 20:00:00"
+     }
+    ],
+    "timezone": "UTC",
+    "year": 2026
+   },
+   {
+    "date": "June 22-24, 2027",
+    "id": "mlsys27",
+    "link": "https://mlsys.org/",
+    "place": "Bellevue, Washington, USA",
+    "timeline": [
+     {
+      "deadline": "2026-10-30 21:00:00",
+      "decision_deadline": "2027-02-28 21:00:00",
+      "rebuttal_deadline": "2027-01-21 20:00:00"
+     }
+    ],
+    "timezone": "UTC",
+    "year": 2027
+   }
+  ],
+  "dblp": "mlsys",
+  "description": "Conference on Machine Learning and Systems",
+  "rank": {
+   "ccf": "N",
+   "core": "N",
+   "thcpl": "N"
+  },
+  "sub": "MX",
+  "title": "MLSys"
+ },
+ "NeurIPS": {
+  "confs": [
+   {
+    "date": "December 7-10, 2021",
+    "id": "nips21",
+    "link": "https://neurips.cc/Conferences/2021/",
+    "place": "Virtual",
+    "timeline": [
+     {
+      "abstract_deadline": "2021-05-21 20:00:00",
+      "deadline": "2021-05-28 20:00:00"
+     }
+    ],
+    "timezone": "UTC+0",
+    "year": 2021
+   },
+   {
+    "date": "November 28-December 1 (In-person) and December 6-8 (Virtual), 2022",
+    "id": "nips22",
+    "link": "https://neurips.cc/Conferences/2022",
+    "place": "New Orleans, Louisiana, USA (Hybrid)",
+    "timeline": [
+     {
+      "abstract_deadline": "2022-05-16 20:00:00",
+      "deadline": "2022-05-19 20:00:00"
+     }
+    ],
+    "timezone": "UTC+0",
+    "year": 2022
+   },
+   {
+    "date": "December 12-14, 2023",
+    "id": "nips23",
+    "link": "https://neurips.cc/Conferences/2023",
+    "place": "New Orleans, Louisiana, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2023-05-11 20:00:00",
+      "deadline": "2023-05-17 20:00:00"
+     }
+    ],
+    "timezone": "UTC+0",
+    "year": 2023
+   },
+   {
+    "date": "December 11-13, 2024",
+    "id": "nips24",
+    "link": "https://neurips.cc/Conferences/2024",
+    "place": "Vancouver, Canada",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-05-15 20:00:00",
+      "deadline": "2024-05-22 20:00:00"
+     }
+    ],
+    "timezone": "UTC+0",
+    "year": 2024
+   },
+   {
+    "date": "December 3-5 (San Diego and Mexico City), 2025",
+    "id": "nips25",
+    "link": "https://neurips.cc/Conferences/2025",
+    "place": "San Diego Convention Center, USA; Mexico City, Mexico",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-05-11 23:59:59",
+      "deadline": "2025-05-15 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2025
+   },
+   {
+    "date": "December 8-10 (Sydney), December 9-11 (Atlanta and Paris), 2026",
+    "id": "nips26",
+    "link": "https://neurips.cc/Conferences/2026",
+    "place": "Sydney, Australia; Atlanta, USA; Paris, France",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-05-05 11:59:59",
+      "deadline": "2026-05-07 11:59:59",
+      "decision_deadline": "2026-09-25 11:59:59",
+      "rebuttal_deadline": "2026-08-04 11:59:59"
+     }
+    ],
+    "timezone": "UTC+0",
+    "year": 2026
+   }
+  ],
+  "dblp": "nips",
+  "description": "Conference on Neural Information Processing Systems",
+  "rank": {
+   "ccf": "A",
+   "core": "A*",
+   "thcpl": "A"
+  },
+  "sub": "AI",
+  "title": "NeurIPS"
+ },
+ "OSDI": {
+  "confs": [
+   {
+    "date": "July 14-16, 2021",
+    "id": "osdi2021",
+    "link": "https://www.usenix.org/conference/osdi21",
+    "place": "Online",
+    "timeline": [
+     {
+      "abstract_deadline": "2020-12-03 15:00:00",
+      "deadline": "2020-12-10 15:00:00"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2021
+   },
+   {
+    "date": "July 11-13, 2022",
+    "id": "osdi2022",
+    "link": "https://www.usenix.org/conference/osdi22",
+    "place": "Omni La Costa Resort & Spa in Carlsbad, CA, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2021-12-07 22:59:59",
+      "deadline": "2021-12-14 22:59:59"
+     }
+    ],
+    "timezone": "UTC",
+    "year": 2022
+   },
+   {
+    "date": "July 10-12, 2023",
+    "id": "osdi2023",
+    "link": "https://www.usenix.org/conference/osdi23",
+    "place": "Boston, MA, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2022-12-06 22:59:59",
+      "deadline": "2022-12-13 22:59:59"
+     }
+    ],
+    "timezone": "UTC",
+    "year": 2023
+   },
+   {
+    "date": "July 10-12, 2024",
+    "id": "osdi2024",
+    "link": "https://www.usenix.org/conference/osdi24",
+    "place": "Santa Clara, CA, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2023-11-30 22:59:59",
+      "deadline": "2023-12-07 22:59:59"
+     }
+    ],
+    "timezone": "UTC",
+    "year": 2024
+   },
+   {
+    "date": "July 7-9, 2025",
+    "id": "osdi2025",
+    "link": "https://www.usenix.org/conference/osdi25",
+    "place": "Boston, MA, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-12-03 22:59:59",
+      "deadline": "2024-12-10 22:59:59"
+     }
+    ],
+    "timezone": "UTC",
+    "year": 2025
+   },
+   {
+    "date": "July 13-15, 2026",
+    "id": "osdi2026",
+    "link": "https://www.usenix.org/conference/osdi26",
+    "place": "Seattle, WA, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-12-04 22:59:59",
+      "deadline": "2025-12-11 22:59:59"
+     }
+    ],
+    "timezone": "UTC",
+    "year": 2026
+   },
+   {
+    "date": "July 7-9, 2027",
+    "id": "osdi2027",
+    "link": "https://www.usenix.org/conference/osdi27",
+    "place": "Baltimore, MD, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-12-01 22:59:59",
+      "deadline": "2026-12-08 22:59:59",
+      "decision_deadline": "2027-03-17 11:59:59"
+     }
+    ],
+    "timezone": "UTC",
+    "year": 2027
+   }
+  ],
+  "dblp": "osdi",
+  "description": "USENIX Symposium on Operating Systems Design and Implementation",
+  "rank": {
+   "ccf": "A",
+   "core": "A*",
+   "thcpl": "A"
+  },
+  "sub": "SE",
+  "title": "OSDI"
+ },
+ "RSS": {
+  "confs": [
+   {
+    "date": "July 12-16, 2021",
+    "id": "rss21",
+    "link": "https://roboticsconference.org/2021/",
+    "place": "Virtual",
+    "timeline": [
+     {
+      "deadline": "2021-03-01 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2021
+   },
+   {
+    "date": "June 27 - July 1, 2022",
+    "id": "rss22",
+    "link": "https://roboticsconference.org/2022/",
+    "place": "New York City, USA (Hybrid)",
+    "timeline": [
+     {
+      "comment": "Paper deadline conflict: CFP January 28 23:59 AoE; final homepage January 29 11:59 AoE",
+      "deadline": "TBD"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2022
+   },
+   {
+    "date": "July 10-14, 2023",
+    "id": "rss23",
+    "link": "https://roboticsconference.org/2023/",
+    "place": "Daegu, Republic of Korea",
+    "timeline": [
+     {
+      "deadline": "2023-02-03 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2023
+   },
+   {
+    "date": "July 15-19, 2024",
+    "id": "rss24",
+    "link": "https://roboticsconference.org/2024/",
+    "place": "Delft, Netherlands",
+    "timeline": [
+     {
+      "deadline": "2024-02-02 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2024
+   },
+   {
+    "date": "June 21-25, 2025",
+    "id": "rss25",
+    "link": "https://roboticsconference.org/2025/",
+    "place": "Los Angeles, California, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-01-17 23:59:59",
+      "comment": "Initial semi-complete paper required; title, abstract and authors become final",
+      "deadline": "2025-01-24 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2025
+   },
+   {
+    "date": "July 13-17, 2026",
+    "id": "rss26",
+    "link": "https://roboticsconference.org/2026/",
+    "place": "Sydney, Australia",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-01-23 23:59:59",
+      "deadline": "2026-01-30 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2026
+   },
+   {
+    "date": "July 6-11, 2027",
+    "id": "rss27",
+    "link": "https://roboticsconference.org/",
+    "place": "Athens, Greece",
+    "timeline": [
+     {
+      "comment": "Stage 1: initial 6-page extended abstract submission",
+      "deadline": "2026-12-04 23:59:59",
+      "decision_deadline": "2027-04-30 23:59:59",
+      "rebuttal_deadline": "2027-02-12 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2027
+   }
+  ],
+  "dblp": "rss",
+  "description": "Robotics Science and Systems",
+  "rank": {
+   "ccf": "N",
+   "core": "A*",
+   "thcpl": "A"
+  },
+  "sub": "AI",
+  "title": "RSS"
+ },
+ "SOSP": {
+  "confs": [
+   {
+    "date": "October 26-29, 2021",
+    "id": "sosp21",
+    "link": "https://sosp2021.mpi-sws.org/",
+    "place": "Virtual",
+    "timeline": [
+     {
+      "abstract_deadline": "2021-04-30 14:59:00",
+      "deadline": "2021-05-07 14:59:00"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2021
+   },
+   {
+    "date": "October 24-26, 2023",
+    "id": "sosp23",
+    "link": "https://sosp2023.mpi-sws.org/",
+    "place": "Koblenz, Germany",
+    "timeline": [
+     {
+      "abstract_deadline": "2023-04-10 23:59:59",
+      "comment": "Regular papers; mandatory abstract registration; no extensions",
+      "deadline": "2023-04-17 23:59:59"
+     }
+    ],
+    "timezone": "UTC-4",
+    "year": 2023
+   },
+   {
+    "date": "November 4 - 6, 2024",
+    "id": "sosp24",
+    "link": "https://sigops.org/s/conferences/sosp/2024/index.html",
+    "place": "Hilton Austin, Texas, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-04-12 23:59:59",
+      "deadline": "2024-04-19 23:59:59"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2024
+   },
+   {
+    "date": "October 14-16, 2025",
+    "id": "sosp25",
+    "link": "https://sigops.org/s/conferences/sosp/2025/index.html",
+    "place": "Lotte Hotel World, Seoul, Republic of Korea",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-04-10 23:59:59",
+      "deadline": "2025-04-17 23:59:59"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2025
+   },
+   {
+    "date": "September 30 - October 2, 2026",
+    "id": "sosp26",
+    "link": "https://sigops.org/s/conferences/sosp/2026/index.html",
+    "place": "Clarion Congress Hotel Prague, Prague, Czechia",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-03-26 23:59:59",
+      "deadline": "2026-04-01 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2026
+   }
+  ],
+  "dblp": "sosp",
+  "description": "ACM Symposium on Operating Systems Principles",
+  "rank": {
+   "ccf": "A",
+   "core": "A*",
+   "thcpl": "A"
+  },
+  "sub": "SE",
+  "title": "SOSP"
+ }
+}
