@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
     root.classList.toggle("ko", ko);
     root.lang = ko ? "ko" : "en";
     if (titleKo) document.title = ko ? titleKo : titleEn;
-    try { localStorage.setItem("lang", ko ? "ko" : "en"); } catch (e) {}
+    try { sessionStorage.setItem("lang", ko ? "ko" : "en"); } catch (e) {}
   };
   if (root.classList.contains("ko") && titleKo) document.title = titleKo;
   var langBtn = document.querySelector(".lang-toggle");

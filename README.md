@@ -47,7 +47,7 @@ Browsers cache assets for ~10 min. After changing `style.css` or `main.js`, bump
 - Don't edit the block by hand; run `python3 scripts/update_conferences.py`.
 
 ## English / Korean mode
-The header button (EN / 한) switches language; the choice is kept in `localStorage`. English is the default.
+The header button (EN / 한) switches language. English is always the default: first visits and page reloads show English; the Korean choice only carries over while clicking between pages in the same tab (`sessionStorage`, cleared on reload).
 - Every translatable text is a pair: `<span class="en">…</span><span class="ko">…</span>`.
   CSS hides one of them depending on the `ko` class on `<html>`, which a small inline script in `<head>`
   sets before the page paints. Each page also has `<meta name="title-ko">` for the Korean tab title.
