@@ -549,7 +549,7 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 /* Conferences: month calendar */
 .conf-cal { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); margin-bottom: 8px; }
 .conf-cal > * { min-width: 760px; }
-.cal-row { display: grid; grid-template-columns: 110px 1fr; }
+.cal-row { display: grid; grid-template-columns: 130px 1fr; }
 .cal-label { padding: 0 10px; font-family: var(--mono); font-weight: 700; display: flex; align-items: center; border-right: 1px solid var(--line); }
 .cal-label a { text-decoration: none; }
 .cal-track { position: relative; height: 30px; }

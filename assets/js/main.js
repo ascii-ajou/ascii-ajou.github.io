@@ -230,7 +230,7 @@ document.addEventListener("DOMContentLoaded", function () {
       JSON.parse(calData.textContent).forEach(function (c) {
         var row = el("div", "cal-row conf-cal-row"); row.dataset.area = c.area;
         var lab = el("div", "cal-label");
-        var a = el("a", null, c.name); a.href = c.link || "#"; a.target = "_blank"; a.rel = "noopener";
+        var a = el("a", null, c.name + (c.year ? " " + c.year : "")); a.href = c.link || "#"; a.target = "_blank"; a.rel = "noopener";
         lab.appendChild(a); row.appendChild(lab);
         var tr = el("div", "cal-track"); tr.appendChild(grid());
         c.confs.forEach(function (x) {
@@ -264,7 +264,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         row.appendChild(tr); body.appendChild(row);
       });
-      var line = el("div", "cal-today"); line.style.left = "calc(110px + (100% - 110px) * " + ((now - t0) / (t1 - t0)).toFixed(4) + ")";
+      var line = el("div", "cal-today"); line.style.left = "calc(130px + (100% - 130px) * " + ((now - t0) / (t1 - t0)).toFixed(4) + ")";
       line.appendChild(el("span", null, "Today"));
       body.appendChild(line);
       calBox.appendChild(body);

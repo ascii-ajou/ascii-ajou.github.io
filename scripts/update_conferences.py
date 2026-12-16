@@ -126,6 +126,8 @@ def calendar_entry(name, area, info, eds, latest_row):
     if latest_row["expected"]:
         ev["expected"] = iso(latest_row["expected"])
     r = date_range(eds[-1].get("date"), eds[-1].get("year"))
+    # Year shown in the calendar label: the next edition still ahead
+    ev["year"] = int(eds[-1]["year"]) + (1 if r and r[1] < today and not latest_row["next"] else 0)
     if r and r[1] < today:
         try:
             ev["confs"].append({"start": r[0].replace(year=r[0].year + 1).isoformat(),
