@@ -36,6 +36,8 @@ CONFS = [
     ("SOSP", "SE/sosp", "Systems"),
     ("OSDI", "SE/osdi", "Systems"),
     ("MLSys", "MX/mlsys", "Systems"),
+    ("EuroSys", "DS/eurosys", "Systems"),
+    ("MobiSys", "NW/mobisys", "Systems"),
     ("NeurIPS", "AI/nips", "AI/ML"),
     ("ICLR", "AI/iclr", "AI/ML"),
     ("RSS", "AI/rss", "Robotics"),
@@ -182,6 +184,7 @@ def rows(cache, now):
         expected = last = None
         if nxt is None:
             # Call not out yet: estimate from the latest known deadline + 1 year
+            # (venues with several cycles, e.g. ASPLOS/EuroSys: the earliest cycle still ahead)
             for ed in reversed(eds):
                 ts = [to_utc(t.get("deadline"), ed.get("timezone", "")) for t in ed.get("timeline", []) or []]
                 ts = [t for t in ts if t]
@@ -189,9 +192,13 @@ def rows(cache, now):
                     last = max(ts)
                     break
             if last:
-                expected = last.replace(year=last.year + 1)
-                while expected < now:
-                    expected = expected.replace(year=expected.year + 1)
+                shifted = []
+                for t in ts:
+                    t = t.replace(year=t.year + 1, day=min(t.day, 28) if t.month == 2 else t.day)
+                    while t < now:
+                        t = t.replace(year=t.year + 1)
+                    shifted.append(t)
+                expected = min(shifted)
         out.append({
             "name": name, "full": info.get("description", ""), "area": area,
             "year": latest.get("year"), "link": latest.get("link", ""), "tz": tz,
