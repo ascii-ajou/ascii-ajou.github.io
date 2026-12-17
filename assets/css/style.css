@@ -139,15 +139,11 @@ img { max-width: 100%; display: block; }
 .term-body .prompt { margin: 0; font-size: 1.05rem; }
 .hero h1 { margin: 22px 0 10px; text-align: center; }
 .ascii-art {
+  /* pixel-art logo: 5x4 px dots at full size, scales down on narrow screens */
   display: inline-block;
-  margin: 0;
-  text-align: left;
-  /* block glyphs come from one system mono font so columns stay aligned */
-  font-family: Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
-  font-weight: 400;
-  font-size: clamp(5px, 2.2vw, 13.5px);
-  line-height: 1;
-  letter-spacing: 0;
+  max-width: 100%;
+  height: auto;
+  vertical-align: top;
   filter: drop-shadow(0 0 6px rgba(255, 184, 0, 0.18));
 }
 .hero .subtitle {
