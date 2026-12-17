@@ -139,7 +139,7 @@ img { max-width: 100%; display: block; }
 .term-body .prompt { margin: 0; font-size: 1.05rem; }
 .hero h1 { margin: 22px 0 10px; text-align: center; }
 .ascii-art {
-  /* pixel-art logo: 5x4 px dots at full size, scales down on narrow screens */
+  /* LED-matrix logo (SVG): 5px dot pitch at full size, scales down on narrow screens */
   display: inline-block;
   max-width: 100%;
   height: auto;
