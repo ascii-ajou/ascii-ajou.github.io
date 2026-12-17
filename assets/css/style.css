@@ -62,7 +62,7 @@ img { max-width: 100%; display: block; }
   font-weight: 700;
   font-size: 1.35rem;
 }
-.brand img { height: 32px; width: auto; display: block; }
+.brand img { height: 36px; width: auto; display: block; }
 .brand:hover img { opacity: 0.85; }
 .brand:hover { color: var(--green); }
 
