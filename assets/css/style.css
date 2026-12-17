@@ -142,17 +142,14 @@ img { max-width: 100%; display: block; }
   display: inline-block;
   margin: 0;
   text-align: left;
-  font-family: inherit;
-  font-weight: 700;
-  font-size: clamp(10px, 4.2vw, 30px);
-  line-height: 0.92;
-  background: linear-gradient(180deg, #ffd85c, #ff9600);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 6px rgba(255, 170, 40, 0.18));
+  /* block glyphs come from one system mono font so columns stay aligned */
+  font-family: Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-weight: 400;
+  font-size: clamp(5px, 2.2vw, 13.5px);
+  line-height: 1;
+  letter-spacing: 0;
+  filter: drop-shadow(0 0 6px rgba(255, 184, 0, 0.18));
 }
-.ascii-art .ghost { color: #3d424a; -webkit-text-fill-color: #3d424a; }
 .hero .subtitle {
   margin: 4px 0 22px;
   text-align: center;
