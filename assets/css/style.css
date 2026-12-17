@@ -146,12 +146,13 @@ img { max-width: 100%; display: block; }
   font-weight: 700;
   font-size: clamp(10px, 4.2vw, 30px);
   line-height: 0.92;
-  background: linear-gradient(180deg, #b6f36b, #3fd6a5);
+  background: linear-gradient(180deg, #ffd85c, #ff9600);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 6px rgba(110, 230, 120, 0.18));
+  filter: drop-shadow(0 0 6px rgba(255, 170, 40, 0.18));
 }
+.ascii-art .ghost { color: #3d424a; -webkit-text-fill-color: #3d424a; }
 .hero .subtitle {
   margin: 4px 0 22px;
   text-align: center;
