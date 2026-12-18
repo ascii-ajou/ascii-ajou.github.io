@@ -33,6 +33,7 @@ CONFS = [
     ("ISCA", "DS/isca", "Arch"),
     ("MICRO", "DS/micro", "Arch"),
     ("HPCA", "DS/hpca", "Arch"),
+    ("ISPASS", "SE/ispass", "Arch"),
     ("SOSP", "SE/sosp", "Sys/RT"),
     ("OSDI", "SE/osdi", "Sys/RT"),
     ("MLSys", "MX/mlsys", "Sys/RT"),
@@ -61,7 +62,7 @@ RATINGS = {
     "NeurIPS": (4, "S"), "ICLR": (None, "S"), "ICML": (4, "S"), "CVPR": (4, "S"),
     "RSS": (2, "A"), "ICRA": (1, "A"), "IROS": (None, "A"), "CoRL": (None, "A"),
     "DAC": (3, "S"), "DATE": (2, "A"),
-    "RTSS": (4, "S"), "RTAS": (2, "S"),
+    "RTSS": (4, "S"), "RTAS": (2, "S"), "ISPASS": (1, "A"),
 }
 AREA_KO = {"Arch": "Arch", "Sys/RT": "Sys/RT", "AI/ML": "AI/ML", "Robotics": "로보틱스", "EDA": "EDA"}
 MON_KO = lambda d: f"{d.year}년 {d.month}월"
