@@ -29,15 +29,17 @@ BASE = "https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/"
 
 # (display name, ccfddl path, area)
 CONFS = [
-    ("ASPLOS", "DS/asplos", "Architecture"),
-    ("ISCA", "DS/isca", "Architecture"),
-    ("MICRO", "DS/micro", "Architecture"),
-    ("HPCA", "DS/hpca", "Architecture"),
-    ("SOSP", "SE/sosp", "Systems"),
-    ("OSDI", "SE/osdi", "Systems"),
-    ("MLSys", "MX/mlsys", "Systems"),
-    ("EuroSys", "DS/eurosys", "Systems"),
-    ("MobiSys", "NW/mobisys", "Systems"),
+    ("ASPLOS", "DS/asplos", "Arch"),
+    ("ISCA", "DS/isca", "Arch"),
+    ("MICRO", "DS/micro", "Arch"),
+    ("HPCA", "DS/hpca", "Arch"),
+    ("SOSP", "SE/sosp", "Sys/RT"),
+    ("OSDI", "SE/osdi", "Sys/RT"),
+    ("MLSys", "MX/mlsys", "Sys/RT"),
+    ("EuroSys", "DS/eurosys", "Sys/RT"),
+    ("MobiSys", "NW/mobisys", "Sys/RT"),
+    ("RTSS", "MX/rtss", "Sys/RT"),
+    ("RTAS", "DS/rtas", "Sys/RT"),
     ("NeurIPS", "AI/nips", "AI/ML"),
     ("ICLR", "AI/iclr", "AI/ML"),
     ("ICML", "AI/icml", "AI/ML"),
@@ -59,8 +61,9 @@ RATINGS = {
     "NeurIPS": (4, "S"), "ICLR": (None, "S"), "ICML": (4, "S"), "CVPR": (4, "S"),
     "RSS": (2, "A"), "ICRA": (1, "A"), "IROS": (None, "A"), "CoRL": (None, "A"),
     "DAC": (3, "S"), "DATE": (2, "A"),
+    "RTSS": (4, "S"), "RTAS": (2, "S"),
 }
-AREA_KO = {"Architecture": "아키텍처", "Systems": "시스템", "AI/ML": "AI/ML", "Robotics": "로보틱스", "EDA": "EDA"}
+AREA_KO = {"Arch": "Arch", "Sys/RT": "Sys/RT", "AI/ML": "AI/ML", "Robotics": "로보틱스", "EDA": "EDA"}
 MON_KO = lambda d: f"{d.year}년 {d.month}월"
 
 
