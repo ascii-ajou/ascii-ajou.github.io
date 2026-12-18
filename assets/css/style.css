@@ -487,6 +487,8 @@ h3.sub-title::before { content: "### "; color: var(--muted); }
 }
 .site-footer a { color: var(--blue); }
 .site-footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.site-footer .visits { flex-basis: 100%; display: flex; justify-content: center; margin-top: 10px; }
+.site-footer .visits img { display: block; height: 20px; }
 
 /* ---------- Media protection & photo viewer ---------- */
 img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
