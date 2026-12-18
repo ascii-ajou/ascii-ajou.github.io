@@ -373,6 +373,8 @@ section[id] { scroll-margin-top: 64px; }
 .timeline { list-style: none; padding: 0; margin: 0; }
 .timeline li { display: grid; grid-template-columns: 190px 1fr; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .timeline .sponsor { color: var(--muted); }
+.timeline .items .item { display: block; }
+.timeline .items .item + .item { margin-top: 2px; }
 h3.sub-title { margin: 0 0 8px; color: var(--orange); font-family: var(--mono); font-size: 1.25rem; }
 h3.sub-title::before { content: "### "; color: var(--muted); }
 .timeline + h3.sub-title { margin-top: 32px; }
