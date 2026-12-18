@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
   <meta name="title-ko" content="ASCII Lab | 아주대학교">
   <script>try{localStorage.removeItem("lang");var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload")sessionStorage.removeItem("lang");else if(sessionStorage.getItem("lang")==="ko"){document.documentElement.classList.add("ko");document.documentElement.lang="ko"}}catch(e){}</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=83">
+  <link rel="stylesheet" href="assets/css/style.css?v=84">
   <script src="assets/js/main.js?v=70" defer></script>
 </head>
 <body>
@@ -193,7 +193,17 @@
     <div class="container">
       <span>&copy; ASCII Lab, <span class="en">Department of Mobility Engineering, Ajou University</span><span class="ko">아주대학교 모빌리티공학과</span></span>
       <span><a href="mailto:hjkal@ajou.ac.kr">hjkal@ajou.ac.kr</a></span>
-      <span class="visits" title="Visitors: today / total"><img src="https://hits.sh/ascii-ajou.github.io.svg?view=today-total&amp;style=flat-square&amp;label=visitors&amp;color=ffb800&amp;labelColor=2a2e36" alt="Visitors: today / total" height="20"></span>
+      <span class="visits">
+        <img id="visits-month" alt="Visitors this month" height="20">
+        <img src="https://hits.sh/ascii-ajou.github.io.svg?view=today-total&amp;style=flat-square&amp;label=today%20%2F%20total&amp;color=ffb800&amp;labelColor=2a2e36" alt="Visitors today / total" height="20">
+      </span>
+      <script>
+        // hits.sh has no monthly view: count each month under its own key
+        (function () {
+          var d = new Date(), m = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2);
+          document.getElementById("visits-month").src = "https://hits.sh/ascii-ajou.github.io/month-" + m + ".svg?style=flat-square&label=" + encodeURIComponent(m) + "&color=ffb800&labelColor=2a2e36";
+        })();
+      </script>
     </div>
   </footer>
 </body>
