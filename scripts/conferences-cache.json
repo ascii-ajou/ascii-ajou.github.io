@@ -696,7 +696,7 @@
     "year": 2026
    },
    {
-    "date": "April 19-23, 2027",
+    "date": "April 19-22, 2027",
     "id": "eurosys2027",
     "link": "https://2027.eurosys.org/",
     "place": "Rabat, Morocco",
@@ -705,12 +705,14 @@
       "abstract_deadline": "2026-05-07 23:59:59",
       "comment": "Spring Submission Deadline",
       "deadline": "2026-05-14 23:59:59",
+      "decision_deadline": "2026-08-21 23:59:59",
       "rebuttal_deadline": "2026-07-31 23:59:59"
      },
      {
       "abstract_deadline": "2026-09-17 23:59:59",
       "comment": "Fall Submission Deadline",
       "deadline": "2026-09-24 23:59:59",
+      "decision_deadline": "2027-01-29 23:59:59",
       "rebuttal_deadline": "2027-01-08 23:59:59"
      }
     ],
