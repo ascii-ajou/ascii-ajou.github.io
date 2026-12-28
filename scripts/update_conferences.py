@@ -39,7 +39,6 @@ CONFS = [
     ("ICCD", "DS/iccd", "Arch"),
     ("SC", "DS/sc", "Arch"),
     ("PPoPP", "DS/ppopp", "Arch"),
-    ("HPDC", "DS/hpdc", "Arch"),
     ("IPDPS", "DS/ipdps", "Arch"),
     ("IISWC", "DS/iiswc", "Arch"),
     ("ISPASS", "SE/ispass", "Arch"),
@@ -74,7 +73,7 @@ CONFS = [
 # KIISE: 한국정보과학회 2026 우수학술대회 목록, SS (최고) > S > A > B.
 RATINGS = {
     "ASPLOS": (4, "SS"), "ISCA": (4, "SS"), "MICRO": (4, "SS"), "HPCA": (4, "SS"),
-    "PPoPP": (3, "SS"), "HPDC": (2, "A"), "IPDPS": (2, "A"),
+    "PPoPP": (3, "SS"), "IPDPS": (2, "A"),
     "SC": (3, "SS"), "PACT": (3, "S"), "ICCD": (1, "B"), "IISWC": (1, "B"), "ISPASS": (1, "B"),
     "SOSP": (4, "SS"), "OSDI": (4, "SS"), "RTSS": (4, "SS"), "EuroSys": (2, "S"), "ATC": (3, "S"),
     "RTAS": (2, "S"), "MobiSys": (3, "S"), "MLSys": (None, "A"), "EMSOFT": (2, "A"),
@@ -95,7 +94,7 @@ def L2(en, ko):
     return f'<span class="en">{en}</span><span class="ko">{ko}</span>'
 
 # Paper list of each venue's most recent edition: (year, [pages]). Update by hand after a new edition; link only pages
-# that were opened and do show the papers. No entry: no such page could be confirmed (SC, IROS, DATE on 2026-12-28).
+# that were opened and do show the papers. Shown as a button in the calendar panel. No entry: no such page could be confirmed (IROS, DATE on 2026-12-28).
 PAPERS = {
     "ASPLOS": (2026, ["https://www.asplos-conference.org/asplos2026/program/"]),
     "ISCA": (2026, ["https://iscaconf.org/isca2026/program/"]),
@@ -103,8 +102,8 @@ PAPERS = {
     "HPCA": (2026, ["https://2026.hpca-conf.org/program/program-hpca-2026/"]),
     "PACT": (2026, ["https://pact2026.github.io/program/"]),
     "ICCD": (2026, ["https://www.iccd-conf.com/2026/fullprogram.html"]),
+    "SC": (2026, ["https://sc26.conference-program.com/"]),  # titles open under each "Paper" session
     "PPoPP": (2026, ["https://ppopp26.sigplan.org/track/PPoPP-2026-papers"]),
-    "HPDC": (2026, ["https://hpdc.sci.utah.edu/2026/program.html"]),
     "IPDPS": (2026, ["https://ssl.linklings.net/conferences/ipdps/ipdps2026_program/views/at_a_glance.html"]),
     "IISWC": (2026, ["https://iiswc.org/iiswc2026/program.html"]),
     "ISPASS": (2026, ["https://ispass.org/ispass2026/program.php"]),
@@ -132,17 +131,6 @@ PAPERS = {
     "ICCAD": (2026, ["https://confcats-event-sessions.s3.us-east-1.amazonaws.com/iccad26/uploads/ICCAD_2026_Program_v19.pdf"]),
     "ISLPED": (2026, ["https://www.islped.org/2026/final-program/"]),
 }
-
-
-def papers_links(name):
-    if name not in PAPERS:
-        return ""
-    year, urls = PAPERS[name]
-    a = lambda u, t: f'<a href="{html.escape(u)}" target="_blank" rel="noopener">{t}</a>'
-    pdf = " (PDF)" if urls[0].endswith(".pdf") else ""
-    links = a(urls[0], L2(f"{year} papers{pdf}", f"{year} 논문{pdf}"))
-    links += "".join(" " + a(u, L2(f"day {i}", f"{i}일차")) for i, u in enumerate(urls[1:], 2))
-    return f'<span class="conf-papers">{links}</span>'
 
 
 # Manual editions keyed by display name, same shape as a ccfddl "confs" entry.
@@ -330,6 +318,8 @@ def rows(cache, now):
             "deadlines": upcoming or deadlines[-1:], "next": nxt, "expected": expected, "last": last,
         })
         out[-1]["cal"] = calendar_entry(name, area, info, eds, out[-1])
+        if name in PAPERS:
+            out[-1]["cal"]["papers"] = PAPERS[name]
     big = dt.datetime.max.replace(tzinfo=dt.timezone.utc)
     out.sort(key=lambda r: (r["next"] is None, r["next"] or r["expected"] or big, r["name"]))
     return out
@@ -363,7 +353,7 @@ def render(rs, today):
         title = f'{e(r["name"])} {e(str(r["year"]))}'
         full = f' title="{e(r["full"])}"' if r["full"] else ""
         name = f'<a href="{e(r["link"])}" target="_blank" rel="noopener"{full}>{title}</a>' if r["link"] else title
-        conf = (f'<td class="conf-name"><span class="conf-area">{L2(e(r["area"]), AREA_KO.get(r["area"], e(r["area"])))}</span>{name}{papers_links(r["name"])}</td>')
+        conf = (f'<td class="conf-name"><span class="conf-area">{L2(e(r["area"]), AREA_KO.get(r["area"], e(r["area"])))}</span>{name}</td>')
         if r["next"]:
             dl = []
             for x in r["deadlines"]:

@@ -214,6 +214,16 @@ document.addEventListener("DOMContentLoaded", function () {
       if (days <= 14) el.classList.add("soon");
       else if (days <= 45) el.classList.add("near");
     });
+    // Buttons to the paper list of a venue's latest edition (one per day where the list is split)
+    var PAPERS = {}, confData = document.getElementById("conf-data");
+    if (confData) JSON.parse(confData.textContent).forEach(function (c) { if (c.papers) PAPERS[c.name] = c.papers; });
+    var paperBtns = function (name) {
+      var p = PAPERS[name]; if (!p) return "";
+      return p[1].map(function (u, i) {
+        var pdf = /\.pdf$/.test(u) ? " (PDF)" : "";
+        return '<a class="paper-btn" href="' + u + '" target="_blank" rel="noopener">' + (i ? L("Day " + (i + 1), (i + 1) + "일차") : L(p[0] + " papers" + pdf, p[0] + " 논문" + pdf)) + "</a>";
+      }).join(" ");
+    };
     // Month calendar: last month through 12 months ahead, with a "today" line
     var calBox = document.querySelector(".conf-cal"), calData = document.getElementById("conf-data");
     if (calBox && calData) {
@@ -260,7 +270,7 @@ document.addEventListener("DOMContentLoaded", function () {
         dl.innerHTML = item("Deadline", "제출 마감", get(".conf-dls")) +
           item("Conference", "학회 일정", [get(".conf-date"), get(".conf-place")].filter(Boolean).join("<br>")) +
           item("Rating", "등급", "BK21 IF " + get(".conf-rate") + " · KIISE " + get('[data-label="KIISE"]')) +
-          item("Links", "링크", [site, get(".conf-papers")].filter(Boolean).join("<br>"));
+          item("Links", "링크", [site, kw ? "" : paperBtns(name)].filter(Boolean).join("<br>"));
         info.appendChild(dl); panel.appendChild(info);
         if (kw) panel.appendChild(kw);
       };
@@ -387,11 +397,8 @@ document.addEventListener("DOMContentLoaded", function () {
           return svg.appendChild(g);
         });
         var wrap = document.createElement("div"); wrap.className = "kw-plot"; wrap.appendChild(svg); wrap.appendChild(tip);
-        var tab = document.createElement("details"); tab.className = "kw-table";
-        tab.innerHTML = "<summary>" + L("Show as a table", "표로 보기") + "</summary><table><thead><tr><th>" + L("Topic", "주제") + "</th><th>" + L("Papers", "논문 수") +
-          "</th><th>" + L("Share", "비율") + "</th></tr></thead><tbody>" + d.nodes.map(function (n) {
-            return "<tr><td>" + n.k.replace(/&/g, "&amp;") + "</td><td>" + n.n.toLocaleString() + "</td><td>" + share(n.n, d) + "</td></tr>"; }).join("") + "</tbody></table>";
-        [cap, lg, wrap, tab].forEach(function (x) { kwBox.appendChild(x); });
+        var pb = document.createElement("div"); pb.innerHTML = paperBtns(kwCur);
+        [cap, lg, wrap, pb].forEach(function (x) { kwBox.appendChild(x); });
       };
       var drawAll = function () { document.querySelectorAll(".kw-graph").forEach(draw); };
       narrow.addEventListener("change", drawAll);
@@ -411,7 +418,7 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".conf-filter button").forEach(function (b) {
       b.addEventListener("click", function () { showArea(b.dataset.area); });
     });
-    // The page opens on the button marked "on" in the HTML (Arch)
+    // The page opens on the button marked "on" in the HTML (All)
     var firstArea = document.querySelector(".conf-filter button.on");
     if (firstArea) showArea(firstArea.dataset.area);
   }

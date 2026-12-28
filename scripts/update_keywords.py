@@ -3,7 +3,7 @@
 
 One venue per area (VENUES): the one whose submission deadline is nearest.
 
-Input : HOME_PAGE_data/titles.json next to the repo, {"HPDC 2026": ["paper title", ...]} (not committed).
+Input : HOME_PAGE_data/titles.json next to the repo, {"ATC 2026": ["paper title", ...]} (not committed).
         Titles come from Crossref and the conferences' own paper lists; see SOURCES.
 Output: scripts/keywords-section.html, which update_conferences.py places after the calendar;
         main.js shows each graph in its venue's calendar panel.
@@ -35,7 +35,7 @@ NODES, EDGES = 14, 20
 # Venue -> (area, VOCAB groups that make sense for it, year of its latest edition with a paper list).
 # One venue per area: the one whose deadline is nearest.
 VENUES = {
-    "HPDC": ("Arch", ("ai", "sys"), 2026),
+    "SC": ("Arch", ("ai", "sys"), 2026),
     "ATC": ("Sys/RT", ("ai", "sys"), 2026),
     "ICML": ("AI/ML", ("ai", "robot"), 2026),
     "IROS": ("Robotics", ("ai", "robot"), 2026),
@@ -107,7 +107,7 @@ VOCAB = {
     "Verification": r"verif\w+|formal|proofs?",
     "Edge / mobile": r"edge(?= ai| device| llm| comput| platform| inference| deploy| system| accelerat| intelligence| soc)|on device|mobile(?! manipul| robot| nav)|smartphones?|wearables?|the edge|tinyml",
     "Vector search / RAG": r"vector (?:search|databases?|index\w*|retrieval)|nearest neighbou?rs?|rag|retrieval augmented",
-    "Graph processing": r"graph (?:processing|analytics|algorithms?|mining|partition\w*|traversal|pattern)|subgraphs?|(?:large|evolving|dynamic) graphs|communit(?:y|ies)",
+    "Graph processing": r"triangle counting|cliques?|graph (?:processing|analytics|algorithms?|mining|partition\w*|traversal|pattern)|subgraphs?|(?:large|evolving|dynamic) graphs|communit(?:y|ies)",
     "Performance characterization": r"characteriz\w+|profil\w+|performance (?:analysis|model\w*|evaluation)",
     "Simulation": r"simulat\w+",
     "Energy / power": r"energy|power|carbon|thermal",
@@ -244,7 +244,7 @@ def analyse(titles):
 # Three lines per venue: what the counts show. Check against `-v` output before editing.
 # Where the titles came from, for the record (not shown on the page)
 SOURCES = {
-    "HPDC": "Crossref, Dec 2026, over 3 pages only",
+    "SC": "sc26.conference-program.com contributors page (type Paper), Dec 2026",
     "ATC": "Crossref, Dec 2026",
     "ICML": "ICML site, Dec 2026",
     "IROS": "Crossref, Dec 2026",
