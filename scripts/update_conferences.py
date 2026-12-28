@@ -350,7 +350,7 @@ def fmt_local(raw):
 def render(rs, today):
     e = html.escape
     cal = json.dumps([r["cal"] for r in rs], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    L = [START, '<p class="conf-updated">' + L2(f'Press a conference for details. Updated {today.isoformat()}', f'학회 이름을 누르면 상세 정보가 열립니다. 갱신 {today.isoformat()}') + '</p>',
+    L = [START, '<p class="conf-updated">' + L2(f'Updated {today.isoformat()}', f'갱신 {today.isoformat()}') + '</p>',
          '<div class="conf-cal" aria-label="Deadline calendar"></div>',
          f'<script type="application/json" id="conf-data">{cal}</script>',
          open(KEYWORDS, encoding="utf-8").read().rstrip(), '</div>', '</section>', '', '<section class="alt">', '<div class="container">',

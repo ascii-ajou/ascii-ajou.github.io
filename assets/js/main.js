@@ -280,7 +280,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var panel = null, title = c.name + (c.year ? " " + c.year : ""), kw = document.querySelector('.kw-block[data-venue="' + c.name + '"]');
         // Venues with an announced deadline (or a keyword graph) are buttons that open their details under the row
         if (kw || c.deadlines.some(function (x) { return Date.parse(x.utc) >= now; })) {
-          var btn = el("button", "cal-btn", title); panel = el("div", "cal-panel");
+          var btn = el("button", "cal-btn" + (kw ? " has-kw" : ""), title); btn.appendChild(el("i", "cal-lens")); panel = el("div", "cal-panel");
           btn.type = "button"; btn.setAttribute("aria-expanded", "false");
           panel.id = "cal-panel-" + c.name; panel.hidden = true; btn.setAttribute("aria-controls", panel.id);
           fillPanel(panel, c.name, title, kw);
@@ -327,7 +327,8 @@ document.addEventListener("DOMContentLoaded", function () {
       body.appendChild(line);
       calBox.appendChild(body);
       var lg = el("div", "cal-legend");
-      lg.innerHTML = '<span><i class="cal-dl"></i>' + L("Deadline", "제출 마감") + '</span><span><i class="cal-dl expected"></i>' + L("Expected deadline", "예상 마감") + '</span>' +
+      lg.innerHTML = '<span><i class="cal-lens has-kw"></i>' + L("Details + keyword analysis", "상세 + 키워드 분석") + '</span><span><i class="cal-lens"></i>' + L("Details", "상세") + '</span>' +
+        '<span><i class="cal-dl"></i>' + L("Deadline", "제출 마감") + '</span><span><i class="cal-dl expected"></i>' + L("Expected deadline", "예상 마감") + '</span>' +
         '<span><i class="cal-abs"></i>' + L("Abstract", "초록 마감") + '</span><span><i class="cal-conf"></i>' + L("Conference", "학회 기간") + '</span><span><i class="cal-conf expected"></i>' + L("Expected conference", "예상 학회 기간") + '</span>';
       calBox.after(lg);
     }

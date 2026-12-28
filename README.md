@@ -49,7 +49,7 @@ Browsers cache assets for ~10 min. After changing `style.css` or `main.js`, bump
 
 ## Calendar buttons, paper lists and keyword graphs (Conferences tab)
 - In the calendar, every venue with an announced deadline is a button (worked out in the browser on each visit). Pressing it
-  opens a panel under the row, filled from the venue's row in the details table, plus its keyword graph if it has one.
+  (magnifier: filled = has a keyword graph, outlined = details only) opens a panel under the row, filled from the venue's row in the details table, plus its keyword graph if it has one.
 - `PAPERS` in `update_conferences.py` holds the link to each venue's latest paper list. Update it by hand after a new
   edition, and only with pages that were opened and do show the papers.
 - The keyword section is `scripts/keywords-section.html`, written by `scripts/update_keywords.py` and inserted by
