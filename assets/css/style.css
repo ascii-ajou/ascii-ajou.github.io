@@ -517,7 +517,7 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 .conf-table td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .conf-table tbody tr:last-child td { border-bottom: none; }
 .conf-table tbody tr:hover { background: var(--bg-alt); }
-.conf-name a { font-family: var(--mono); font-weight: 700; font-size: 1.05rem; text-decoration: none; }
+.conf-name a { font-family: var(--mono); font-weight: 700; font-size: 1.05rem; text-decoration: none; white-space: nowrap; }
 .conf-area {
   display: inline-block; margin-right: 8px; padding: 0 6px; border: 1px solid var(--line); border-radius: 3px;
   font-family: var(--mono); font-size: 0.75rem; color: var(--muted); vertical-align: 2px;
@@ -551,10 +551,10 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 }
 
 /* Conferences: month calendar */
-.conf-cal { --cal-label: 130px; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); margin-bottom: 8px; }
+.conf-cal { --cal-label: 142px; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); margin-bottom: 8px; }
 .cal-row { display: grid; grid-template-columns: var(--cal-label) 1fr; }
 .cal-label { padding: 0 10px; font-family: var(--mono); font-weight: 700; display: flex; align-items: center; border-right: 1px solid var(--line); }
-.cal-label a { text-decoration: none; }
+.cal-label a { text-decoration: none; white-space: nowrap; }
 .cal-track { position: relative; height: 30px; }
 .cal-grid { position: absolute; inset: 0; }
 .cal-col { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); }
@@ -597,7 +597,7 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 .cal-legend i.cal-conf { width: 22px; }
 .cal-legend i.cal-dl { margin: 0 2px; }
 @media (max-width: 760px) {
-  .conf-cal { --cal-label: 92px; }
+  .conf-cal { --cal-label: 106px; }
   .cal-label { padding: 0 6px; font-size: 0.78rem; }
   .cal-month { font-size: 0.68rem; padding-left: 2px; }
   .cal-year { display: none; }

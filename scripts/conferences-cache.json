@@ -834,6 +834,60 @@
   "sub": "DS",
   "title": "DATE"
  },
+ "ECCV": {
+  "confs": [
+   {
+    "date": "October 25-27, 2022",
+    "id": "eccv22",
+    "link": "https://eccv2022.ecva.net/",
+    "place": "Tel-Aviv, Israel (Hybrid)",
+    "timeline": [
+     {
+      "deadline": "2022-03-07 11:59:00"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2022
+   },
+   {
+    "date": "October 1-4, 2024",
+    "id": "eccv24",
+    "link": "https://eccv.ecva.net/Conferences/2024",
+    "place": "MiCo Milano, Italy",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-02-29 13:00:00",
+      "deadline": "2024-03-07 13:00:00"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2024
+   },
+   {
+    "date": "September 10-12, 2026",
+    "id": "eccv26",
+    "link": "https://eccv.ecva.net/",
+    "place": "Malmö, Sweden",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-02-26 14:00:00",
+      "deadline": "2026-03-05 14:00:00"
+     }
+    ],
+    "timezone": "UTC-8",
+    "year": 2026
+   }
+  ],
+  "dblp": "eccv",
+  "description": "European Conference on Computer Vision",
+  "rank": {
+   "ccf": "B",
+   "core": "A*",
+   "thcpl": "A"
+  },
+  "sub": "AI",
+  "title": "ECCV"
+ },
  "EMSOFT": {
   "confs": [
    {
@@ -1492,7 +1546,7 @@
   "sub": "DS",
   "title": "ICCD"
  },
- "ICCV/ECCV": {
+ "ICCV": {
   "confs": [
    {
     "date": "October 12-15, 2021",
@@ -1550,47 +1604,6 @@
     ],
     "timezone": "AoE",
     "year": 2027
-   },
-   {
-    "date": "October 25-27, 2022",
-    "id": "eccv22",
-    "link": "https://eccv2022.ecva.net/",
-    "place": "Tel-Aviv, Israel (Hybrid)",
-    "timeline": [
-     {
-      "deadline": "2022-03-07 11:59:00"
-     }
-    ],
-    "timezone": "UTC-8",
-    "year": 2022
-   },
-   {
-    "date": "October 1-4, 2024",
-    "id": "eccv24",
-    "link": "https://eccv.ecva.net/Conferences/2024",
-    "place": "MiCo Milano, Italy",
-    "timeline": [
-     {
-      "abstract_deadline": "2024-02-29 13:00:00",
-      "deadline": "2024-03-07 13:00:00"
-     }
-    ],
-    "timezone": "UTC-8",
-    "year": 2024
-   },
-   {
-    "date": "September 10-12, 2026",
-    "id": "eccv26",
-    "link": "https://eccv.ecva.net/",
-    "place": "Malmö, Sweden",
-    "timeline": [
-     {
-      "abstract_deadline": "2026-02-26 14:00:00",
-      "deadline": "2026-03-05 14:00:00"
-     }
-    ],
-    "timezone": "UTC-8",
-    "year": 2026
    }
   ],
   "dblp": "iccv",

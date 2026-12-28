@@ -27,8 +27,8 @@ CACHE = os.path.join(ROOT, "scripts", "conferences-cache.json")
 START, END = "<!-- CONF:START -->", "<!-- CONF:END -->"
 BASE = "https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/"
 
-# (display name, ccfddl path, area). Path: a tuple merges sister venues that alternate years;
-# None = not in ccfddl, editions come from OVERRIDES only.
+# (display name, ccfddl path, area). Path None = not in ccfddl, editions come
+# from OVERRIDES only.
 CONFS = [
     ("ASPLOS", "DS/asplos", "Arch"),
     ("ISCA", "DS/isca", "Arch"),
@@ -56,7 +56,8 @@ CONFS = [
     ("ICML", "AI/icml", "AI/ML"),
     ("AAAI", "AI/aaai", "AI/ML"),
     ("CVPR", "AI/cvpr", "AI/ML"),
-    ("ICCV/ECCV", ("AI/iccv", "AI/eccv"), "AI/ML"),
+    ("ICCV", "AI/iccv", "AI/ML"),
+    ("ECCV", "AI/eccv", "AI/ML"),
     ("RSS", "AI/rss", "Robotics"),
     ("ICRA", "AI/icra", "Robotics"),
     ("IROS", "AI/iros", "Robotics"),
@@ -77,7 +78,7 @@ RATINGS = {
     "SOSP": (4, "SS"), "OSDI": (4, "SS"), "RTSS": (4, "SS"), "EuroSys": (2, "S"), "ATC": (3, "S"),
     "RTAS": (2, "S"), "MobiSys": (3, "S"), "MLSys": (None, "A"), "EMSOFT": (2, "A"),
     "NeurIPS": (4, "SS"), "ICLR": (None, "SS"), "ICML": (4, "SS"), "AAAI": (4, "SS"), "CVPR": (4, "SS"),
-    "ICCV/ECCV": ("4/2", "SS"),
+    "ICCV": (4, "SS"), "ECCV": (2, "SS"),
     "RSS": (2, "A"), "ICRA": (1, "A"), "IROS": (None, "A"), "CoRL": (None, "A"),
     "DAC": (3, "S"), "ICCAD": (3, "A"), "DATE": (2, "A"), "ISLPED": (1, "B"),
 }
@@ -108,10 +109,11 @@ OVERRIDES = {
         "timeline": [{"abstract_deadline": "2027-03-08 23:59:59", "deadline": "2027-03-15 23:59:59"}],
     }],
 }
+# Years between editions, for the estimated next call (default 1)
+PERIOD = {"ICCV": 2, "ECCV": 2}
 # Full names for venues ccfddl doesn't describe
 FULL = {
     "ISLPED": "International Symposium on Low Power Electronics and Design",
-    "ICCV/ECCV": "International / European Conference on Computer Vision (alternating years)",
 }
 
 
@@ -170,8 +172,9 @@ def date_range(text, year):
 
 def calendar_entry(name, area, info, eds, latest_row):
     """Events for the month calendar: deadlines and conference dates of the last two editions,
-    plus an estimate (+1 year) when the next call or conference isn't known yet."""
+    plus an estimate (+1 year, or PERIOD) when the next call or conference isn't known yet."""
     today = dt.date.today()
+    step = PERIOD.get(name, 1)
     ev = {"name": name, "area": area, "link": latest_row["link"], "deadlines": [], "confs": []}
     for ed in eds[-2:]:
         tz = ed.get("timezone", "")
@@ -189,21 +192,18 @@ def calendar_entry(name, area, info, eds, latest_row):
         ev["expected"] = iso(latest_row["expected"])
     r = date_range(eds[-1].get("date"), eds[-1].get("year"))
     # Year shown in the calendar label: the next edition still ahead
-    ev["year"] = int(eds[-1]["year"]) + (1 if r and r[1] < today and not latest_row["next"] else 0)
+    ev["year"] = int(eds[-1]["year"]) + (step if r and r[1] < today and not latest_row["next"] else 0)
     if r and r[1] < today:
         try:
-            ev["confs"].append({"start": r[0].replace(year=r[0].year + 1).isoformat(),
-                                "end": r[1].replace(year=r[1].year + 1).isoformat(),
-                                "label": f'{name} {int(eds[-1]["year"]) + 1} (expected)', "expected": True})
+            ev["confs"].append({"start": r[0].replace(year=r[0].year + step).isoformat(),
+                                "end": r[1].replace(year=r[1].year + step).isoformat(),
+                                "label": f'{name} {int(eds[-1]["year"]) + step} (expected)', "expected": True})
         except ValueError:
             pass
     return ev
 
 
 def fetch(path):
-    if isinstance(path, tuple):
-        parts = [fetch(p) for p in path]
-        return {**parts[0], "confs": [c for p in parts for c in p["confs"]]}
     req = urllib.request.Request(BASE + path + ".yml", headers={"User-Agent": "lab-homepage-deadlines"})
     data = yaml.safe_load(urllib.request.urlopen(req, timeout=20).read().decode("utf-8"))
     return data[0] if isinstance(data, list) else data
@@ -211,6 +211,8 @@ def fetch(path):
 
 def load_all():
     cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
+    for name in set(cache) - {c[0] for c in CONFS}:
+        del cache[name]
     for name, path, _ in CONFS:
         if path is None:
             cache[name] = {"confs": []}
@@ -253,7 +255,7 @@ def rows(cache, now):
         nxt = min((x["deadline"] for x in upcoming), default=None)
         expected = last = None
         if nxt is None:
-            # Call not out yet: estimate from the latest known deadline + 1 year
+            # Call not out yet: estimate from the latest known deadline + 1 year (or PERIOD)
             # (venues with several cycles, e.g. ASPLOS/EuroSys: the earliest cycle still ahead)
             for ed in reversed(eds):
                 ts = [to_utc(t.get("deadline"), ed.get("timezone", "")) for t in ed.get("timeline", []) or []]
@@ -262,11 +264,11 @@ def rows(cache, now):
                     last = max(ts)
                     break
             if last:
-                shifted = []
+                shifted, step = [], PERIOD.get(name, 1)
                 for t in ts:
-                    t = t.replace(year=t.year + 1, day=min(t.day, 28) if t.month == 2 else t.day)
+                    t = t.replace(year=t.year + step, day=min(t.day, 28) if t.month == 2 else t.day)
                     while t < now:
-                        t = t.replace(year=t.year + 1)
+                        t = t.replace(year=t.year + step)
                     shifted.append(t)
                 expected = min(shifted)
         out.append({
