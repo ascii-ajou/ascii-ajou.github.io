@@ -249,11 +249,47 @@ document.addEventListener("DOMContentLoaded", function () {
       head.appendChild(ht);
       calBox.appendChild(head);
       var body = el("div", "cal-body");
+      // The panel reuses the venue's row in the details table, plus its keyword graph if there is one
+      var fillPanel = function (panel, name, title, kw) {
+        var tr = confTable.querySelector('tr[data-name="' + name + '"]'), get = function (q) { var x = tr.querySelector(q); return x ? x.innerHTML : ""; };
+        var link = tr.querySelector(".conf-name > a"), info = el("div", "cal-info");
+        var item = function (en, ko, htm) { return htm ? "<div><dt>" + L(en, ko) + "</dt><dd>" + htm + "</dd></div>" : ""; };
+        if (link && link.title) info.appendChild(el("p", "cal-full", link.title));
+        var dl = el("dl"), site = "";
+        if (link) { var s = link.cloneNode(false); s.removeAttribute("title"); s.innerHTML = L("Official site", "공식 홈페이지"); site = s.outerHTML; }
+        dl.innerHTML = item("Deadline", "제출 마감", get(".conf-dls")) +
+          item("Conference", "학회 일정", [get(".conf-date"), get(".conf-place")].filter(Boolean).join("<br>")) +
+          item("Rating", "등급", "BK21 IF " + get(".conf-rate") + " · KIISE " + get('[data-label="KIISE"]')) +
+          item("Links", "링크", [site, get(".conf-papers")].filter(Boolean).join("<br>"));
+        info.appendChild(dl); panel.appendChild(info);
+        if (kw) panel.appendChild(kw);
+      };
+      // One panel at a time; the pressed button stays where it is on the screen
+      var togglePanel = function (btn) {
+        var top = btn.getBoundingClientRect().top, open = btn.getAttribute("aria-expanded") !== "true";
+        body.querySelectorAll(".cal-btn").forEach(function (x) {
+          var on = x === btn && open;
+          x.setAttribute("aria-expanded", on);
+          document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+        });
+        window.scrollBy({ top: btn.getBoundingClientRect().top - top, behavior: "instant" });
+      };
       JSON.parse(calData.textContent).forEach(function (c) {
         var row = el("div", "cal-row conf-cal-row"); row.dataset.area = c.area;
         var lab = el("div", "cal-label");
-        var a = el("a", null, c.name + (c.year ? " " + c.year : "")); a.href = c.link || "#"; a.target = "_blank"; a.rel = "noopener";
-        lab.appendChild(a); row.appendChild(lab);
+        var panel = null, title = c.name + (c.year ? " " + c.year : ""), kw = document.querySelector('.kw-block[data-venue="' + c.name + '"]');
+        // Venues with an announced deadline (or a keyword graph) are buttons that open their details under the row
+        if (kw || c.deadlines.some(function (x) { return Date.parse(x.utc) >= now; })) {
+          var btn = el("button", "cal-btn", title); panel = el("div", "cal-panel");
+          btn.type = "button"; btn.setAttribute("aria-expanded", "false");
+          panel.id = "cal-panel-" + c.name; panel.hidden = true; btn.setAttribute("aria-controls", panel.id);
+          fillPanel(panel, c.name, title, kw);
+          btn.addEventListener("click", function () { togglePanel(btn); });
+          row.classList.add("has-btn"); lab.appendChild(btn);
+        } else {
+          var a = el("a", null, title); a.href = c.link || "#"; a.target = "_blank"; a.rel = "noopener"; lab.appendChild(a);
+        }
+        row.appendChild(lab);
         var tr = el("div", "cal-track"); tr.appendChild(grid());
         c.confs.forEach(function (x) {
           var s = Date.parse(x.start + "T00:00:00+09:00"), e = Date.parse(x.end + "T23:59:59+09:00");
@@ -284,7 +320,7 @@ document.addEventListener("DOMContentLoaded", function () {
           ex.title = c.name + " deadline expected ~" + MON[new Date(Date.parse(c.expected)).getUTCMonth()] + " (based on last year)";
           tr.appendChild(ex);
         }
-        row.appendChild(tr); body.appendChild(row);
+        row.appendChild(tr); if (panel) row.appendChild(panel); body.appendChild(row);
       });
       var line = el("div", "cal-today"); line.style.left = "calc(var(--cal-label) + (100% - var(--cal-label)) * " + ((now - t0) / (t1 - t0)).toFixed(4) + ")";
       var tl = el("span"); tl.innerHTML = L("Today", "오늘"); line.appendChild(tl);
@@ -296,7 +332,7 @@ document.addEventListener("DOMContentLoaded", function () {
       calBox.after(lg);
     }
 
-    // Keyword graphs, one per area; positions come precomputed for a wide and a tall drawing
+    // Keyword graphs, one per area, shown in the calendar panels; positions come precomputed for a wide and a tall drawing
     var kwData = document.getElementById("kw-data");
     if (kwData) {
       var KW = JSON.parse(kwData.textContent), NS = "http://www.w3.org/2000/svg";
@@ -361,40 +397,13 @@ document.addEventListener("DOMContentLoaded", function () {
       drawAll();
     }
 
-    // Upcoming: every announced deadline per area, nearest first, worked out from today's date on every visit
-    var upCards = document.querySelectorAll(".area-block .up-card");
-    if (upCards.length && calData) {
-      var MO = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-      var day = function (t) { var d = new Date(t + 9 * 3600000); return L(MO[d.getUTCMonth()] + " " + d.getUTCDate(), (d.getUTCMonth() + 1) + "월 " + d.getUTCDate() + "일"); };
-      var dd = function (t) { var n = Math.floor((t - now) / DAY); return n === 0 ? "D-day" : "D-" + n; };
-      var all = JSON.parse(calData.textContent);
-      upCards.forEach(function (card) {
-        var area = card.closest(".area-block").dataset.area, list = [];
-        all.forEach(function (c) {
-          if (c.area !== area) return;
-          var next = c.deadlines.map(function (x) { return { c: c, t: Date.parse(x.utc), abs: x.abs ? Date.parse(x.abs) : 0 }; })
-            .filter(function (x) { return x.t >= now; }).sort(function (a, b) { return a.t - b.t; })[0];
-          if (next) list.push(next);
-        });
-        list.sort(function (a, b) { return a.t - b.t; });
-        if (!list.length) { card.innerHTML = '<span class="up-none">' + L("No announced deadline yet", "발표된 마감 없음") + "</span>"; return; }
-        list.forEach(function (x) {
-          var left = (x.t - now) / DAY, row = document.createElement("div"), a = document.createElement("a"); row.className = "up-row";
-          a.href = x.c.link || "#"; a.target = "_blank"; a.rel = "noopener"; a.textContent = x.c.name + (x.c.year ? " " + x.c.year : "");
-          row.innerHTML = '<span class="up-dday' + (left <= 14 ? " soon" : left <= 45 ? " near" : "") + '">' + dd(x.t) + '</span><span class="up-date">' + day(x.t) +
-            (x.abs > now ? " (" + L("abstract", "초록") + " " + day(x.abs) + ")" : "") + "</span>";
-          row.insertBefore(a, row.firstChild); card.appendChild(row);
-        });
-      });
-    }
-
     var showArea = function (a) {
       document.querySelectorAll(".conf-filter button").forEach(function (x) {
         x.classList.toggle("on", x.dataset.area === a);
         x.setAttribute("aria-pressed", x.dataset.area === a);
       });
       document.body.classList.toggle("one-area", a !== "all");
-      document.querySelectorAll(".conf-table tbody tr, .conf-cal-row, .area-block").forEach(function (x) {
+      document.querySelectorAll(".conf-table tbody tr, .conf-cal-row").forEach(function (x) {
         x.hidden = a !== "all" && x.dataset.area !== a;
       });
     };

@@ -5,8 +5,8 @@ One venue per area (VENUES): the one whose submission deadline is nearest.
 
 Input : HOME_PAGE_data/titles.json next to the repo, {"HPDC 2026": ["paper title", ...]} (not committed).
         Titles come from Crossref and the conferences' own paper lists; see SOURCES.
-Output: scripts/keywords-section.html, which update_conferences.py places between the calendar
-        and the details table.
+Output: scripts/keywords-section.html, which update_conferences.py places after the calendar;
+        main.js shows each graph in its venue's calendar panel.
 
 A paper counts once per keyword if its title matches the keyword's pattern in VOCAB. An edge joins two
 keywords that appear together in one title.     python3 -B scripts/update_keywords.py --check   # which areas have a new nearest venue? (exit 1 if any)
@@ -319,19 +319,15 @@ def main():
         del d["_all"], d["_pair"]
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     blocks = ""
+    how = L2("Counted from titles only. Circle: papers. Line: topics in the same title.", "제목만으로 집계. 원은 논문 수, 선은 한 제목에 함께 나온 주제.")
     for v, d in data.items():
-        area = L2(d["area"], "로보틱스") if d["area"] == "Robotics" else d["area"]
         lines = "".join(f"<li>{L2(html.escape(en), html.escape(ko))}</li>" for en, ko in NOTES[v])
         src = L2(*(html.escape(x) for x in (f"Paper titles: {SOURCES[v][0]}", f"논문 제목: {SOURCES[v][1]}")))
-        blocks += (f'<div class="area-block" data-area="{d["area"]}">\n<h3 class="area-name">{area}</h3>\n<div class="area-side">'
-                   f'<div class="up-card"></div><h4>{L2(f"{v} {d['year']} keywords", f"{v} {d['year']} 키워드")}</h4>'
-                   f'<ul class="kw-notes">{lines}</ul><p class="kw-src">{src}</p></div>\n<div class="kw-graph" data-venue="{v}"></div>\n</div>\n')
-    page = ['<section class="alt" id="areas">', '<div class="container">',
-            f'<h2 class="section-title">{L2("Upcoming", "다가오는 마감")}</h2>',
-            blocks,
-            f'<script type="application/json" id="kw-data">{js}</script>',
-            '<p class="conf-source">' + L2(
-                "Counted from titles only. Circle: papers. Line: topics in the same title.", "제목만으로 집계. 원은 논문 수, 선은 한 제목에 함께 나온 주제.") + '</p>', '</div>', '</section>', '']
+        blocks += (f'<div class="kw-block" data-venue="{v}">\n<div><h4>{L2(f"{v} {d['year']} keywords", f"{v} {d['year']} 키워드")}</h4>'
+                   f'<ul class="kw-notes">{lines}</ul><p class="kw-src">{src}<br>{how}</p></div>\n'
+                   f'<div class="kw-graph" data-venue="{v}"></div>\n</div>\n')
+    # Hidden store: main.js moves each block into its venue's panel in the calendar
+    page = ['<div id="kw-store" hidden>', blocks + '</div>', f'<script type="application/json" id="kw-data">{js}</script>', '']
     with open(OUT, "w", encoding="utf-8") as f:
         f.write("\n".join(page))
     print(f"keywords: {len(data)} venues, wrote {os.path.relpath(OUT, ROOT)}")

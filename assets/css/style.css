@@ -563,7 +563,7 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 .cal-head { border-bottom: 1px solid var(--line); background: var(--bar); }
 .cal-month { position: absolute; top: 0; line-height: 34px; padding-left: 6px; box-sizing: border-box; font-family: var(--mono); font-size: 0.85rem; color: var(--text); }
 .cal-year { color: var(--muted); font-size: 0.75rem; }
-.cal-body { position: relative; }
+.cal-body { position: relative; overflow-anchor: none; }
 .conf-cal-row + .conf-cal-row { border-top: 1px solid rgba(255, 255, 255, 0.04); }
 .conf-cal-row:hover { background: rgba(255, 255, 255, 0.03); }
 .conf-cal-row[hidden] { display: none; }
@@ -597,9 +597,14 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 .cal-legend i.cal-conf { width: 22px; }
 .cal-legend i.cal-dl { margin: 0 2px; }
 @media (max-width: 760px) {
-  .conf-cal { --cal-label: 106px; }
+  .conf-cal { --cal-label: 122px; }
+  .conf-cal .has-btn .cal-track { height: 52px; }
+  .conf-cal .has-btn .cal-track > :not(.cal-grid) { margin-top: 11px; }
+  .conf-cal .has-btn .cal-label { padding: 0 3px; }
+  .conf-cal .cal-btn { min-height: 44px; padding: 0 6px; font-size: 0.78rem; }
+  .conf-cal .cal-panel { padding: 14px 12px; }
   .cal-label { padding: 0 6px; font-size: 0.78rem; }
-  .cal-month { font-size: 0.68rem; padding-left: 2px; }
+  .cal-month { font-size: 0.54rem; padding-left: 1px; }
   .cal-year { display: none; }
   .cal-tag { font-size: 0.65rem; }
 }
@@ -632,26 +637,33 @@ html:not(.ko) .lang-toggle .lt-en, html.ko .lang-toggle .lt-ko { background: var
 }
 html.ko .bars .bar:hover::after, html.ko .bars .bar:focus::after { content: attr(data-tip-ko); }
 
-/* Upcoming deadlines (cards) and keyword graph on the Conferences page */
-.area-block { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 12px 20px; }
-.area-block[hidden] { display: none; }
-.area-block + .area-block { margin-top: 40px; }
-.area-name { grid-column: 1 / -1; margin: 0; font-family: var(--mono); font-size: 1.3rem; color: var(--orange); }
-.area-side h4 { margin: 18px 0 6px; font-size: 0.95rem; }
-.up-card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 14px; }
-.up-row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: 10px 0; line-height: 1.4; }
-.up-row + .up-row { border-top: 1px solid var(--line); }
-.up-row a { font-family: var(--mono); font-weight: 700; font-size: 1.1rem; text-decoration: none; }
-.up-dday { font-family: var(--mono); font-weight: 700; font-size: 1.3rem; color: var(--blue); }
-.up-dday.near { color: var(--orange); }
-.up-dday.soon { color: #ef2929; }
-.up-date { grid-column: 1 / -1; font-size: 0.85rem; color: var(--muted); }
-.up-none { display: block; padding: 10px 0; color: var(--muted); }
-.one-area .area-name, .one-area .conf-area { display: none; }
+/* Calendar: venue buttons, their detail panels and the keyword graphs */
+.has-btn .cal-label { padding: 0 6px; }
+.has-btn .cal-track { height: 46px; }
+.has-btn .cal-track > :not(.cal-grid) { margin-top: 8px; }
+.cal-btn {
+  width: 100%; min-height: 36px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+  background: var(--bar); color: var(--blue); border: 1px solid var(--line); border-radius: 5px;
+  font: inherit; font-size: 0.9rem; white-space: nowrap;
+}
+.cal-btn::after { content: "▾"; color: var(--muted); }
+.cal-btn:hover, .cal-btn[aria-expanded="true"] { border-color: var(--orange); color: var(--orange); }
+.cal-btn[aria-expanded="true"]::after { content: "▴"; color: inherit; }
+.cal-panel { grid-column: 1 / -1; position: relative; z-index: 4; padding: 18px 20px; background: var(--bg); border-top: 1px solid var(--line); }
+.cal-panel[hidden] { display: none; }
+.cal-full { margin: 0 0 12px; font-weight: 700; }
+.cal-info dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px 24px; margin: 0; }
+.cal-info dt { font-size: 0.82rem; color: var(--muted); }
+.cal-info dd { margin: 2px 0 0; }
+.kw-block { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 12px 20px; margin-top: 20px; }
+.kw-block h4 { margin: 0 0 6px; font-size: 0.95rem; }
+.one-area .conf-area { display: none; }
+.conf-papers { display: block; margin-top: 4px; }
+.conf-name .conf-papers a, .cal-info a { font-family: inherit; font-weight: 400; font-size: 0.88rem; text-decoration: underline; }
 .kw-notes { margin: 0; padding-left: 1.2em; font-size: 0.92rem; line-height: 1.55; }
 .kw-src { margin: 10px 0 0; font-size: 0.8rem; color: var(--muted); }
 .kw-notes li + li { margin-top: 6px; }
-@media (max-width: 960px) { .area-block { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 960px) { .kw-block { grid-template-columns: minmax(0, 1fr); } }
 .kw-graph { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
 .kw-cap { margin: 0; font-weight: 700; }
 .kw-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.82rem; color: var(--muted); }

@@ -94,6 +94,57 @@ def L2(en, ko):
     """English/Korean pair; the page shows one of them (see the language toggle in main.js)."""
     return f'<span class="en">{en}</span><span class="ko">{ko}</span>'
 
+# Paper list of each venue's most recent edition: (year, [pages]). Update by hand after a new edition; link only pages
+# that were opened and do show the papers. No entry: no such page could be confirmed (SC, IROS, DATE on 2026-12-28).
+PAPERS = {
+    "ASPLOS": (2026, ["https://www.asplos-conference.org/asplos2026/program/"]),
+    "ISCA": (2026, ["https://iscaconf.org/isca2026/program/"]),
+    "MICRO": (2026, ["https://microarch.org/micro59/program/"]),
+    "HPCA": (2026, ["https://2026.hpca-conf.org/program/program-hpca-2026/"]),
+    "PACT": (2026, ["https://pact2026.github.io/program/"]),
+    "ICCD": (2026, ["https://www.iccd-conf.com/2026/fullprogram.html"]),
+    "PPoPP": (2026, ["https://ppopp26.sigplan.org/track/PPoPP-2026-papers"]),
+    "HPDC": (2026, ["https://hpdc.sci.utah.edu/2026/program.html"]),
+    "IPDPS": (2026, ["https://ssl.linklings.net/conferences/ipdps/ipdps2026_program/views/at_a_glance.html"]),
+    "IISWC": (2026, ["https://iiswc.org/iiswc2026/program.html"]),
+    "ISPASS": (2026, ["https://ispass.org/ispass2026/program.php"]),
+    "SOSP": (2026, ["https://sigops.org/s/conferences/sosp/2026/accepted.html"]),
+    "OSDI": (2026, ["https://www.usenix.org/conference/osdi26/technical-sessions"]),
+    "ATC": (2026, ["https://atc.sigops.org/2026/accepted.html"]),
+    "MLSys": (2026, ["https://mlsys.org/2026/papers"]),
+    "EuroSys": (2026, ["https://2026.eurosys.org/papers.html"]),
+    "MobiSys": (2026, ["https://www.sigmobile.org/mobisys/2026/program/"]),
+    "RTSS": (2026, ["https://2026.rtss.org/program/program/"]),
+    "RTAS": (2026, ["https://2026.rtas.org/program/"]),
+    "EMSOFT": (2026, ["https://esweek.org/wp-content/uploads/2026/10/ESWEEK_2026_program_11.pdf"]),
+    "NeurIPS": (2026, ["https://neurips.cc/virtual/2026/papers.html"]),
+    "ICLR": (2026, ["https://iclr.cc/virtual/2026/papers.html"]),
+    "ICML": (2026, ["https://icml.cc/virtual/2026/papers.html"]),
+    "AAAI": (2026, ["https://papers.cool/venue/AAAI.2026"]),  # third-party list; the proceedings site blocks checks
+    "CVPR": (2026, ["https://cvpr.thecvf.com/virtual/2026/papers.html"]),
+    "ICCV": (2025, ["https://iccv.thecvf.com/virtual/2025/papers.html"]),
+    "ECCV": (2026, ["https://eccv.ecva.net/virtual/2026/papers.html"]),
+    "RSS": (2026, ["https://www.roboticsproceedings.org/rss22/index.html"]),
+    "ICRA": (2026, [f"https://ras.papercept.net/conferences/conferences/ICRA26/program/ICRA26_ContentListWeb_{i}.html"
+                    for i in (3, 4, 5)]),  # one page per conference day
+    "CoRL": (2026, ["https://2026.corl.org/program/accepted-papers"]),
+    "DAC": (2026, ["https://confcats-siteplex.s3.amazonaws.com/dac/images/dac-2026_program_july-22.pdf"]),
+    "ICCAD": (2026, ["https://confcats-event-sessions.s3.us-east-1.amazonaws.com/iccad26/uploads/ICCAD_2026_Program_v19.pdf"]),
+    "ISLPED": (2026, ["https://www.islped.org/2026/final-program/"]),
+}
+
+
+def papers_links(name):
+    if name not in PAPERS:
+        return ""
+    year, urls = PAPERS[name]
+    a = lambda u, t: f'<a href="{html.escape(u)}" target="_blank" rel="noopener">{t}</a>'
+    pdf = " (PDF)" if urls[0].endswith(".pdf") else ""
+    links = a(urls[0], L2(f"{year} papers{pdf}", f"{year} 논문{pdf}"))
+    links += "".join(" " + a(u, L2(f"day {i}", f"{i}일차")) for i, u in enumerate(urls[1:], 2))
+    return f'<span class="conf-papers">{links}</span>'
+
+
 # Manual editions keyed by display name, same shape as a ccfddl "confs" entry.
 # They replace a ccfddl edition of the same year, or are added if it's missing.
 OVERRIDES = {
@@ -299,10 +350,10 @@ def fmt_local(raw):
 def render(rs, today):
     e = html.escape
     cal = json.dumps([r["cal"] for r in rs], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    L = [START, '<p class="conf-updated">' + L2(f'Updated {today.isoformat()}', f'갱신 {today.isoformat()}') + '</p>',
+    L = [START, '<p class="conf-updated">' + L2(f'Press a conference for details. Updated {today.isoformat()}', f'학회 이름을 누르면 상세 정보가 열립니다. 갱신 {today.isoformat()}') + '</p>',
          '<div class="conf-cal" aria-label="Deadline calendar"></div>',
          f'<script type="application/json" id="conf-data">{cal}</script>',
-         '</div>', '</section>', '', open(KEYWORDS, encoding="utf-8").read(), '<section>', '<div class="container">',
+         open(KEYWORDS, encoding="utf-8").read().rstrip(), '</div>', '</section>', '', '<section class="alt">', '<div class="container">',
          '<h2 class="section-title">' + L2('Details', '상세 정보') + '</h2>',
          '<div class="conf-table-wrap"><table class="conf-table">',
          f'<thead><tr><th>{L2("Conference", "학회")}</th><th class="conf-rate">BK21 IF</th><th class="conf-rate">KIISE</th>'
@@ -312,7 +363,7 @@ def render(rs, today):
         title = f'{e(r["name"])} {e(str(r["year"]))}'
         full = f' title="{e(r["full"])}"' if r["full"] else ""
         name = f'<a href="{e(r["link"])}" target="_blank" rel="noopener"{full}>{title}</a>' if r["link"] else title
-        conf = (f'<td class="conf-name"><span class="conf-area">{L2(e(r["area"]), AREA_KO.get(r["area"], e(r["area"])))}</span>{name}</td>')
+        conf = (f'<td class="conf-name"><span class="conf-area">{L2(e(r["area"]), AREA_KO.get(r["area"], e(r["area"])))}</span>{name}{papers_links(r["name"])}</td>')
         if r["next"]:
             dl = []
             for x in r["deadlines"]:
@@ -336,7 +387,7 @@ def render(rs, today):
         bk, ki = RATINGS.get(r["name"], (None, None))
         rate = (f'<td class="conf-rate" data-label="BK21 IF">{bk if bk else "&ndash;"}</td>'
                 f'<td class="conf-rate kiise-{(ki or "none").lower()}" data-label="KIISE">{ki or "&ndash;"}</td>')
-        L.append(f'<tr data-area="{e(r["area"])}">{conf}{rate}{dlcell}{dday}'
+        L.append(f'<tr data-area="{e(r["area"])}" data-name="{e(r["name"])}">{conf}{rate}{dlcell}{dday}'
                  f'<td class="conf-date">{e(r["date"])}</td><td class="conf-place">{e(r["place"])}</td></tr>')
     L += ['</tbody></table></div>',
           '<p class="conf-source">' + L2(

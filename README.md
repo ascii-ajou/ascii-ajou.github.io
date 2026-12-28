@@ -47,14 +47,16 @@ Browsers cache assets for ~10 min. After changing `style.css` or `main.js`, bump
 - The same daily cron (`scripts/daily_stats.sh`) runs it and pushes when the table changes.
 - Don't edit the block by hand; run `python3 scripts/update_conferences.py`.
 
-## Upcoming deadlines and keyword graphs (Conferences tab)
-- The deadline cards under the calendar are drawn in the browser from `#conf-data`: every announced deadline per area,
-  nearest first (no estimates, no past ones), so they roll over by themselves.
+## Calendar buttons, paper lists and keyword graphs (Conferences tab)
+- In the calendar, every venue with an announced deadline is a button (worked out in the browser on each visit). Pressing it
+  opens a panel under the row, filled from the venue's row in the details table, plus its keyword graph if it has one.
+- `PAPERS` in `update_conferences.py` holds the link to each venue's latest paper list. Update it by hand after a new
+  edition, and only with pages that were opened and do show the papers.
 - The keyword section is `scripts/keywords-section.html`, written by `scripts/update_keywords.py` and inserted by
-  `update_conferences.py` between the calendar and the details. It covers one venue per area (`VENUES`): the nearest one.
+  `update_conferences.py` after the calendar. It covers one venue per area (`VENUES`): the nearest one.
   `python3 -B scripts/update_keywords.py --check` tells whether that changed; the steps to swap a venue are in the
   script's header. Nothing runs this automatically yet. Until it is done, the old venue's graph stays under its own name,
-  next to the new card. Paper titles live in `../HOME_PAGE_data/titles.json`; never write counts that `-v` doesn't show.
+  in its own panel. Paper titles live in `../HOME_PAGE_data/titles.json`; never write counts that `-v` doesn't show.
 
 ## English / Korean mode
 The header button (EN / 한) switches language. English is always the default: first visits and page reloads show English; the Korean choice only carries over while clicking between pages in the same tab (`sessionStorage`, cleared on reload).
