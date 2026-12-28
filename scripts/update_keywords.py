@@ -229,7 +229,7 @@ def analyse(titles):
         keep += [e for e in s if e not in keep][:max(0, EDGES - len(keep))]
         rmax = math.sqrt(cnt[top[0]])
         radius = {k: 6 + 24 * math.sqrt(cnt[k]) / rmax for k in top}
-        wide = layout(top, keep, 1000, 560, radius, 8.2, 18)
+        wide = layout(top, keep, 720, 580, radius, 7.8, 18)
         tall = layout(top, keep, 480, 960, radius, 11, 24)
         idx = {k: i for i, k in enumerate(top)}
         out[venue] = {
@@ -303,20 +303,19 @@ def main():
     for d in data.values():
         del d["_all"], d["_pair"]
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    btn, notes = "", ""
-    for i, (v, d) in enumerate(data.items()):
+    blocks = ""
+    for v, d in data.items():
         area = L2(d["area"], "로보틱스") if d["area"] == "Robotics" else d["area"]
-        btn += (f'<button{" class=on" if i == 0 else ""} aria-pressed="{"true" if i == 0 else "false"}" data-venue="{v}">'
-                f'<span class="kw-area">{area}</span> {v}</button>')
         lines = "".join(f"<li>{L2(html.escape(en), html.escape(ko))}</li>" for en, ko in NOTES[v])
-        notes += f'<ul class="kw-notes" data-venue="{v}"{"" if i == 0 else " hidden"}>{lines}</ul>'
-    page = ['<section id="keywords">', '<div class="container">',
-            f'<h2 class="section-title">{L2(f"Keywords of {YEAR}", f"{YEAR}년 주목받은 키워드")}</h2>',
+        blocks += (f'<div class="area-block" data-area="{d["area"]}">\n<h3 class="area-name">{area}</h3>\n<div class="area-side">'
+                   f'<div class="up-card"></div><h4>{L2(f"What {v} {YEAR} was about", f"{v} {YEAR} 키워드 해석")}</h4>'
+                   f'<ul class="kw-notes">{lines}</ul></div>\n<div class="kw-graph" data-venue="{v}"></div>\n</div>\n')
+    page = ['<section class="alt" id="areas">', '<div class="container">',
+            f'<h2 class="section-title">{L2("Upcoming Deadlines and Keywords", "다가오는 마감과 키워드")}</h2>',
             '<p class="conf-intro">' + L2(
-                f"What the {YEAR} papers were about, at the venue with the nearest deadline in each area. A larger circle means more papers; a line joins topics that share a title.",
-                f"분야마다 마감이 가장 가까운 학회의 {YEAR}년 논문이 어떤 주제를 다뤘는지 보여줍니다. 원이 클수록 논문이 많고, 선은 한 제목에 함께 나온 주제를 잇습니다.") + '</p>',
-            f'<div class="conf-filter kw-filter" role="group" aria-label="Venue">{btn}</div>',
-            notes, '<div class="kw-graph"></div>',
+                f"The nearest deadline in each area, and what that venue's {YEAR} papers were about. A larger circle means more papers; a line joins topics that share a title.",
+                f"분야별로 마감이 가장 가까운 학회와, 그 학회의 {YEAR}년 논문이 다룬 주제입니다. 원이 클수록 논문이 많고, 선은 한 제목에 함께 나온 주제를 잇습니다.") + '</p>',
+            blocks,
             f'<script type="application/json" id="kw-data">{js}</script>',
             '<p class="conf-source">' + L2(SOURCE_EN, SOURCE_KO) + '</p>', '</div>', '</section>', '']
     with open(OUT, "w", encoding="utf-8") as f:

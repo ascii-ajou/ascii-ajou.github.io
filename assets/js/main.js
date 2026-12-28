@@ -296,16 +296,16 @@ document.addEventListener("DOMContentLoaded", function () {
       calBox.after(lg);
     }
 
-    // Keyword graph: one venue at a time; positions come precomputed for a wide and a tall drawing
-    var kwBox = document.querySelector(".kw-graph"), kwData = document.getElementById("kw-data"), kwPick = null;
-    if (kwBox && kwData) {
+    // Keyword graphs, one per area; positions come precomputed for a wide and a tall drawing
+    var kwData = document.getElementById("kw-data");
+    if (kwData) {
       var KW = JSON.parse(kwData.textContent), NS = "http://www.w3.org/2000/svg";
       var KWG = [["AI models and methods", "AI 모델·기법"], ["Systems and hardware", "시스템·하드웨어"], ["Design and tasks", "설계·응용 과제"]];
-      var narrow = window.matchMedia("(max-width: 700px)"), kwCur = Object.keys(KW)[0];
+      var narrow = window.matchMedia("(max-width: 700px)");
       var sv = function (tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; return e; };
       var share = function (n, d) { var p = 100 * n / d.total; return (p < 10 ? p.toFixed(1) : Math.round(p)) + "%"; };
-      var draw = function () {
-        var d = KW[kwCur], key = narrow.matches ? "t" : "w", W = narrow.matches ? 480 : 1000, H = narrow.matches ? 960 : 560;
+      var draw = function (kwBox) {
+        var kwCur = kwBox.dataset.venue, d = KW[kwCur], key = narrow.matches ? "t" : "w", W = narrow.matches ? 480 : 720, H = narrow.matches ? 960 : 580;
         kwBox.innerHTML = "";
         var cap = document.createElement("p"); cap.className = "kw-cap";
         cap.innerHTML = L(kwCur + " 2026, " + d.total.toLocaleString() + " papers", kwCur + " 2026 논문 " + d.total.toLocaleString() + "편");
@@ -356,27 +356,21 @@ document.addEventListener("DOMContentLoaded", function () {
             return "<tr><td>" + n.k.replace(/&/g, "&amp;") + "</td><td>" + n.n.toLocaleString() + "</td><td>" + share(n.n, d) + "</td></tr>"; }).join("") + "</tbody></table>";
         [cap, lg, wrap, tab].forEach(function (x) { kwBox.appendChild(x); });
       };
-      kwPick = function (v) {
-        kwCur = v;
-        document.querySelectorAll(".kw-filter button").forEach(function (x) { x.classList.toggle("on", x.dataset.venue === v); x.setAttribute("aria-pressed", x.dataset.venue === v); });
-        document.querySelectorAll(".kw-notes").forEach(function (x) { x.hidden = x.dataset.venue !== v; });
-        draw();
-      };
-      document.querySelectorAll(".kw-filter button").forEach(function (b) { b.addEventListener("click", function () { kwPick(b.dataset.venue); }); });
-      narrow.addEventListener("change", draw);
-      draw();
+      var drawAll = function () { document.querySelectorAll(".kw-graph").forEach(draw); };
+      narrow.addEventListener("change", drawAll);
+      drawAll();
     }
 
     // Upcoming deadlines: nearest venue per area, worked out from today's date on every visit
-    var upBox = document.querySelector(".up-grid");
-    if (upBox && calData) {
-      var AREAS = ["Arch", "Sys/RT", "AI/ML", "Robotics", "EDA"], MO = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    var upCards = document.querySelectorAll(".area-block .up-card");
+    if (upCards.length && calData) {
+      var MO = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
       var day = function (t) { var d = new Date(t + 9 * 3600000); return L(MO[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear(), d.getUTCFullYear() + "년 " + (d.getUTCMonth() + 1) + "월 " + d.getUTCDate() + "일"); };
       var mon = function (t) { var d = new Date(t + 9 * 3600000); return L("~" + MO[d.getUTCMonth()] + " " + d.getUTCFullYear() + " (expected)", d.getUTCFullYear() + "년 " + (d.getUTCMonth() + 1) + "월쯤 (예상)"); };
       var dd = function (t) { var n = Math.floor((t - now) / DAY); return n === 0 ? "D-day" : "D-" + n; };
       var all = JSON.parse(calData.textContent);
-      AREAS.forEach(function (area) {
-        var list = [];
+      upCards.forEach(function (card) {
+        var area = card.closest(".area-block").dataset.area, list = [];
         all.forEach(function (c) {
           if (c.area !== area) return;
           var next = c.deadlines.map(function (x) { return { c: c, t: Date.parse(x.utc), abs: x.abs ? Date.parse(x.abs) : 0 }; })
@@ -386,13 +380,13 @@ document.addEventListener("DOMContentLoaded", function () {
         });
         // Announced deadlines first; estimates only fill in when nothing is announced
         list.sort(function (a, b) { return (a.est ? 1 : 0) - (b.est ? 1 : 0) || a.t - b.t; });
-        if (!list.length) return;
+        if (!list.length) { card.remove(); return; }
         var link = function (x) {
           var a = document.createElement("a"); a.href = x.c.link || "#"; a.target = "_blank"; a.rel = "noopener";
           a.textContent = x.c.name + (x.c.year ? " " + x.c.year : ""); return a;
         };
-        var top = list[0], left = (top.t - now) / DAY, card = document.createElement("div"); card.className = "up-card";
-        card.innerHTML = '<span class="up-area">' + (area === "Robotics" ? L("Robotics", "로보틱스") : area) + '</span><span class="up-name"></span>' +
+        var top = list[0], left = (top.t - now) / DAY;
+        card.innerHTML = '<span class="up-name"></span>' +
           '<span class="up-dday' + (top.est ? " tba" : left <= 14 ? " soon" : left <= 45 ? " near" : "") + '">' + (top.est ? "TBA" : dd(top.t)) + "</span>" +
           '<span class="up-date">' + (top.est ? mon(top.t) : day(top.t) + " KST") + "</span>" +
           (top.abs > now ? '<span class="up-abs">' + L("Abstract", "초록") + " " + dd(top.abs) + ", " + day(top.abs) + "</span>" : "");
@@ -414,20 +408,14 @@ document.addEventListener("DOMContentLoaded", function () {
           h.innerHTML = '<span class="up-h">' + L("Next to be held", "다음 개최") + "</span><b></b><span>" + day(held[0][0]) + "</span>";
           h.querySelector("b").textContent = held[0][1].label; card.appendChild(h);
         }
-        if (kwPick && KW[top.c.name]) {
-          var k = document.createElement("a"); k.className = "up-kw"; k.href = "#keywords";
-          k.innerHTML = L("2026 keywords", "2026년 키워드 보기");
-          k.addEventListener("click", function () { kwPick(top.c.name); }); card.appendChild(k);
-        }
-        upBox.appendChild(card);
       });
     }
 
-    document.querySelectorAll(".conf-filter:not(.kw-filter) button").forEach(function (b) {
+    document.querySelectorAll(".conf-filter button").forEach(function (b) {
       b.addEventListener("click", function () {
-        document.querySelectorAll(".conf-filter:not(.kw-filter) button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        document.querySelectorAll(".conf-filter button").forEach(function (x) { x.classList.toggle("on", x === b); });
         var a = b.dataset.area;
-        document.querySelectorAll(".conf-table tbody tr, .conf-cal-row").forEach(function (tr) {
+        document.querySelectorAll(".conf-table tbody tr, .conf-cal-row, .area-block").forEach(function (tr) {
           tr.hidden = a !== "all" && tr.dataset.area !== a;
         });
       });

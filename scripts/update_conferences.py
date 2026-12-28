@@ -303,7 +303,7 @@ def render(rs, today):
                                                   f'최종 갱신 {today.isoformat()} &middot; 각 학회 기준 시간대, 회색은 한국 시간(KST)') + '</p>',
          '<div class="conf-cal" aria-label="Deadline calendar"></div>',
          f'<script type="application/json" id="conf-data">{cal}</script>',
-         '</div>', '</section>', '', open(KEYWORDS, encoding="utf-8").read(), '<section class="alt">', '<div class="container">',
+         '</div>', '</section>', '', open(KEYWORDS, encoding="utf-8").read(), '<section>', '<div class="container">',
          '<h2 class="section-title">' + L2("Target Conferences' Details", '목표 학회 상세 정보') + '</h2>',
          '<div class="conf-table-wrap"><table class="conf-table">',
          f'<thead><tr><th>{L2("Conference", "학회")}</th><th class="conf-rate">BK21 IF</th><th class="conf-rate">KIISE</th>'
