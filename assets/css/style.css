@@ -653,6 +653,7 @@ html.ko .bars .bar:hover::after, html.ko .bars .bar:focus::after { content: attr
 .up-held { margin: 10px 0 0; display: flex; flex-direction: column; }
 .up-held b { font-family: var(--mono); }
 .kw-notes { margin: 0; padding-left: 1.2em; font-size: 0.92rem; line-height: 1.55; }
+.kw-src { margin: 10px 0 0; font-size: 0.8rem; color: var(--muted); }
 .kw-notes li + li { margin-top: 6px; }
 @media (max-width: 960px) { .area-block { grid-template-columns: minmax(0, 1fr); } }
 .kw-graph { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }

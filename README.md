@@ -51,11 +51,10 @@ Browsers cache assets for ~10 min. After changing `style.css` or `main.js`, bump
 - The deadline cards under the calendar are drawn in the browser from `#conf-data`: nearest announced deadline per area (estimates only
   when none is announced), so they roll over by themselves.
 - The keyword section is `scripts/keywords-section.html`, written by `scripts/update_keywords.py` and inserted by
-  `update_conferences.py` between the calendar and the details. It covers one venue per area (`VENUES`) and is **not**
-  automatic: when an area's nearest venue changes, add that venue's paper titles to
-  `../HOME_PAGE_data/titles-2026.json`, swap it in `VENUES`, rewrite its three `NOTES` lines from the `-v` output, then run
-  `python3 -B scripts/update_keywords.py -v && python3 scripts/update_conferences.py`. Until then the old venue's graph stays,
-  under its own name, next to the new card.
+  `update_conferences.py` between the calendar and the details. It covers one venue per area (`VENUES`): the nearest one.
+  `python3 -B scripts/update_keywords.py --check` tells whether that changed; the steps to swap a venue are in the
+  script's header. A weekly scheduled task (Mondays) does this. Until then the old venue's graph stays under its own name,
+  next to the new card. Paper titles live in `../HOME_PAGE_data/titles.json`; never write counts that `-v` doesn't show.
 
 ## English / Korean mode
 The header button (EN / 한) switches language. English is always the default: first visits and page reloads show English; the Korean choice only carries over while clicking between pages in the same tab (`sessionStorage`, cleared on reload).

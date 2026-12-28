@@ -308,12 +308,12 @@ document.addEventListener("DOMContentLoaded", function () {
         var kwCur = kwBox.dataset.venue, d = KW[kwCur], key = narrow.matches ? "t" : "w", W = narrow.matches ? 480 : 720, H = narrow.matches ? 960 : 580;
         kwBox.innerHTML = "";
         var cap = document.createElement("p"); cap.className = "kw-cap";
-        cap.innerHTML = L(kwCur + " 2026, " + d.total.toLocaleString() + " papers", kwCur + " 2026 논문 " + d.total.toLocaleString() + "편");
+        cap.innerHTML = L(kwCur + " " + d.year + ", " + d.total.toLocaleString() + " papers", kwCur + " " + d.year + " 논문 " + d.total.toLocaleString() + "편");
         var lg = document.createElement("div"); lg.className = "kw-legend";
         KWG.forEach(function (g, i) {
           if (d.nodes.some(function (n) { return n.g === i; })) lg.innerHTML += '<span><i class="kw-c' + i + '"></i>' + L(g[0], g[1]) + "</span>";
         });
-        var svg = sv("svg", { viewBox: "0 0 " + W + " " + H, role: "group", "aria-label": kwCur + " 2026 keyword graph" });
+        var svg = sv("svg", { viewBox: "0 0 " + W + " " + H, role: "group", "aria-label": kwCur + " " + d.year + " keyword graph" });
         var tip = document.createElement("div"); tip.className = "kw-tip"; tip.hidden = true;
         var max = Math.max.apply(null, d.edges.map(function (e) { return e[2]; }));
         var es = d.edges.map(function (e) {
