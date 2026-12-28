@@ -20,6 +20,11 @@ Open http://localhost:8000
 1. Push to `ascii-ajou/ascii-ajou.github.io` → served at https://ascii-ajou.github.io/
 2. Settings → Pages → Source: `main` branch, `/ (root)`.
 
+## Type and colors
+`:root` in `style.css` holds the font sizes (`--fs-page`, `--fs-section`, `--fs-title`, `--fs-body`, `--fs-small`,
+`--fs-label`, `--fs-badge`), the two fonts and the palette. Same role, same step: use these variables, don't write new sizes.
+Pretendard (`--sans`) is used for all text; JetBrains Mono (`--mono`) only for the home terminal and the `##`, `>` and `$` marks.
+
 ## Updating CSS/JS
 Browsers cache assets for ~10 min. After changing `style.css` or `main.js`, bump the `?v=N` query in every HTML page.
 
