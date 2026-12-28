@@ -1147,6 +1147,103 @@
   "sub": "DS",
   "title": "ICCAD"
  },
+ "ICCD": {
+  "confs": [
+   {
+    "date": "October 24-27, 2021",
+    "id": "iccd21",
+    "link": "https://iccd-conf.com/2021/Home.html",
+    "place": "Virtual",
+    "timeline": [
+     {
+      "abstract_deadline": "2021-06-11 23:59:59",
+      "deadline": "2021-06-11 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2021
+   },
+   {
+    "date": "October 24-26, 2022",
+    "id": "iccd22",
+    "link": "https://iccd-conf.com/2022/Home.html",
+    "place": "Lake Tahoe, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2022-06-18 23:59:59",
+      "deadline": "2022-06-18 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2022
+   },
+   {
+    "date": "November 6-8, 2023",
+    "id": "iccd23",
+    "link": "https://iccd-conf.com/2023/Home.html",
+    "place": "Washington DC, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2023-06-25 23:59:59",
+      "deadline": "2023-06-27 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2023
+   },
+   {
+    "date": "November 18-20, 2024",
+    "id": "iccd24",
+    "link": "https://iccd-conf.com/2024/Home.html",
+    "place": "Milan, Italy",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-05-20 23:59:59",
+      "deadline": "2024-05-20 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2024
+   },
+   {
+    "date": "November 10-12, 2025",
+    "id": "iccd25",
+    "link": "https://iccd-conf.com/2025/home.html",
+    "place": "Richardson, Texas, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-05-25 23:59:59",
+      "deadline": "2025-05-25 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2025
+   },
+   {
+    "date": "November 16-18, 2026",
+    "id": "iccd26",
+    "link": "https://www.iccd-conf.com/2026/home.html",
+    "place": "Hong Kong SAR, China",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-06-03 23:59:59",
+      "deadline": "2026-06-10 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2026
+   }
+  ],
+  "dblp": "iccd",
+  "description": "International Conference on Computer Design",
+  "rank": {
+   "ccf": "B",
+   "core": "C",
+   "thcpl": "B"
+  },
+  "sub": "DS",
+  "title": "ICCD"
+ },
  "ICLR": {
   "confs": [
    {
