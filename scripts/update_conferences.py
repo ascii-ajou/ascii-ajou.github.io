@@ -27,7 +27,8 @@ CACHE = os.path.join(ROOT, "scripts", "conferences-cache.json")
 START, END = "<!-- CONF:START -->", "<!-- CONF:END -->"
 BASE = "https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/"
 
-# (display name, ccfddl path, area)
+# (display name, ccfddl path, area). Path: a tuple merges sister venues that alternate years;
+# None = not in ccfddl, editions come from OVERRIDES only.
 CONFS = [
     ("ASPLOS", "DS/asplos", "Arch"),
     ("ISCA", "DS/isca", "Arch"),
@@ -35,6 +36,11 @@ CONFS = [
     ("HPCA", "DS/hpca", "Arch"),
     ("PACT", "DS/pact", "Arch"),
     ("ICCD", "DS/iccd", "Arch"),
+    ("SC", "DS/sc", "Arch"),
+    ("PPoPP", "DS/ppopp", "Arch"),
+    ("HPDC", "DS/hpdc", "Arch"),
+    ("IPDPS", "DS/ipdps", "Arch"),
+    ("IISWC", "DS/iiswc", "Arch"),
     ("ISPASS", "SE/ispass", "Arch"),
     ("SOSP", "SE/sosp", "Sys/RT"),
     ("OSDI", "SE/osdi", "Sys/RT"),
@@ -48,7 +54,9 @@ CONFS = [
     ("NeurIPS", "AI/nips", "AI/ML"),
     ("ICLR", "AI/iclr", "AI/ML"),
     ("ICML", "AI/icml", "AI/ML"),
+    ("AAAI", "AI/aaai", "AI/ML"),
     ("CVPR", "AI/cvpr", "AI/ML"),
+    ("ICCV/ECCV", ("AI/iccv", "AI/eccv"), "AI/ML"),
     ("RSS", "AI/rss", "Robotics"),
     ("ICRA", "AI/icra", "Robotics"),
     ("IROS", "AI/iros", "Robotics"),
@@ -56,19 +64,22 @@ CONFS = [
     ("DAC", "DS/dac", "EDA"),
     ("ICCAD", "DS/iccad", "EDA"),
     ("DATE", "DS/date", "EDA"),
+    ("ISLPED", None, "EDA"),
 ]
 
 # Korean ratings (not in ccfddl; update by hand when a new list comes out).
 # BK21: 4단계 BK21 Computer Science 분야 우수 국제학술대회 목록, 인정 IF for regular papers (None = not listed).
-# KIISE: 한국정보과학회 2024 우수학술대회 목록, S = 최우수, A = 우수.
+# KIISE: 한국정보과학회 2026 우수학술대회 목록, SS (최고) > S > A > B.
 RATINGS = {
-    "ASPLOS": (4, "S"), "ISCA": (4, "S"), "MICRO": (4, "S"), "HPCA": (4, "S"),
-    "SOSP": (4, "S"), "OSDI": (4, "S"), "MLSys": (None, "A"), "EuroSys": (2, "S"), "MobiSys": (3, "S"),
-    "NeurIPS": (4, "S"), "ICLR": (None, "S"), "ICML": (4, "S"), "CVPR": (4, "S"),
+    "ASPLOS": (4, "SS"), "ISCA": (4, "SS"), "MICRO": (4, "SS"), "HPCA": (4, "SS"),
+    "PPoPP": (3, "SS"), "HPDC": (2, "A"), "IPDPS": (2, "A"),
+    "SC": (3, "SS"), "PACT": (3, "S"), "ICCD": (1, "B"), "IISWC": (1, "B"), "ISPASS": (1, "B"),
+    "SOSP": (4, "SS"), "OSDI": (4, "SS"), "RTSS": (4, "SS"), "EuroSys": (2, "S"), "ATC": (3, "S"),
+    "RTAS": (2, "S"), "MobiSys": (3, "S"), "MLSys": (None, "A"), "EMSOFT": (2, "A"),
+    "NeurIPS": (4, "SS"), "ICLR": (None, "SS"), "ICML": (4, "SS"), "AAAI": (4, "SS"), "CVPR": (4, "SS"),
+    "ICCV/ECCV": ("4/2", "SS"),
     "RSS": (2, "A"), "ICRA": (1, "A"), "IROS": (None, "A"), "CoRL": (None, "A"),
-    "DAC": (3, "S"), "DATE": (2, "A"),
-    "RTSS": (4, "S"), "RTAS": (2, "S"), "ISPASS": (1, "A"),
-    "ATC": (3, "S"), "PACT": (3, "S"), "ICCAD": (3, "A"), "EMSOFT": (2, "A"), "ICCD": (1, "A"),
+    "DAC": (3, "S"), "ICCAD": (3, "A"), "DATE": (2, "A"), "ISLPED": (1, "B"),
 }
 AREA_KO = {"Arch": "Arch", "Sys/RT": "Sys/RT", "AI/ML": "AI/ML", "Robotics": "로보틱스", "EDA": "EDA"}
 MON_KO = lambda d: f"{d.year}년 {d.month}월"
@@ -90,6 +101,17 @@ OVERRIDES = {
         "date": "October 10-15, 2027", "place": "Long Beach, CA, USA",
         "timeline": [{"abstract_deadline": "2027-03-22 23:59:59", "deadline": "2027-03-29 23:59:59"}],
     }],
+    # From https://www.islped.org/2027/ (checked 2026-12-28); update by hand every year.
+    "ISLPED": [{
+        "year": 2027, "id": "islped27", "link": "https://www.islped.org/2027/", "timezone": "AoE",
+        "date": "July 26-28, 2027", "place": "Seoul, Korea",
+        "timeline": [{"abstract_deadline": "2027-03-08 23:59:59", "deadline": "2027-03-15 23:59:59"}],
+    }],
+}
+# Full names for venues ccfddl doesn't describe
+FULL = {
+    "ISLPED": "International Symposium on Low Power Electronics and Design",
+    "ICCV/ECCV": "International / European Conference on Computer Vision (alternating years)",
 }
 
 
@@ -179,6 +201,9 @@ def calendar_entry(name, area, info, eds, latest_row):
 
 
 def fetch(path):
+    if isinstance(path, tuple):
+        parts = [fetch(p) for p in path]
+        return {**parts[0], "confs": [c for p in parts for c in p["confs"]]}
     req = urllib.request.Request(BASE + path + ".yml", headers={"User-Agent": "lab-homepage-deadlines"})
     data = yaml.safe_load(urllib.request.urlopen(req, timeout=20).read().decode("utf-8"))
     return data[0] if isinstance(data, list) else data
@@ -187,6 +212,9 @@ def fetch(path):
 def load_all():
     cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
     for name, path, _ in CONFS:
+        if path is None:
+            cache[name] = {"confs": []}
+            continue
         try:
             cache[name] = fetch(path)
         except Exception as e:  # keep yesterday's data
@@ -242,7 +270,7 @@ def rows(cache, now):
                     shifted.append(t)
                 expected = min(shifted)
         out.append({
-            "name": name, "full": info.get("description", ""), "area": area,
+            "name": name, "full": FULL.get(name) or info.get("description", ""), "area": area,
             "year": latest.get("year"), "link": latest.get("link", ""), "tz": tz,
             "date": latest.get("date", ""), "place": latest.get("place", ""),
             "deadlines": upcoming or deadlines[-1:], "next": nxt, "expected": expected, "last": last,
@@ -320,10 +348,10 @@ def render(rs, today):
           '<p class="conf-source">' + L2(
               'Data: <a href="https://github.com/ccfddl/ccf-deadlines" target="_blank" rel="noopener">ccfddl/ccf-deadlines</a>, refreshed daily. Always confirm on the official call for papers.<br>'
               'BK21 IF: BK21 FOUR list of excellent international conferences in Computer Science (IF for regular papers; &ndash; = not listed). '
-              f'KIISE: <a href="{KIISE_URL}" target="_blank" rel="noopener">KIISE 2024 list of excellent conferences</a> (S = Top, A = Excellent).',
+              f'KIISE: <a href="{KIISE_URL}" target="_blank" rel="noopener">KIISE 2026 list of excellent conferences</a> (SS = highest, then S, A, B).',
               '데이터: <a href="https://github.com/ccfddl/ccf-deadlines" target="_blank" rel="noopener">ccfddl/ccf-deadlines</a>, 매일 갱신. 제출 전 반드시 공식 논문 모집 공고를 확인하세요.<br>'
               'BK21 IF: 4단계 BK21 Computer Science 분야 우수 국제학술대회 목록 (Regular 논문 인정 IF; &ndash; = 목록에 없음). '
-              f'KIISE: <a href="{KIISE_URL}" target="_blank" rel="noopener">한국정보과학회 2024 우수학술대회 목록</a> (S = 최우수, A = 우수).') + '</p>',
+              f'KIISE: <a href="{KIISE_URL}" target="_blank" rel="noopener">한국정보과학회 2026 우수학술대회 목록</a> (SS가 최고 등급, S, A, B 순).') + '</p>',
           END]
     return "\n".join(L)
 
