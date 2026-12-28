@@ -499,11 +499,13 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 
 /* ---------- Conferences ---------- */
 .conf-intro { margin: 0 0 14px; color: var(--muted); }
-.conf-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.conf-filter { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
 .conf-filter button {
   background: none; border: 1px solid var(--line); color: var(--muted);
   border-radius: 4px; padding: 4px 12px; font-family: var(--mono); font-size: 0.9rem; cursor: pointer;
+  padding: 10px 24px; font-size: 1.25rem; font-weight: 700; border-radius: 6px;
 }
+@media (max-width: 560px) { .conf-filter { gap: 8px; } .conf-filter button { padding: 9px 16px; font-size: 1.1rem; } }
 .conf-filter button:hover { color: var(--text); border-color: var(--muted); }
 .conf-filter button.on { color: var(--bg); background: var(--green); border-color: var(--green); }
 .conf-updated, .conf-source { font-size: 0.85rem; color: var(--muted); margin: 0 0 10px; }

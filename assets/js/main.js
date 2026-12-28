@@ -411,14 +411,20 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
 
-    document.querySelectorAll(".conf-filter button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        document.querySelectorAll(".conf-filter button").forEach(function (x) { x.classList.toggle("on", x === b); });
-        var a = b.dataset.area;
-        document.querySelectorAll(".conf-table tbody tr, .conf-cal-row, .area-block").forEach(function (tr) {
-          tr.hidden = a !== "all" && tr.dataset.area !== a;
-        });
+    var showArea = function (a) {
+      document.querySelectorAll(".conf-filter button").forEach(function (x) {
+        x.classList.toggle("on", x.dataset.area === a);
+        x.setAttribute("aria-pressed", x.dataset.area === a);
       });
+      document.querySelectorAll(".conf-table tbody tr, .conf-cal-row, .area-block").forEach(function (x) {
+        x.hidden = a !== "all" && x.dataset.area !== a;
+      });
+    };
+    document.querySelectorAll(".conf-filter button").forEach(function (b) {
+      b.addEventListener("click", function () { showArea(b.dataset.area); });
     });
+    // The page opens on the button marked "on" in the HTML (Arch)
+    var firstArea = document.querySelector(".conf-filter button.on");
+    if (firstArea) showArea(firstArea.dataset.area);
   }
 });
