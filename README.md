@@ -53,7 +53,7 @@ Browsers cache assets for ~10 min. After changing `style.css` or `main.js`, bump
 - The keyword section is `scripts/keywords-section.html`, written by `scripts/update_keywords.py` and inserted by
   `update_conferences.py` between the calendar and the details. It covers one venue per area (`VENUES`): the nearest one.
   `python3 -B scripts/update_keywords.py --check` tells whether that changed; the steps to swap a venue are in the
-  script's header. A weekly scheduled task (Mondays) does this. Until then the old venue's graph stays under its own name,
+  script's header. Nothing runs this automatically yet. Until it is done, the old venue's graph stays under its own name,
   next to the new card. Paper titles live in `../HOME_PAGE_data/titles.json`; never write counts that `-v` doesn't show.
 
 ## English / Korean mode
