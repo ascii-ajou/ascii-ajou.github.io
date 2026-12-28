@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refresh the "Research Impact" block on index.html.
 
-- Citation metrics come from Google Scholar (Hongju Kal, user=mmae918AAAAJ).
+- Citation metrics come from Google Scholar (Hongju Kal, user=wZR-LF8AAAAJ).
 - Publication / patent counts are counted from publications.html.
 
 The block lives between <!-- STATS:START --> and <!-- STATS:END --> in index.html.
@@ -21,7 +21,7 @@ import sys
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCHOLAR_USER = "mmae918AAAAJ"
+SCHOLAR_USER = "wZR-LF8AAAAJ"
 SCHOLAR_URL = f"https://scholar.google.com/citations?user={SCHOLAR_USER}&hl=en&pagesize=100"
 CACHE = os.path.join(ROOT, "scripts", "scholar-cache.json")
 INDEX = os.path.join(ROOT, "index.html")
