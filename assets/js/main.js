@@ -296,9 +296,136 @@ document.addEventListener("DOMContentLoaded", function () {
       calBox.after(lg);
     }
 
-    document.querySelectorAll(".conf-filter button").forEach(function (b) {
+    // Keyword graph: one venue at a time; positions come precomputed for a wide and a tall drawing
+    var kwBox = document.querySelector(".kw-graph"), kwData = document.getElementById("kw-data"), kwPick = null;
+    if (kwBox && kwData) {
+      var KW = JSON.parse(kwData.textContent), NS = "http://www.w3.org/2000/svg";
+      var KWG = [["AI models and methods", "AI 모델·기법"], ["Systems and hardware", "시스템·하드웨어"], ["Design and tasks", "설계·응용 과제"]];
+      var narrow = window.matchMedia("(max-width: 700px)"), kwCur = Object.keys(KW)[0];
+      var sv = function (tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; return e; };
+      var share = function (n, d) { var p = 100 * n / d.total; return (p < 10 ? p.toFixed(1) : Math.round(p)) + "%"; };
+      var draw = function () {
+        var d = KW[kwCur], key = narrow.matches ? "t" : "w", W = narrow.matches ? 480 : 1000, H = narrow.matches ? 960 : 560;
+        kwBox.innerHTML = "";
+        var cap = document.createElement("p"); cap.className = "kw-cap";
+        cap.innerHTML = L(kwCur + " 2026, " + d.total.toLocaleString() + " papers", kwCur + " 2026 논문 " + d.total.toLocaleString() + "편");
+        var lg = document.createElement("div"); lg.className = "kw-legend";
+        KWG.forEach(function (g, i) {
+          if (d.nodes.some(function (n) { return n.g === i; })) lg.innerHTML += '<span><i class="kw-c' + i + '"></i>' + L(g[0], g[1]) + "</span>";
+        });
+        var svg = sv("svg", { viewBox: "0 0 " + W + " " + H, role: "group", "aria-label": kwCur + " 2026 keyword graph" });
+        var tip = document.createElement("div"); tip.className = "kw-tip"; tip.hidden = true;
+        var max = Math.max.apply(null, d.edges.map(function (e) { return e[2]; }));
+        var es = d.edges.map(function (e) {
+          var a = d.nodes[e[0]][key], b = d.nodes[e[1]][key];
+          return svg.appendChild(sv("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], "stroke-width": (1 + 5 * e[2] / Math.max(max, 6)).toFixed(1) }));
+        });
+        var links = function (i) {
+          return d.edges.filter(function (e) { return e[0] === i || e[1] === i; })
+            .map(function (e) { return [e[0] === i ? e[1] : e[0], e[2]]; }).sort(function (x, y) { return y[1] - x[1]; });
+        };
+        var ns = d.nodes.map(function (n, i) {
+          var p = n[key], g = sv("g", { "class": "kw-node", tabindex: "0", role: "img", "aria-label": n.k + ", " + n.n + " papers, " + share(n.n, d) });
+          g.appendChild(sv("circle", { cx: p[0], cy: p[1], r: n.r + 8, "class": "kw-hit" }));
+          g.appendChild(sv("circle", { cx: p[0], cy: p[1], r: n.r, "class": "kw-c" + n.g }));
+          g.appendChild(sv("text", { x: p[0], y: p[1] + n.r + (narrow.matches ? 20 : 15), "font-size": narrow.matches ? 19 : 14 }, n.k));
+          var on = function () {
+            var l = links(i), near = l.map(function (x) { return x[0]; });
+            svg.classList.add("focus");
+            ns.forEach(function (m, j) { m.classList.toggle("on", j === i || near.indexOf(j) >= 0); });
+            es.forEach(function (m, j) { m.classList.toggle("on", d.edges[j][0] === i || d.edges[j][1] === i); });
+            tip.innerHTML = "<b></b><span>" + L(n.n.toLocaleString() + (n.n === 1 ? " paper" : " papers") + " (" + share(n.n, d) + ")", n.n.toLocaleString() + "편 (" + share(n.n, d) + ")") + "</span>" +
+              (l.length ? '<span class="kw-with">' + L("Together with", "함께 나온 주제") + "</span>" : "");
+            tip.querySelector("b").textContent = n.k;
+            l.slice(0, 4).forEach(function (x) { var s = document.createElement("span"); s.textContent = d.nodes[x[0]].k + " " + x[1]; tip.appendChild(s); });
+            tip.hidden = false;
+            var k = svg.clientWidth / W, x = p[0] * k, y = p[1] * k, r = (n.r + 10) * k;
+            var left = x + r + tip.offsetWidth < svg.clientWidth ? x + r : x - r - tip.offsetWidth;
+            tip.style.left = Math.max(0, Math.min(left, svg.clientWidth - tip.offsetWidth)) + "px";
+            tip.style.top = Math.max(0, Math.min(y - tip.offsetHeight / 2, svg.clientHeight - tip.offsetHeight)) + "px";
+          };
+          var off = function () { svg.classList.remove("focus"); tip.hidden = true; };
+          g.addEventListener("mouseenter", on); g.addEventListener("focus", on); g.addEventListener("click", on);
+          g.addEventListener("mouseleave", off); g.addEventListener("blur", off);
+          return svg.appendChild(g);
+        });
+        var wrap = document.createElement("div"); wrap.className = "kw-plot"; wrap.appendChild(svg); wrap.appendChild(tip);
+        var tab = document.createElement("details"); tab.className = "kw-table";
+        tab.innerHTML = "<summary>" + L("Show as a table", "표로 보기") + "</summary><table><thead><tr><th>" + L("Topic", "주제") + "</th><th>" + L("Papers", "논문 수") +
+          "</th><th>" + L("Share", "비율") + "</th></tr></thead><tbody>" + d.nodes.map(function (n) {
+            return "<tr><td>" + n.k.replace(/&/g, "&amp;") + "</td><td>" + n.n.toLocaleString() + "</td><td>" + share(n.n, d) + "</td></tr>"; }).join("") + "</tbody></table>";
+        [cap, lg, wrap, tab].forEach(function (x) { kwBox.appendChild(x); });
+      };
+      kwPick = function (v) {
+        kwCur = v;
+        document.querySelectorAll(".kw-filter button").forEach(function (x) { x.classList.toggle("on", x.dataset.venue === v); x.setAttribute("aria-pressed", x.dataset.venue === v); });
+        document.querySelectorAll(".kw-notes").forEach(function (x) { x.hidden = x.dataset.venue !== v; });
+        draw();
+      };
+      document.querySelectorAll(".kw-filter button").forEach(function (b) { b.addEventListener("click", function () { kwPick(b.dataset.venue); }); });
+      narrow.addEventListener("change", draw);
+      draw();
+    }
+
+    // Upcoming deadlines: nearest venue per area, worked out from today's date on every visit
+    var upBox = document.querySelector(".up-grid");
+    if (upBox && calData) {
+      var AREAS = ["Arch", "Sys/RT", "AI/ML", "Robotics", "EDA"], MO = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      var day = function (t) { var d = new Date(t + 9 * 3600000); return L(MO[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear(), d.getUTCFullYear() + "년 " + (d.getUTCMonth() + 1) + "월 " + d.getUTCDate() + "일"); };
+      var mon = function (t) { var d = new Date(t + 9 * 3600000); return L("~" + MO[d.getUTCMonth()] + " " + d.getUTCFullYear() + " (expected)", d.getUTCFullYear() + "년 " + (d.getUTCMonth() + 1) + "월쯤 (예상)"); };
+      var dd = function (t) { var n = Math.floor((t - now) / DAY); return n === 0 ? "D-day" : "D-" + n; };
+      var all = JSON.parse(calData.textContent);
+      AREAS.forEach(function (area) {
+        var list = [];
+        all.forEach(function (c) {
+          if (c.area !== area) return;
+          var next = c.deadlines.map(function (x) { return { c: c, t: Date.parse(x.utc), abs: x.abs ? Date.parse(x.abs) : 0 }; })
+            .filter(function (x) { return x.t >= now; }).sort(function (a, b) { return a.t - b.t; })[0];
+          if (next) list.push(next);
+          else if (c.expected && Date.parse(c.expected) >= now) list.push({ c: c, t: Date.parse(c.expected), est: true });
+        });
+        // Announced deadlines first; estimates only fill in when nothing is announced
+        list.sort(function (a, b) { return (a.est ? 1 : 0) - (b.est ? 1 : 0) || a.t - b.t; });
+        if (!list.length) return;
+        var link = function (x) {
+          var a = document.createElement("a"); a.href = x.c.link || "#"; a.target = "_blank"; a.rel = "noopener";
+          a.textContent = x.c.name + (x.c.year ? " " + x.c.year : ""); return a;
+        };
+        var top = list[0], left = (top.t - now) / DAY, card = document.createElement("div"); card.className = "up-card";
+        card.innerHTML = '<span class="up-area">' + (area === "Robotics" ? L("Robotics", "로보틱스") : area) + '</span><span class="up-name"></span>' +
+          '<span class="up-dday' + (top.est ? " tba" : left <= 14 ? " soon" : left <= 45 ? " near" : "") + '">' + (top.est ? "TBA" : dd(top.t)) + "</span>" +
+          '<span class="up-date">' + (top.est ? mon(top.t) : day(top.t) + " KST") + "</span>" +
+          (top.abs > now ? '<span class="up-abs">' + L("Abstract", "초록") + " " + dd(top.abs) + ", " + day(top.abs) + "</span>" : "");
+        card.querySelector(".up-name").appendChild(link(top));
+        var held = [];
+        all.forEach(function (c) { if (c.area === area) c.confs.forEach(function (x) { if (!x.expected && Date.parse(x.end + "T23:59:59+09:00") >= now) held.push([Date.parse(x.start + "T00:00:00+09:00"), x]); }); });
+        held.sort(function (a, b) { return a[0] - b[0]; });
+        if (list.length > 1) {
+          var ul = document.createElement("ul"); ul.className = "up-next";
+          ul.innerHTML = '<li class="up-h">' + L("Then", "다음 마감") + "</li>";
+          list.slice(1, 3).forEach(function (x) {
+            var li = document.createElement("li"), s = document.createElement("span");
+            s.innerHTML = x.est ? mon(x.t) : dd(x.t); li.appendChild(link(x)); li.appendChild(s); ul.appendChild(li);
+          });
+          card.appendChild(ul);
+        }
+        if (held.length) {
+          var h = document.createElement("div"); h.className = "up-held";
+          h.innerHTML = '<span class="up-h">' + L("Next to be held", "다음 개최") + "</span><b></b><span>" + day(held[0][0]) + "</span>";
+          h.querySelector("b").textContent = held[0][1].label; card.appendChild(h);
+        }
+        if (kwPick && KW[top.c.name]) {
+          var k = document.createElement("a"); k.className = "up-kw"; k.href = "#keywords";
+          k.innerHTML = L("2026 keywords", "2026년 키워드 보기");
+          k.addEventListener("click", function () { kwPick(top.c.name); }); card.appendChild(k);
+        }
+        upBox.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".conf-filter:not(.kw-filter) button").forEach(function (b) {
       b.addEventListener("click", function () {
-        document.querySelectorAll(".conf-filter button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        document.querySelectorAll(".conf-filter:not(.kw-filter) button").forEach(function (x) { x.classList.toggle("on", x === b); });
         var a = b.dataset.area;
         document.querySelectorAll(".conf-table tbody tr, .conf-cal-row").forEach(function (tr) {
           tr.hidden = a !== "all" && tr.dataset.area !== a;
