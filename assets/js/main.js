@@ -345,7 +345,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var kwCur = kwBox.dataset.venue, d = KW[kwCur], key = narrow.matches ? "t" : "w", W = narrow.matches ? 480 : 720, H = narrow.matches ? 960 : 580;
         kwBox.innerHTML = "";
         var cap = document.createElement("p"); cap.className = "kw-cap";
-        cap.innerHTML = L(kwCur + " " + d.year + ", " + d.total.toLocaleString() + " papers", kwCur + " " + d.year + " 논문 " + d.total.toLocaleString() + "편");
+        cap.innerHTML = L(kwCur + " " + d.year + " keywords (" + d.total.toLocaleString() + " papers)", kwCur + " " + d.year + " 키워드 (논문 " + d.total.toLocaleString() + "편)");
         var lg = document.createElement("div"); lg.className = "kw-legend";
         KWG.forEach(function (g, i) {
           if (d.nodes.some(function (n) { return n.g === i; })) lg.innerHTML += '<span><i class="kw-c' + i + '"></i>' + L(g[0], g[1]) + "</span>";

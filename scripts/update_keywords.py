@@ -9,10 +9,11 @@ Output: scripts/keywords-section.html, which update_conferences.py places after 
         main.js shows each graph in its venue's calendar panel.
 
 A paper counts once per keyword if its title matches the keyword's pattern in VOCAB. An edge joins two
-keywords that appear together in one title.     python3 -B scripts/update_keywords.py --check   # which areas have a new nearest venue? (exit 1 if any)
+keywords that appear together in one title.
+
+    python3 -B scripts/update_keywords.py --check   # which areas have a new nearest venue? (exit 1 if any)
     python3 -B scripts/update_keywords.py -v && python3 scripts/update_conferences.py
-To swap a venue: add its titles to the input, change its line in VENUES, and write its NOTES (they quote the
-counts printed by -v) and SOURCES entries. Remove the old venue's entries.
+To swap a venue: add its titles to the input, and change its lines in VENUES and SOURCES.
 """
 import collections
 import datetime as dt
@@ -146,10 +147,6 @@ VOCAB = {
 }
 
 
-def L2(en, ko):
-    return f'<span class="en">{en}</span><span class="ko">{ko}</span>'
-
-
 def norm(t):
     return " ".join(re.findall(r"[a-z0-9]+", t.lower()))
 
@@ -245,40 +242,13 @@ def analyse(titles):
 
 
 # Three lines per venue: what the counts show. Check against `-v` output before editing.
-NOTES = {
-    "HPDC": [
-        ("GPUs (10) and quantum computing (8) outnumber LLMs (7).", "GPU(10편)와 양자 컴퓨팅(8편)이 LLM(7편)보다 많음"),
-        ("16 of 66 papers are about moving data: I/O, communication, compression.", "66편 중 16편이 I/O·통신·압축, 즉 데이터 이동 문제"),
-        ("LLMs appear as a workload to speed up: training (3), inference (3).", "LLM은 학습(3편)과 추론(3편)의 가속 대상으로 등장"),
-    ],
-    "ATC": [
-        ("15 of 26 LLM papers are about inference or serving.", "LLM 26편 중 15편이 추론·서빙"),
-        ("LLMs also pair with agents and scheduling (6 each) and KV cache (5).", "LLM은 에이전트·스케줄링(각 6편), KV 캐시(5편)와도 자주 함께 등장"),
-        ("Serverless and cloud (21) and networking (20) are nearly as large.", "서버리스·클라우드(21편), 네트워크(20편)도 비슷한 규모"),
-    ],
-    "ICML": [
-        ("LLMs lead with 1,033 papers (16%), over twice the runner-up.", "LLM이 1,033편(16%)으로 2위의 두 배 이상"),
-        ("Reasoning, reinforcement learning and agents: over 450 papers each.", "추론 능력, 강화학습, 에이전트가 각각 450편 이상"),
-        ("Diffusion (469) is the other large block.", "디퓨전(469편)이 또 하나의 큰 축"),
-    ],
-    "IROS": [
-        ("Manipulation (207) leads, then navigation (126).", "조작(207편)이 1위, 내비게이션(126편)이 2위"),
-        ("Manipulation pairs with touch and dexterous hands (31 each) more than with VLAs (14).", "조작은 VLA(14편)보다 촉각·접촉, 정교한 손(각 31편)과 더 자주 등장"),
-        ("VLMs, VLAs and LLMs together reach 12%.", "VLM·VLA·LLM은 합쳐서 12%"),
-    ],
-    "ISLPED": [
-        ("After energy (16): accelerators and in-memory computing (13 each).", "에너지(16편) 다음은 가속기와 메모리 내·근접 연산(각 13편)"),
-        ("Edge (11) connects to inference (4) and LLMs (3).", "엣지(11편)는 추론(4편), LLM(3편)과 연결"),
-        ("Half of the analog papers (3 of 6) are about in-memory computing.", "아날로그 설계 6편 중 3편이 메모리 내 연산"),
-    ],
-}
-# Where each title list came from (English, Korean)
+# Where the titles came from, for the record (not shown on the page)
 SOURCES = {
-    "HPDC": ("Crossref, Dec 2026, over 3 pages only", "Crossref, 2026.12, 4쪽 이상만"),
-    "ATC": ("Crossref, Dec 2026", "Crossref, 2026.12"),
-    "ICML": ("ICML site, Dec 2026", "ICML 공식 사이트, 2026.12"),
-    "IROS": ("Crossref, Dec 2026", "Crossref, 2026.12"),
-    "ISLPED": ("Crossref, Dec 2026, no demos", "Crossref, 2026.12, 데모 제외"),
+    "HPDC": "Crossref, Dec 2026, over 3 pages only",
+    "ATC": "Crossref, Dec 2026",
+    "ICML": "ICML site, Dec 2026",
+    "IROS": "Crossref, Dec 2026",
+    "ISLPED": "Crossref, Dec 2026, no demos",
 }
 
 
@@ -319,13 +289,8 @@ def main():
         del d["_all"], d["_pair"]
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     blocks = ""
-    how = L2("Counted from titles only. Circle: papers. Line: topics in the same title.", "제목만으로 집계. 원은 논문 수, 선은 한 제목에 함께 나온 주제.")
-    for v, d in data.items():
-        lines = "".join(f"<li>{L2(html.escape(en), html.escape(ko))}</li>" for en, ko in NOTES[v])
-        src = L2(*(html.escape(x) for x in (f"Paper titles: {SOURCES[v][0]}", f"논문 제목: {SOURCES[v][1]}")))
-        blocks += (f'<div class="kw-block" data-venue="{v}">\n<div><h4>{L2(f"{v} {d['year']} keywords", f"{v} {d['year']} 키워드")}</h4>'
-                   f'<ul class="kw-notes">{lines}</ul><p class="kw-src">{src}<br>{how}</p></div>\n'
-                   f'<div class="kw-graph" data-venue="{v}"></div>\n</div>\n')
+    for v in data:
+        blocks += f'<div class="kw-block" data-venue="{v}"><div class="kw-graph" data-venue="{v}"></div></div>\n'
     # Hidden store: main.js moves each block into its venue's panel in the calendar
     page = ['<div id="kw-store" hidden>', blocks + '</div>', f'<script type="application/json" id="kw-data">{js}</script>', '']
     with open(OUT, "w", encoding="utf-8") as f:
