@@ -29,7 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TITLES = os.path.join(os.path.dirname(ROOT), "HOME_PAGE_data", "titles.json")
 PAGE = os.path.join(ROOT, "conferences.html")
 OUT = os.path.join(ROOT, "scripts", "keywords-section.html")
-NODES, EDGES = 18, 30
+NODES, EDGES = 14, 20
 
 # Venue -> (area, VOCAB groups that make sense for it, year of its latest edition with a paper list).
 # One venue per area: the one whose deadline is nearest.
@@ -247,76 +247,61 @@ def analyse(titles):
 # Three lines per venue: what the counts show. Check against `-v` output before editing.
 NOTES = {
     "HPDC": [
-        ("GPUs (10 papers) lead, and quantum computing (8) comes next, ahead of LLMs (7).",
-         "GPU(10편)가 가장 많고, 양자 컴퓨팅(8편)이 LLM(7편)보다 앞서 두 번째입니다."),
-        ("Storage and I/O, communication and data compression together cover 16 of 66 papers, so moving data looks like a central problem.",
-         "스토리지·I/O, 통신, 데이터 압축을 합치면 66편 중 16편으로, 데이터 이동이 핵심 문제로 보입니다."),
-        ("LLM papers split evenly between training (3) and inference (3): here LLMs are a workload to speed up.",
-         "LLM 논문은 학습(3편)과 추론(3편)에 고르게 나뉘어, LLM을 가속할 워크로드로 다룹니다."),
+        ("GPUs (10) and quantum computing (8) outnumber LLMs (7).", "GPU(10편)와 양자 컴퓨팅(8편)이 LLM(7편)보다 많음"),
+        ("16 of 66 papers are about moving data: I/O, communication, compression.", "66편 중 16편이 I/O·통신·압축, 즉 데이터 이동 문제"),
+        ("LLMs appear as a workload to speed up: training (3), inference (3).", "LLM은 학습(3편)과 추론(3편)의 가속 대상으로 등장"),
     ],
     "ATC": [
-        ("LLMs are the top topic (26 of 135), and 15 of those papers are about inference or serving.",
-         "LLM이 135편 중 26편으로 가장 많고, 그중 15편이 추론·서빙을 다룹니다."),
-        ("Around serving, KV cache (8), scheduling (10) and prefill/decode disaggregation (4) stand out: the focus is on managing memory and requests.",
-         "서빙 주변으로 스케줄링(10편), KV 캐시(8편), PD 분리(4편)가 이어져, 메모리와 요청 관리가 초점으로 보입니다."),
-        ("Classic systems topics are just as visible: serverless and cloud (21), networking (20), and bug finding (12), where no title mentions LLMs.",
-         "서버리스·클라우드(21편), 네트워크(20편), 버그 탐지(12편) 같은 전통 시스템 주제도 비중이 큽니다."),
+        ("15 of 26 LLM papers are about inference or serving.", "LLM 26편 중 15편이 추론·서빙"),
+        ("LLMs also pair with agents and scheduling (6 each) and KV cache (5).", "LLM은 에이전트·스케줄링(각 6편), KV 캐시(5편)와도 자주 함께 등장"),
+        ("Serverless and cloud (21) and networking (20) are nearly as large.", "서버리스·클라우드(21편), 네트워크(20편)도 비슷한 규모"),
     ],
     "ICML": [
-        ("LLMs appear in 1,033 of 6,615 titles (16%), more than twice as often as any other topic.",
-         "LLM이 6,615편 중 1,033편(16%)의 제목에 나와, 다른 어떤 주제보다 두 배 이상 많습니다."),
-        ("Reasoning (482), reinforcement learning (466) and agents (458) are nearly equal and all link to LLMs, so much of the LLM work seems to be about making models think and act.",
-         "추론 능력(482편), 강화학습(466편), 에이전트(458편)가 비슷한 규모로 모두 LLM과 이어져, LLM 연구의 상당 부분이 모델을 생각하고 행동하게 하는 데 있는 것으로 보입니다."),
-        ("Diffusion (469) is the other large block, and safety, alignment or interpretability appear in 613 papers (9%).",
-         "디퓨전(469편)이 또 하나의 큰 축이고, 안전성·정렬·해석 가능성은 합쳐서 613편(9%)입니다."),
+        ("LLMs lead with 1,033 papers (16%), over twice the runner-up.", "LLM이 1,033편(16%)으로 2위의 두 배 이상"),
+        ("Reasoning, reinforcement learning and agents: over 450 papers each.", "추론 능력, 강화학습, 에이전트가 각각 450편 이상"),
+        ("Diffusion (469) is the other large block.", "디퓨전(469편)이 또 하나의 큰 축"),
     ],
     "IROS": [
-        ("Manipulation leads with 207 of 1,487 papers (14%), ahead of navigation (126).",
-         "조작(manipulation)이 1,487편 중 207편(14%)으로 가장 많고, 내비게이션(126편)이 뒤를 잇습니다."),
-        ("Its strongest links are to tactile or contact-rich sensing and to dexterous hands (31 each), more than to VLAs (14): contact and hands draw at least as much attention as large models.",
-         "조작은 촉각·접촉(31편), 정교한 손(31편)과 가장 많이 함께 나오고 VLA(14편)보다 많아, 큰 모델 못지않게 손과 접촉이 주목받은 것으로 보입니다."),
-        ("VLMs, VLAs or LLMs appear in 179 papers (12%), so foundation models take a visible share of robotics work.",
-         "VLM·VLA·LLM은 합쳐서 179편(12%)으로, 파운데이션 모델이 로봇 연구에서도 적지 않은 비중을 차지합니다."),
+        ("Manipulation (207) leads, then navigation (126).", "조작(207편)이 1위, 내비게이션(126편)이 2위"),
+        ("Manipulation pairs with touch and dexterous hands (31 each) more than with VLAs (14).", "조작은 VLA(14편)보다 촉각·접촉, 정교한 손(각 31편)과 더 자주 등장"),
+        ("VLMs, VLAs and LLMs together reach 12%.", "VLM·VLA·LLM은 합쳐서 12%"),
     ],
     "ISLPED": [
-        ("Beyond energy itself (16 of 60), accelerators and near- or in-memory computing (13 each) lead; 24 papers touch at least one of the two.",
-         "주제 자체인 에너지(60편 중 16편)를 빼면 가속기와 메모리 내·근접 연산(각 13편)이 앞서고, 둘 중 하나라도 다룬 논문이 24편입니다."),
-        ("Edge and mobile (11) links to inference (4) and LLMs (3): running LLMs on small devices is treated as a low-power problem.",
-         "엣지·모바일(11편)이 추론(4편), LLM(3편)과 이어져, 작은 기기에서 LLM을 돌리는 일이 저전력 연구의 한 과제로 다뤄집니다."),
-        ("Hyperdimensional computing and Gaussian splatting (3 each) show interest in workloads beyond standard neural networks.",
-         "초차원 컴퓨팅과 가우시안 스플래팅(각 3편)은 일반 신경망 밖의 워크로드에도 관심이 있음을 보여 줍니다."),
+        ("After energy (16): accelerators and in-memory computing (13 each).", "에너지(16편) 다음은 가속기와 메모리 내·근접 연산(각 13편)"),
+        ("Edge (11) connects to inference (4) and LLMs (3).", "엣지(11편)는 추론(4편), LLM(3편)과 연결"),
+        ("Half of the analog papers (3 of 6) are about in-memory computing.", "아날로그 설계 6편 중 3편이 메모리 내 연산"),
     ],
 }
 # Where each title list came from (English, Korean)
 SOURCES = {
-    "HPDC": ("Crossref, December 2026, without items of 3 pages or fewer", "Crossref, 2026년 12월, 3쪽 이하 원고 제외"),
-    "ATC": ("Crossref, December 2026", "Crossref, 2026년 12월"),
-    "ICML": ("ICML 2026 site, December 2026", "ICML 2026 공식 사이트, 2026년 12월"),
-    "IROS": ("Crossref, December 2026", "Crossref, 2026년 12월"),
-    "ISLPED": ("Crossref, December 2026, without demo abstracts", "Crossref, 2026년 12월, 데모 초록 제외"),
+    "HPDC": ("Crossref, Dec 2026, over 3 pages only", "Crossref, 2026.12, 4쪽 이상만"),
+    "ATC": ("Crossref, Dec 2026", "Crossref, 2026.12"),
+    "ICML": ("ICML site, Dec 2026", "ICML 공식 사이트, 2026.12"),
+    "IROS": ("Crossref, Dec 2026", "Crossref, 2026.12"),
+    "ISLPED": ("Crossref, Dec 2026, no demos", "Crossref, 2026.12, 데모 제외"),
 }
 
 
 def nearest():
-    """Nearest venue per area, by the same rule as the cards in main.js: announced deadlines first, then estimates."""
+    """Nearest venue per area among announced deadlines, the same rule as the cards in main.js."""
     data = json.loads(re.search(r'id="conf-data">(.*?)</script>', open(PAGE, encoding="utf-8").read(), re.S)[1])
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     best = {}
     for c in data:
         ahead = [d["utc"] for d in c["deadlines"] if d["utc"] >= now]
-        key = (0, min(ahead)) if ahead else (1, c["expected"]) if c.get("expected", "") >= now else None
-        if key and (c["area"] not in best or key < best[c["area"]][0]):
-            best[c["area"]] = (key, c["name"])
-    return {a: (n, k[1], k[0] == 1) for a, (k, n) in best.items()}
+        if ahead and (c["area"] not in best or min(ahead) < best[c["area"]][1]):
+            best[c["area"]] = (c["name"], min(ahead))
+    return best
 
 
 def check():
     changed = 0
     current = {v[0]: k for k, v in VENUES.items()}
-    for area, (name, when, estimated) in nearest().items():
-        old = current.get(area)
+    best = nearest()
+    for area, old in current.items():
+        name, when = best.get(area, (old, "no announced deadline, keep the graph"))
         changed += name != old
-        print(f"{'CHANGED' if name != old else 'same   '} {area}: graph {old}, nearest {name} ({'expected ' if estimated else ''}{when})")
+        print(f"{'CHANGED' if name != old else 'same   '} {area}: graph {old}, nearest {name} ({when})")
     sys.exit(1 if changed else 0)
 
 
@@ -337,20 +322,16 @@ def main():
     for v, d in data.items():
         area = L2(d["area"], "로보틱스") if d["area"] == "Robotics" else d["area"]
         lines = "".join(f"<li>{L2(html.escape(en), html.escape(ko))}</li>" for en, ko in NOTES[v])
-        src = L2(*(html.escape(x) for x in (f"Paper list: {SOURCES[v][0]}", f"논문 목록: {SOURCES[v][1]}")))
+        src = L2(*(html.escape(x) for x in (f"Paper titles: {SOURCES[v][0]}", f"논문 제목: {SOURCES[v][1]}")))
         blocks += (f'<div class="area-block" data-area="{d["area"]}">\n<h3 class="area-name">{area}</h3>\n<div class="area-side">'
-                   f'<div class="up-card"></div><h4>{L2(f"What {v} {d['year']} was about", f"{v} {d['year']} 키워드 해석")}</h4>'
+                   f'<div class="up-card"></div><h4>{L2(f"{v} {d['year']} keywords", f"{v} {d['year']} 키워드")}</h4>'
                    f'<ul class="kw-notes">{lines}</ul><p class="kw-src">{src}</p></div>\n<div class="kw-graph" data-venue="{v}"></div>\n</div>\n')
     page = ['<section class="alt" id="areas">', '<div class="container">',
-            f'<h2 class="section-title">{L2("Upcoming Deadlines and Keywords", "다가오는 마감과 키워드")}</h2>',
-            '<p class="conf-intro">' + L2(
-                f"The nearest deadline in each area, and what that venue's latest papers were about. A larger circle means more papers; a line joins topics that share a title.",
-                f"분야별로 마감이 가장 가까운 학회와, 그 학회의 최근 논문이 다룬 주제입니다. 원이 클수록 논문이 많고, 선은 한 제목에 함께 나온 주제를 잇습니다.") + '</p>',
+            f'<h2 class="section-title">{L2("Upcoming", "다가오는 마감")}</h2>',
             blocks,
             f'<script type="application/json" id="kw-data">{js}</script>',
             '<p class="conf-source">' + L2(
-                "Topics are counted from paper titles only, once per topic per paper. Different spellings of a topic are merged, and one paper can count toward several topics.",
-                "논문 제목만으로 집계했으며, 한 논문은 주제마다 한 번만 셉니다. 같은 주제의 다른 표기는 합쳤고, 한 논문이 여러 주제에 들어갈 수 있습니다.") + '</p>', '</div>', '</section>', '']
+                "Counted from titles only. Circle: papers. Line: topics in the same title.", "제목만으로 집계. 원은 논문 수, 선은 한 제목에 함께 나온 주제.") + '</p>', '</div>', '</section>', '']
     with open(OUT, "w", encoding="utf-8") as f:
         f.write("\n".join(page))
     print(f"keywords: {len(data)} venues, wrote {os.path.relpath(OUT, ROOT)}")

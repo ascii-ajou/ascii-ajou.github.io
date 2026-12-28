@@ -48,8 +48,8 @@ Browsers cache assets for ~10 min. After changing `style.css` or `main.js`, bump
 - Don't edit the block by hand; run `python3 scripts/update_conferences.py`.
 
 ## Upcoming deadlines and keyword graphs (Conferences tab)
-- The deadline cards under the calendar are drawn in the browser from `#conf-data`: nearest announced deadline per area (estimates only
-  when none is announced), so they roll over by themselves.
+- The deadline cards under the calendar are drawn in the browser from `#conf-data`: every announced deadline per area,
+  nearest first (no estimates, no past ones), so they roll over by themselves.
 - The keyword section is `scripts/keywords-section.html`, written by `scripts/update_keywords.py` and inserted by
   `update_conferences.py` between the calendar and the details. It covers one venue per area (`VENUES`): the nearest one.
   `python3 -B scripts/update_keywords.py --check` tells whether that changed; the steps to swap a venue are in the

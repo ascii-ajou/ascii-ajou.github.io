@@ -361,12 +361,11 @@ document.addEventListener("DOMContentLoaded", function () {
       drawAll();
     }
 
-    // Upcoming deadlines: nearest venue per area, worked out from today's date on every visit
+    // Upcoming: every announced deadline per area, nearest first, worked out from today's date on every visit
     var upCards = document.querySelectorAll(".area-block .up-card");
     if (upCards.length && calData) {
       var MO = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-      var day = function (t) { var d = new Date(t + 9 * 3600000); return L(MO[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear(), d.getUTCFullYear() + "년 " + (d.getUTCMonth() + 1) + "월 " + d.getUTCDate() + "일"); };
-      var mon = function (t) { var d = new Date(t + 9 * 3600000); return L("~" + MO[d.getUTCMonth()] + " " + d.getUTCFullYear() + " (expected)", d.getUTCFullYear() + "년 " + (d.getUTCMonth() + 1) + "월쯤 (예상)"); };
+      var day = function (t) { var d = new Date(t + 9 * 3600000); return L(MO[d.getUTCMonth()] + " " + d.getUTCDate(), (d.getUTCMonth() + 1) + "월 " + d.getUTCDate() + "일"); };
       var dd = function (t) { var n = Math.floor((t - now) / DAY); return n === 0 ? "D-day" : "D-" + n; };
       var all = JSON.parse(calData.textContent);
       upCards.forEach(function (card) {
@@ -376,38 +375,16 @@ document.addEventListener("DOMContentLoaded", function () {
           var next = c.deadlines.map(function (x) { return { c: c, t: Date.parse(x.utc), abs: x.abs ? Date.parse(x.abs) : 0 }; })
             .filter(function (x) { return x.t >= now; }).sort(function (a, b) { return a.t - b.t; })[0];
           if (next) list.push(next);
-          else if (c.expected && Date.parse(c.expected) >= now) list.push({ c: c, t: Date.parse(c.expected), est: true });
         });
-        // Announced deadlines first; estimates only fill in when nothing is announced
-        list.sort(function (a, b) { return (a.est ? 1 : 0) - (b.est ? 1 : 0) || a.t - b.t; });
-        if (!list.length) { card.remove(); return; }
-        var link = function (x) {
-          var a = document.createElement("a"); a.href = x.c.link || "#"; a.target = "_blank"; a.rel = "noopener";
-          a.textContent = x.c.name + (x.c.year ? " " + x.c.year : ""); return a;
-        };
-        var top = list[0], left = (top.t - now) / DAY;
-        card.innerHTML = '<span class="up-name"></span>' +
-          '<span class="up-dday' + (top.est ? " tba" : left <= 14 ? " soon" : left <= 45 ? " near" : "") + '">' + (top.est ? "TBA" : dd(top.t)) + "</span>" +
-          '<span class="up-date">' + (top.est ? mon(top.t) : day(top.t) + " KST") + "</span>" +
-          (top.abs > now ? '<span class="up-abs">' + L("Abstract", "초록") + " " + dd(top.abs) + ", " + day(top.abs) + "</span>" : "");
-        card.querySelector(".up-name").appendChild(link(top));
-        var held = [];
-        all.forEach(function (c) { if (c.area === area) c.confs.forEach(function (x) { if (!x.expected && Date.parse(x.end + "T23:59:59+09:00") >= now) held.push([Date.parse(x.start + "T00:00:00+09:00"), x]); }); });
-        held.sort(function (a, b) { return a[0] - b[0]; });
-        if (list.length > 1) {
-          var ul = document.createElement("ul"); ul.className = "up-next";
-          ul.innerHTML = '<li class="up-h">' + L("Then", "다음 마감") + "</li>";
-          list.slice(1, 3).forEach(function (x) {
-            var li = document.createElement("li"), s = document.createElement("span");
-            s.innerHTML = x.est ? mon(x.t) : dd(x.t); li.appendChild(link(x)); li.appendChild(s); ul.appendChild(li);
-          });
-          card.appendChild(ul);
-        }
-        if (held.length) {
-          var h = document.createElement("div"); h.className = "up-held";
-          h.innerHTML = '<span class="up-h">' + L("Next to be held", "다음 개최") + "</span><b></b><span>" + day(held[0][0]) + "</span>";
-          h.querySelector("b").textContent = held[0][1].label; card.appendChild(h);
-        }
+        list.sort(function (a, b) { return a.t - b.t; });
+        if (!list.length) { card.innerHTML = '<span class="up-none">' + L("No announced deadline yet", "발표된 마감 없음") + "</span>"; return; }
+        list.forEach(function (x) {
+          var left = (x.t - now) / DAY, row = document.createElement("div"), a = document.createElement("a"); row.className = "up-row";
+          a.href = x.c.link || "#"; a.target = "_blank"; a.rel = "noopener"; a.textContent = x.c.name + (x.c.year ? " " + x.c.year : "");
+          row.innerHTML = '<span class="up-dday' + (left <= 14 ? " soon" : left <= 45 ? " near" : "") + '">' + dd(x.t) + '</span><span class="up-date">' + day(x.t) +
+            (x.abs > now ? " (" + L("abstract", "초록") + " " + day(x.abs) + ")" : "") + "</span>";
+          row.insertBefore(a, row.firstChild); card.appendChild(row);
+        });
       });
     }
 
@@ -416,6 +393,7 @@ document.addEventListener("DOMContentLoaded", function () {
         x.classList.toggle("on", x.dataset.area === a);
         x.setAttribute("aria-pressed", x.dataset.area === a);
       });
+      document.body.classList.toggle("one-area", a !== "all");
       document.querySelectorAll(".conf-table tbody tr, .conf-cal-row, .area-block").forEach(function (x) {
         x.hidden = a !== "all" && x.dataset.area !== a;
       });
