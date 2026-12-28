@@ -33,14 +33,17 @@ CONFS = [
     ("ISCA", "DS/isca", "Arch"),
     ("MICRO", "DS/micro", "Arch"),
     ("HPCA", "DS/hpca", "Arch"),
+    ("PACT", "DS/pact", "Arch"),
     ("ISPASS", "SE/ispass", "Arch"),
     ("SOSP", "SE/sosp", "Sys/RT"),
     ("OSDI", "SE/osdi", "Sys/RT"),
+    ("ATC", "DS/atc", "Sys/RT"),
     ("MLSys", "MX/mlsys", "Sys/RT"),
     ("EuroSys", "DS/eurosys", "Sys/RT"),
     ("MobiSys", "NW/mobisys", "Sys/RT"),
     ("RTSS", "MX/rtss", "Sys/RT"),
     ("RTAS", "DS/rtas", "Sys/RT"),
+    ("EMSOFT", "MX/emsoft", "Sys/RT"),
     ("NeurIPS", "AI/nips", "AI/ML"),
     ("ICLR", "AI/iclr", "AI/ML"),
     ("ICML", "AI/icml", "AI/ML"),
@@ -50,6 +53,7 @@ CONFS = [
     ("IROS", "AI/iros", "Robotics"),
     ("CoRL", "AI/corl", "Robotics"),
     ("DAC", "DS/dac", "EDA"),
+    ("ICCAD", "DS/iccad", "EDA"),
     ("DATE", "DS/date", "EDA"),
 ]
 
@@ -63,6 +67,7 @@ RATINGS = {
     "RSS": (2, "A"), "ICRA": (1, "A"), "IROS": (None, "A"), "CoRL": (None, "A"),
     "DAC": (3, "S"), "DATE": (2, "A"),
     "RTSS": (4, "S"), "RTAS": (2, "S"), "ISPASS": (1, "A"),
+    "ATC": (3, "S"), "PACT": (3, "S"), "ICCAD": (3, "A"), "EMSOFT": (2, "A"),
 }
 AREA_KO = {"Arch": "Arch", "Sys/RT": "Sys/RT", "AI/ML": "AI/ML", "Robotics": "로보틱스", "EDA": "EDA"}
 MON_KO = lambda d: f"{d.year}년 {d.month}월"
@@ -77,7 +82,14 @@ def L2(en, ko):
 
 # Manual editions keyed by display name, same shape as a ccfddl "confs" entry.
 # They replace a ccfddl edition of the same year, or are added if it's missing.
-OVERRIDES = {}
+OVERRIDES = {
+    # From https://esweek.org/emsoft/ (checked 2026-12-28); drop once ccfddl lists EMSOFT 2027.
+    "EMSOFT": [{
+        "year": 2027, "id": "emsoft27", "link": "https://esweek.org/emsoft/", "timezone": "AoE",
+        "date": "October 10-15, 2027", "place": "Long Beach, CA, USA",
+        "timeline": [{"abstract_deadline": "2027-03-22 23:59:59", "deadline": "2027-03-29 23:59:59"}],
+    }],
+}
 
 
 def tz_offset(tz):

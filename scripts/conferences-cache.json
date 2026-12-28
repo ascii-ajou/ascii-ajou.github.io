@@ -154,6 +154,116 @@
   "sub": "DS",
   "title": "ASPLOS"
  },
+ "ATC": {
+  "confs": [
+   {
+    "date": "July 14-16, 2021",
+    "id": "atc2021",
+    "link": "https://www.usenix.org/conference/atc21/",
+    "place": "Virtual",
+    "timeline": [
+     {
+      "deadline": "2021-01-12 23:59:59"
+     }
+    ],
+    "timezone": "UTC",
+    "year": 2021
+   },
+   {
+    "date": "July 11-13, 2022",
+    "id": "atc2022",
+    "link": "https://www.usenix.org/conference/atc22/",
+    "place": "Omni La Costa Resort & Spa in Carlsbad, CA, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2022-01-06 23:59:59",
+      "deadline": "2022-01-13 23:59:59"
+     }
+    ],
+    "timezone": "UTC+0",
+    "year": 2022
+   },
+   {
+    "date": "July 10-12, 2023",
+    "id": "atc2023",
+    "link": "https://www.usenix.org/conference/atc23/",
+    "place": "BOSTON, MA, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2023-01-05 23:59:59",
+      "deadline": "2023-01-12 23:59:59"
+     }
+    ],
+    "timezone": "UTC+0",
+    "year": 2023
+   },
+   {
+    "date": "July 10-12, 2024",
+    "id": "atc2024",
+    "link": "https://www.usenix.org/conference/atc24/",
+    "place": "Santa Clara, CA, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-01-09 23:59:59",
+      "deadline": "2024-01-16 23:59:59"
+     }
+    ],
+    "timezone": "UTC+0",
+    "year": 2024
+   },
+   {
+    "date": "July 7-9, 2025",
+    "id": "atc2025",
+    "link": "https://www.usenix.org/conference/atc25",
+    "place": "Boston, MA, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-01-07 23:59:59",
+      "deadline": "2025-01-14 23:59:59"
+     }
+    ],
+    "timezone": "UTC+0",
+    "year": 2025
+   },
+   {
+    "date": "November 16-18, 2026",
+    "id": "atc2026",
+    "link": "https://sigops.org/s/conferences/atc/2026/index.html",
+    "place": "Hyatt Hotel, Shatin, Hong Kong, China",
+    "timeline": [
+     {
+      "deadline": "2026-06-11 11:59:59"
+     }
+    ],
+    "timezone": "UTC+0",
+    "year": 2026
+   },
+   {
+    "date": "June 28-July 1, 2027",
+    "id": "atc2027",
+    "link": "https://atc.sigops.org/2027/",
+    "place": "Rennes, France",
+    "timeline": [
+     {
+      "deadline": "2027-01-19 23:59:59",
+      "decision_deadline": "2027-04-27 23:59:59",
+      "rebuttal_deadline": "2027-04-05 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2027
+   }
+  ],
+  "dblp": "usenix",
+  "description": "ACM SIGOPS Annual Technical Conference",
+  "rank": {
+   "ccf": "A",
+   "core": "A",
+   "thcpl": "A"
+  },
+  "sub": "DS",
+  "title": "SIGOPS ATC"
+ },
  "CVPR": {
   "confs": [
    {
@@ -587,6 +697,103 @@
   "sub": "DS",
   "title": "DATE"
  },
+ "EMSOFT": {
+  "confs": [
+   {
+    "date": "October 11-13, 2021",
+    "id": "emsoft21",
+    "link": "https://esweek.org/wp-content/uploads/2020/12/EMSOFT_2021_CfP.pdf",
+    "place": "Virtual",
+    "timeline": [
+     {
+      "abstract_deadline": "2021-04-02 23:59:59",
+      "deadline": "2021-04-09 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2021
+   },
+   {
+    "date": "October 10-12, 2022",
+    "id": "emsoft22",
+    "link": "https://esweek.org/wp-content/uploads/2022/02/PDF-EMSOFT_2022_CFP.pdf",
+    "place": "Shanghai, China; Phoenix, USA; Virtual",
+    "timeline": [
+     {
+      "abstract_deadline": "2022-03-31 23:59:59",
+      "deadline": "2022-04-07 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2022
+   },
+   {
+    "date": "September 18-20, 2023",
+    "id": "emsoft23",
+    "link": "https://esweek.org/wp-content/uploads/2023/01/CFP-EMSOFT-ESWEEK2023.pdf",
+    "place": "Hamburg, Germany",
+    "timeline": [
+     {
+      "abstract_deadline": "2023-03-16 23:59:59",
+      "deadline": "2023-03-23 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2023
+   },
+   {
+    "date": "September 30 - October 2, 2024",
+    "id": "emsoft24",
+    "link": "https://2024.esweek.org/",
+    "place": "Raleigh, NC, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-03-24 23:59:59",
+      "deadline": "2024-03-31 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2024
+   },
+   {
+    "date": "September 29 - October 1, 2025",
+    "id": "emsoft25",
+    "link": "https://esweek.org/emsoft/",
+    "place": "TAIPEI, TAIWAN",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-03-23 23:59:59",
+      "deadline": "2025-03-30 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2025
+   },
+   {
+    "date": "October 5-7, 2026",
+    "id": "emsoft26",
+    "link": "https://esweek.org/emsoft/",
+    "place": "Barcelona, Spain",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-03-23 23:59:59",
+      "deadline": "2026-03-30 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2026
+   }
+  ],
+  "dblp": "emsoft",
+  "description": "International Conference on Embedded Software",
+  "rank": {
+   "ccf": "B",
+   "core": "N",
+   "thcpl": "B"
+  },
+  "sub": "MX",
+  "title": "EMSOFT"
+ },
  "EuroSys": {
   "confs": [
    {
@@ -842,6 +1049,103 @@
   },
   "sub": "DS",
   "title": "HPCA"
+ },
+ "ICCAD": {
+  "confs": [
+   {
+    "date": "November 1-4, 2021",
+    "id": "iccad21",
+    "link": "https://www.informatik.uni-bremen.de/iccad2021/",
+    "place": "Virtual",
+    "timeline": [
+     {
+      "abstract_deadline": "2021-05-21 17:00:00",
+      "deadline": "2021-05-28 17:00:00"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2021
+   },
+   {
+    "date": "October 31 - November 2, 2022",
+    "id": "iccad22",
+    "link": "https://iccad.com/",
+    "place": "San Diego, CA, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2022-05-16 23:59:59",
+      "deadline": "2022-05-23 23:59:59"
+     }
+    ],
+    "timezone": "UTC-12",
+    "year": 2022
+   },
+   {
+    "date": "October 30 - November 1, 2023",
+    "id": "iccad23",
+    "link": "https://iccad.com/",
+    "place": "San Francisco, CA, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2023-05-15 23:59:59",
+      "deadline": "2023-05-22 23:59:59"
+     }
+    ],
+    "timezone": "UTC-12",
+    "year": 2023
+   },
+   {
+    "date": "October 28-30, 2024",
+    "id": "iccad24",
+    "link": "https://2024.iccad.com/",
+    "place": "Newark, New Jersey, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-04-28 23:59:59",
+      "deadline": "2024-05-05 23:59:59"
+     }
+    ],
+    "timezone": "UTC-12",
+    "year": 2024
+   },
+   {
+    "date": "October 27-29, 2025",
+    "id": "iccad25",
+    "link": "https://2025.iccad.com",
+    "place": "MUNICH, GERMANY",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-04-14 23:59:59",
+      "deadline": "2025-04-21 23:59:59"
+     }
+    ],
+    "timezone": "UTC-12",
+    "year": 2025
+   },
+   {
+    "date": "November 8 - 12, 2026",
+    "id": "iccad26",
+    "link": "https://iccad.com/2026",
+    "place": "San Jose, California, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-04-07 23:59:59",
+      "deadline": "2026-04-14 23:59:59"
+     }
+    ],
+    "timezone": "UTC-12",
+    "year": 2026
+   }
+  ],
+  "dblp": "iccad",
+  "description": "IEEE/ACM International Conference on Computer-Aided Design",
+  "rank": {
+   "ccf": "B",
+   "core": "A",
+   "thcpl": "B"
+  },
+  "sub": "DS",
+  "title": "ICCAD"
  },
  "ICLR": {
   "confs": [
@@ -2063,6 +2367,103 @@
   },
   "sub": "SE",
   "title": "OSDI"
+ },
+ "PACT": {
+  "confs": [
+   {
+    "date": "September 27-30, 2021",
+    "id": "pact21",
+    "link": "http://pact21.snu.ac.kr/",
+    "place": "Virtual",
+    "timeline": [
+     {
+      "abstract_deadline": "2021-04-19 23:59:59",
+      "deadline": "2021-04-19 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2021
+   },
+   {
+    "date": "October 10-12, 2022",
+    "id": "pact22",
+    "link": "https://pact22.cs.illinois.edu/",
+    "place": "Chicago, Illinois, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2022-04-18 23:59:59",
+      "deadline": "2022-04-25 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2022
+   },
+   {
+    "date": "October 23-25, 2023",
+    "id": "pact23",
+    "link": "https://pact2023.github.io/",
+    "place": "Vienna, Austria",
+    "timeline": [
+     {
+      "abstract_deadline": "2023-03-25 23:59:59",
+      "deadline": "2023-04-15 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2023
+   },
+   {
+    "date": "October 13-16, 2024",
+    "id": "pact24",
+    "link": "https://pact2024.github.io/",
+    "place": "Long Beach, California, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-03-25 23:59:59",
+      "deadline": "2024-04-01 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2024
+   },
+   {
+    "date": "November 4-6, 2025",
+    "id": "pact25",
+    "link": "https://pact2025.github.io/",
+    "place": "Irvine, California, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-04-18 23:59:59",
+      "deadline": "2025-04-25 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2025
+   },
+   {
+    "date": "October 20-22, 2026",
+    "id": "pact26",
+    "link": "https://pact2026.github.io/",
+    "place": "Chicago, Illinois, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-04-23 23:59:59",
+      "deadline": "2026-04-30 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2026
+   }
+  ],
+  "dblp": "pact",
+  "description": "International Conference on Parallel Architectures and Compilation Techniques",
+  "rank": {
+   "ccf": "B",
+   "core": "B",
+   "thcpl": "B"
+  },
+  "sub": "DS",
+  "title": "PACT"
  },
  "RSS": {
   "confs": [
