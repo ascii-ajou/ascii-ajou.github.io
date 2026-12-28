@@ -229,19 +229,19 @@ def analyse(titles):
         keep += [e for e in s if e not in keep][:max(0, EDGES - len(keep))]
         rmax = math.sqrt(cnt[top[0]])
         radius = {k: 6 + 24 * math.sqrt(cnt[k]) / rmax for k in top}
-        wide = layout(top, keep, 720, 580, radius, 7.8, 18)
+        wide = layout(top, keep, 960, 540, radius, 7.8, 18)
+        mid = layout(top, keep, 720, 580, radius, 7.8, 18)
         tall = layout(top, keep, 480, 960, radius, 11, 24)
         idx = {k: i for i, k in enumerate(top)}
         out[venue] = {
             "area": area, "year": year, "total": len(hits),
-            "nodes": [{"k": k, "n": cnt[k], "g": GROUPS[rx[k][1]], "r": round(radius[k], 1), "w": wide[k], "t": tall[k]} for k in top],
+            "nodes": [{"k": k, "n": cnt[k], "g": GROUPS[rx[k][1]], "r": round(radius[k], 1), "w": wide[k], "m": mid[k], "t": tall[k]} for k in top],
             "edges": [[idx[a], idx[b], n] for a, b, n, _ in keep],
         }
         out[venue]["_all"], out[venue]["_pair"] = cnt, pair
     return out
 
 
-# Three lines per venue: what the counts show. Check against `-v` output before editing.
 # Where the titles came from, for the record (not shown on the page)
 SOURCES = {
     "SC": "sc26.conference-program.com contributors page (type Paper), Dec 2026",

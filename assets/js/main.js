@@ -343,16 +343,16 @@ document.addEventListener("DOMContentLoaded", function () {
       calBox.after(lg);
     }
 
-    // Keyword graphs, one per area, shown in the calendar panels; positions come precomputed for a wide and a tall drawing
+    // Keyword graphs, one per area, shown in the calendar panels; positions come precomputed for three drawings: wide (PC), medium (tablet) and tall (phone)
     var kwData = document.getElementById("kw-data");
     if (kwData) {
       var KW = JSON.parse(kwData.textContent), NS = "http://www.w3.org/2000/svg";
       var KWG = [["AI models and methods", "AI 모델·기법"], ["Systems and hardware", "시스템·하드웨어"], ["Design and tasks", "설계·응용 과제"]];
-      var narrow = window.matchMedia("(max-width: 700px)");
+      var narrow = window.matchMedia("(max-width: 700px)"), medium = window.matchMedia("(max-width: 1000px)");
       var sv = function (tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; return e; };
       var share = function (n, d) { var p = 100 * n / d.total; return (p < 10 ? p.toFixed(1) : Math.round(p)) + "%"; };
       var draw = function (kwBox) {
-        var kwCur = kwBox.dataset.venue, d = KW[kwCur], key = narrow.matches ? "t" : "w", W = narrow.matches ? 480 : 720, H = narrow.matches ? 960 : 580;
+        var kwCur = kwBox.dataset.venue, d = KW[kwCur], key = narrow.matches ? "t" : medium.matches ? "m" : "w", W = { t: 480, m: 720, w: 960 }[key], H = { t: 960, m: 580, w: 540 }[key];
         kwBox.innerHTML = "";
         var cap = document.createElement("p"); cap.className = "kw-cap";
         cap.innerHTML = L(kwCur + " " + d.year + " keywords (" + d.total.toLocaleString() + " papers)", kwCur + " " + d.year + " 키워드 (논문 " + d.total.toLocaleString() + "편)");
@@ -401,7 +401,7 @@ document.addEventListener("DOMContentLoaded", function () {
         [cap, lg, wrap, pb].forEach(function (x) { kwBox.appendChild(x); });
       };
       var drawAll = function () { document.querySelectorAll(".kw-graph").forEach(draw); };
-      narrow.addEventListener("change", drawAll);
+      narrow.addEventListener("change", drawAll); medium.addEventListener("change", drawAll);
       drawAll();
     }
 
