@@ -1,13 +1,15 @@
 #!/bin/bash
-# Daily cron job: pull latest Google Scholar metrics into index.html and conference deadlines
-# into conferences.html, and push if either changed.
+# Daily cron job: refresh statistics in index.html and conference deadlines in conferences.html,
+# and push if either changed. Google Scholar is queried only on the 1st of each month.
 # Installed in crontab (see README). Log: scripts/daily_stats.log (not committed).
 set -u
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO" || exit 1
 echo "=== $(date '+%F %T')"
 for i in 1 2 3 4 5; do git pull --rebase -q origin main && break; [ $i = 5 ] && { echo "pull failed"; exit 1; }; sleep 60; done
-/usr/bin/python3 -I scripts/update_stats.py
+stats_args=()
+[ "$(date +%d)" = 01 ] && stats_args=(--fetch)
+/usr/bin/python3 -I scripts/update_stats.py "${stats_args[@]}"
 /usr/bin/python3 -I scripts/update_conferences.py
 msgs=()
 if ! git diff --quiet -- index.html; then

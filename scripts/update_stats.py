@@ -8,8 +8,9 @@ The block lives between <!-- STATS:START --> and <!-- STATS:END --> in index.htm
 If Scholar can't be reached (e.g. rate-limited), the last values saved in
 scripts/scholar-cache.json are reused, so the page never loses its numbers.
 
-Run from anywhere:  python3 scripts/update_stats.py
-scripts/daily_stats.sh runs this once a day from cron and pushes when values change.
+Run from anywhere:  python3 scripts/update_stats.py          (cached citations, fresh paper counts)
+                    python3 scripts/update_stats.py --fetch  (also query Google Scholar)
+scripts/daily_stats.sh runs this daily from cron, with --fetch only on the 1st of each month.
 """
 import datetime
 import html
@@ -166,10 +167,15 @@ def render(s, c):
 
 
 def main():
+    fetch = "--fetch" in sys.argv[1:] or not os.path.exists(CACHE)
     try:
-        stats = fetch_scholar()
-        json.dump(stats, open(CACHE, "w"), indent=2)
-        print(f"[stats] Google Scholar: {stats['citations']} citations, h={stats['h_index']}, i10={stats['i10_index']}")
+        if not fetch:
+            stats = json.load(open(CACHE))
+            print(f"[stats] using cached Scholar values from {stats['fetched']}")
+        else:
+            stats = fetch_scholar()
+            json.dump(stats, open(CACHE, "w"), indent=2)
+            print(f"[stats] Google Scholar: {stats['citations']} citations, h={stats['h_index']}, i10={stats['i10_index']}")
     except Exception as e:  # keep last good values
         if not os.path.exists(CACHE):
             print(f"[stats] Scholar fetch failed and no cache: {e}", file=sys.stderr)
