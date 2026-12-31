@@ -18,6 +18,7 @@ import json
 import os
 import re
 import urllib.request
+import zoneinfo
 
 import yaml
 
@@ -51,10 +52,13 @@ CONFS = [
     ("RTSS", "MX/rtss", "Sys/RT"),
     ("RTAS", "DS/rtas", "Sys/RT"),
     ("EMSOFT", "MX/emsoft", "Sys/RT"),
+    ("CODES+ISSS", "DS/codesisss", "Sys/RT"),
+    ("NSDI", "NW/nsdi", "Sys/RT"),
     ("NeurIPS", "AI/nips", "AI/ML"),
     ("ICLR", "AI/iclr", "AI/ML"),
     ("ICML", "AI/icml", "AI/ML"),
     ("AAAI", "AI/aaai", "AI/ML"),
+    ("IJCAI", "AI/ijcai", "AI/ML"),
     ("CVPR", "AI/cvpr", "AI/ML"),
     ("ICCV", "AI/iccv", "AI/ML"),
     ("ECCV", "AI/eccv", "AI/ML"),
@@ -66,6 +70,8 @@ CONFS = [
     ("ICCAD", "DS/iccad", "EDA"),
     ("DATE", "DS/date", "EDA"),
     ("ISLPED", None, "EDA"),
+    ("SIGMOD", "DB/sigmod", "DB"),
+    ("VLDB", "DB/vldb", "DB"),
 ]
 
 # Korean ratings (not in ccfddl; update by hand when a new list comes out).
@@ -77,12 +83,13 @@ RATINGS = {
     "SC": (3, "SS"), "PACT": (3, "S"), "ICCD": (1, "B"), "IISWC": (1, "B"), "ISPASS": (1, "B"),
     "SOSP": (4, "SS"), "OSDI": (4, "SS"), "RTSS": (4, "SS"), "EuroSys": (2, "S"), "ATC": (3, "S"),
     "RTAS": (2, "S"), "MobiSys": (3, "S"), "MLSys": (None, "A"), "EMSOFT": (2, "A"),
+    "CODES+ISSS": (2, "A"), "NSDI": (4, "SS"), "SIGMOD": (4, "SS"), "VLDB": (4, "SS"), "IJCAI": (4, "A"),
     "NeurIPS": (4, "SS"), "ICLR": (None, "SS"), "ICML": (4, "SS"), "AAAI": (4, "SS"), "CVPR": (4, "SS"),
     "ICCV": (4, "SS"), "ECCV": (2, "SS"),
     "RSS": (2, "A"), "ICRA": (1, "A"), "IROS": (None, "A"), "CoRL": (None, "A"),
     "DAC": (3, "S"), "ICCAD": (3, "A"), "DATE": (2, "A"), "ISLPED": (1, "B"),
 }
-AREA_KO = {"Arch": "Arch", "Sys/RT": "Sys/RT", "AI/ML": "AI/ML", "Robotics": "로보틱스", "EDA": "EDA"}
+AREA_KO = {"Arch": "Arch", "Sys/RT": "Sys/RT", "AI/ML": "AI/ML", "Robotics": "로보틱스", "EDA": "EDA", "DB": "DB"}
 MON_KO = lambda d: f"{d.year}년 {d.month}월"
 
 
@@ -116,6 +123,11 @@ PAPERS = {
     "RTSS": (2026, ["https://2026.rtss.org/program/program/"]),
     "RTAS": (2026, ["https://2026.rtas.org/program/"]),
     "EMSOFT": (2026, ["https://esweek.org/wp-content/uploads/2026/10/ESWEEK_2026_program_11.pdf"]),
+    "CODES+ISSS": (2026, ["https://esweek.org/wp-content/uploads/2026/10/ESWEEK_2026_program_11.pdf"]),
+    "NSDI": (2026, ["https://www.usenix.org/conference/nsdi26/technical-sessions"]),
+    "SIGMOD": (2026, ["https://2026.sigmod.org/sigmod_papers.shtml"]),
+    "VLDB": (2026, ["https://www.vldb.org/pvldb/volumes/19/"]),
+    "IJCAI": (2026, ["https://www.ijcai.org/proceedings/2026/"]),
     "NeurIPS": (2026, ["https://neurips.cc/virtual/2026/papers.html"]),
     "ICLR": (2026, ["https://iclr.cc/virtual/2026/papers.html"]),
     "ICML": (2026, ["https://icml.cc/virtual/2026/papers.html"]),
@@ -171,11 +183,14 @@ def tz_offset(tz):
 
 def to_utc(s, tz):
     """'2026-11-16 23:59:59' in tz -> aware UTC datetime, or None if TBD/unparseable."""
+    pacific = (tz or "").strip().upper() == "PT"  # follows daylight saving, so no fixed offset
     off = tz_offset(tz)
     try:
         local = dt.datetime.strptime(str(s).strip(), "%Y-%m-%d %H:%M:%S")
     except ValueError:
         return None
+    if pacific:
+        return local.replace(tzinfo=zoneinfo.ZoneInfo("America/Los_Angeles")).astimezone(dt.timezone.utc)
     if off is None:
         return None
     return (local - off).replace(tzinfo=dt.timezone.utc)
@@ -215,7 +230,7 @@ def calendar_entry(name, area, info, eds, latest_row):
     plus an estimate (+1 year, or PERIOD) when the next call or conference isn't known yet."""
     today = dt.date.today()
     step = PERIOD.get(name, 1)
-    ev = {"name": name, "area": area, "link": latest_row["link"], "deadlines": [], "confs": []}
+    ev = {"name": name, "area": area, "kiise": RATINGS.get(name, (None, None))[1], "link": latest_row["link"], "deadlines": [], "confs": []}
     for ed in eds[-2:]:
         tz = ed.get("timezone", "")
         for t in ed.get("timeline", []) or []:
@@ -231,8 +246,8 @@ def calendar_entry(name, area, info, eds, latest_row):
     if latest_row["expected"]:
         ev["expected"] = iso(latest_row["expected"])
     r = date_range(eds[-1].get("date"), eds[-1].get("year"))
-    # Year shown in the calendar label: the next edition still ahead
-    ev["year"] = int(eds[-1]["year"]) + (step if r and r[1] < today and not latest_row["next"] else 0)
+    # The next edition still ahead (kept in the data; names on the page carry no year)
+    ev["year"] = int(latest_row["year"]) if latest_row["next"] else int(eds[-1]["year"]) + (step if r and r[1] < today and not latest_row["next"] else 0)
     if r and r[1] < today:
         try:
             ev["confs"].append({"start": r[0].replace(year=r[0].year + step).isoformat(),
@@ -271,6 +286,10 @@ def editions(name, info):
     eds = {int(c["year"]): c for c in info.get("confs", []) if c.get("year")}
     for c in OVERRIDES.get(name, []):
         eds[int(c["year"])] = c
+    for c in eds.values():  # notes about the venue, not about a submission round
+        for t in c.get("timeline", []) or []:
+            if "satellite event" in (t.get("comment") or ""):
+                del t["comment"]
     return [eds[y] for y in sorted(eds)]
 
 
@@ -283,7 +302,9 @@ def rows(cache, now):
         eds = editions(name, info)
         if not eds:
             continue
-        latest = eds[-1]
+        # The edition still taking papers (VLDB lists the next one while this one is open), else the newest
+        latest = next((ed for ed in eds if any(
+            (to_utc(t.get("deadline"), ed.get("timezone", "")) or now) > now for t in ed.get("timeline", []) or [])), eds[-1])
         tz = latest.get("timezone", "")
         deadlines = []
         for t in latest.get("timeline", []) or []:
@@ -350,7 +371,7 @@ def render(rs, today):
          f'<th>{L2("Submission deadline", "제출 마감")}</th><th></th><th>{L2("Conference date", "학회 일정")}</th><th>{L2("Venue", "장소")}</th></tr></thead>',
          '<tbody>']
     for r in rs:
-        title = f'{e(r["name"])} {e(str(r["year"]))}'
+        title = e(r["name"])
         full = f' title="{e(r["full"])}"' if r["full"] else ""
         name = f'<a href="{e(r["link"])}" target="_blank" rel="noopener"{full}>{title}</a>' if r["link"] else title
         conf = (f'<td class="conf-name"><span class="conf-area">{L2(e(r["area"]), AREA_KO.get(r["area"], e(r["area"])))}</span>{name}</td>')

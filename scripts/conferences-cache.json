@@ -401,6 +401,118 @@
   "sub": "DS",
   "title": "SIGOPS ATC"
  },
+ "CODES+ISSS": {
+  "confs": [
+   {
+    "date": "October 11-13, 2021",
+    "id": "codesisss2021",
+    "link": "https://www.sigarch.org/call-contributions/esweek-2021/",
+    "place": "Online",
+    "timeline": [
+     {
+      "abstract_deadline": "2021-04-02 23:59:59",
+      "deadline": "2021-04-09 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2021
+   },
+   {
+    "date": "October 10-12, 2022",
+    "id": "codesisss2022",
+    "link": "https://www.sigarch.org/call-contributions/esweek-2022/",
+    "place": "Shanghai, China / Hybrid",
+    "timeline": [
+     {
+      "abstract_deadline": "2022-03-31 23:59:59",
+      "deadline": "2022-04-07 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2022
+   },
+   {
+    "date": "September 18-20, 2023",
+    "id": "codesisss2023",
+    "link": "https://www.sigarch.org/call-contributions/esweek-2023/",
+    "place": "Hamburg, Germany",
+    "timeline": [
+     {
+      "abstract_deadline": "2023-03-16 23:59:59",
+      "deadline": "2023-03-23 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2023
+   },
+   {
+    "date": "September 30-October 2, 2024",
+    "id": "codesisss2024",
+    "link": "https://2024.esweek.org/",
+    "place": "Raleigh, NC, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-03-24 23:59:59",
+      "comment": "CFP March 31; portal April 1 upload scope unconfirmed",
+      "deadline": "TBD"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2024
+   },
+   {
+    "date": "September 29-October 1, 2025",
+    "id": "codesisss2025",
+    "link": "https://2025.esweek.org/",
+    "place": "Taipei, Taiwan",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-03-30 23:59:59",
+      "comment": "CFP March 30; portal March 31 upload scope unconfirmed",
+      "deadline": "TBD"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2025
+   },
+   {
+    "date": "October 4-9, 2026",
+    "id": "codesisss26",
+    "link": "https://esweek.org/codes_isss_cfp/",
+    "place": "Barcelona, Spain",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-03-23 23:59:59",
+      "deadline": "2026-03-30 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2026
+   },
+   {
+    "date": "October 10-15, 2027",
+    "id": "codesisss27",
+    "link": "https://esweek.org/codes_isss_cfp/",
+    "place": "Long Beach, California, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2027-03-22 23:59:59",
+      "deadline": "2027-03-29 23:59:59",
+      "decision_deadline": "2027-07-16 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2027
+   }
+  ],
+  "dblp": "codes",
+  "description": "International Conference on Hardware/Software Co-design and System Synthesis",
+  "rank": {
+   "ccf": "B"
+  },
+  "sub": "DS",
+  "title": "CODES+ISSS"
+ },
  "CVPR": {
   "confs": [
    {
@@ -973,6 +1085,21 @@
     ],
     "timezone": "AoE",
     "year": 2026
+   },
+   {
+    "date": "October 10-15, 2027",
+    "id": "emsoft27",
+    "link": "https://esweek.org/emsoft/",
+    "place": "Long Beach, California, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2027-03-22 23:59:59",
+      "deadline": "2027-03-29 23:59:59",
+      "decision_deadline": "2027-07-16 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2027
    }
   ],
   "dblp": "emsoft",
@@ -1941,6 +2068,122 @@
   "sub": "DS",
   "title": "IISWC"
  },
+ "IJCAI": {
+  "confs": [
+   {
+    "date": "August 23-26, 2021",
+    "id": "ijcai21",
+    "link": "https://ijcai-21.org/",
+    "place": "Virtual conference",
+    "timeline": [
+     {
+      "abstract_deadline": "2021-01-13 23:59:59",
+      "deadline": "2021-01-20 23:59:59"
+     }
+    ],
+    "timezone": "UTC-12",
+    "year": 2021
+   },
+   {
+    "date": "July 25-29, 2022",
+    "id": "ijcai22",
+    "link": "https://ijcai-22.org",
+    "place": "Vienna, Austria.",
+    "timeline": [
+     {
+      "abstract_deadline": "2022-01-08 12:59:00",
+      "comment": "Abstract: January 7, 23:59 AoE (UTC-12), converted to CET (UTC+1); full paper: January 14, 23:59 CET",
+      "deadline": "2022-01-14 23:59:59"
+     }
+    ],
+    "timezone": "UTC+1",
+    "year": 2022
+   },
+   {
+    "date": "August 22-25, 2023",
+    "id": "ijcai23",
+    "link": "https://ijcai-23.org",
+    "place": "Macao, China",
+    "timeline": [
+     {
+      "abstract_deadline": "2023-01-11 23:59:59",
+      "deadline": "2023-01-18 23:59:59"
+     }
+    ],
+    "timezone": "UTC-12",
+    "year": 2023
+   },
+   {
+    "date": "August 6-9, 2024",
+    "id": "ijcai24",
+    "link": "https://ijcai24.org/",
+    "place": "Jeju Island, South Korea.",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-01-10 23:59:59",
+      "deadline": "2024-01-17 23:59:59"
+     }
+    ],
+    "timezone": "UTC-12",
+    "year": 2024
+   },
+   {
+    "date": "August 19-22, 2025",
+    "id": "ijcai25",
+    "link": "https://2025.ijcai.org/",
+    "place": "Montreal, Canada.",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-01-16 23:59:59",
+      "comment": "Separate satellite event: August 29-31, 2025, Guangzhou, China",
+      "deadline": "2025-01-23 23:59:59"
+     }
+    ],
+    "timezone": "UTC-12",
+    "year": 2025
+   },
+   {
+    "date": "August 18-21, 2026",
+    "id": "ijcai26",
+    "link": "https://2026.ijcai.org/",
+    "place": "Bremen, Germany",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-01-12 23:59:59",
+      "deadline": "2026-01-19 23:59:59"
+     }
+    ],
+    "timezone": "UTC-12",
+    "year": 2026
+   },
+   {
+    "date": "August 7-13, 2027",
+    "id": "ijcai27",
+    "link": "https://2027.ijcai.org/",
+    "place": "Kyoto, Japan",
+    "timeline": [
+     {
+      "abstract_deadline": "2027-01-04 23:59:59",
+      "comment": "Separate satellite event: August 15-17, 2027, Hengqin, China",
+      "deadline": "2027-01-11 23:59:59",
+      "decision_deadline": "2027-04-21 23:59:59",
+      "rebuttal_deadline": "2027-04-02 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2027
+   }
+  ],
+  "dblp": "ijcai",
+  "description": "International Joint Conference on Artificial Intelligence",
+  "rank": {
+   "ccf": "B",
+   "core": "A*",
+   "thcpl": "B"
+  },
+  "sub": "AI",
+  "title": "IJCAI"
+ },
  "IPDPS": {
   "confs": [
    {
@@ -2722,6 +2965,160 @@
   },
   "sub": "NW",
   "title": "MobiSys"
+ },
+ "NSDI": {
+  "confs": [
+   {
+    "date": "April 12-14, 2021",
+    "id": "nsdi21",
+    "link": "https://www.usenix.org/conference/nsdi21/",
+    "place": "Virtual",
+    "timeline": [
+     {
+      "abstract_deadline": "2020-04-10 23:59:59",
+      "comment": "Spring round",
+      "deadline": "2020-04-17 23:59:59"
+     },
+     {
+      "abstract_deadline": "2020-09-16 23:59:59",
+      "comment": "Fall round",
+      "deadline": "2020-09-17 23:59:59"
+     }
+    ],
+    "timezone": "UTC-4",
+    "year": 2021
+   },
+   {
+    "date": "April 4-6, 2022",
+    "id": "nsdi22",
+    "link": "https://www.usenix.org/conference/nsdi22/",
+    "place": "RENTON, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2021-03-04 20:59:59",
+      "deadline": "2021-03-10 20:59:59"
+     },
+     {
+      "abstract_deadline": "2021-09-09 20:59:59",
+      "deadline": "2021-09-15 20:59:59"
+     }
+    ],
+    "timezone": "PT",
+    "year": 2022
+   },
+   {
+    "date": "April 17-19, 2023",
+    "id": "nsdi23",
+    "link": "https://www.usenix.org/conference/nsdi23/",
+    "place": "BOSTON, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2022-04-13 17:59:59",
+      "deadline": "2022-04-20 17:59:59"
+     },
+     {
+      "abstract_deadline": "2022-09-13 17:59:59",
+      "deadline": "2022-09-20 17:59:59"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2023
+   },
+   {
+    "date": "April 16-18, 2024",
+    "id": "nsdi24",
+    "link": "https://www.usenix.org/conference/nsdi24/",
+    "place": "Santa Clara, CA, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2023-04-27 20:59:59",
+      "deadline": "2023-05-04 20:59:59"
+     },
+     {
+      "abstract_deadline": "2023-09-14 20:59:59",
+      "deadline": "2023-09-21 20:59:59"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2024
+   },
+   {
+    "date": "April 28-30, 2025",
+    "id": "nsdi25",
+    "link": "https://www.usenix.org/conference/nsdi25",
+    "place": "Philadelphia, PA, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-04-30 23:59:59",
+      "deadline": "2024-05-07 23:59:59"
+     },
+     {
+      "abstract_deadline": "2024-09-12 23:59:59",
+      "deadline": "2024-09-19 23:59:59"
+     }
+    ],
+    "timezone": "UTC-4",
+    "year": 2025
+   },
+   {
+    "date": "May 4-6, 2026",
+    "id": "nsdi26",
+    "link": "https://www.usenix.org/conference/nsdi26",
+    "place": "Renton, WA, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-04-18 23:59:59",
+      "deadline": "2025-04-25 23:59:59"
+     },
+     {
+      "abstract_deadline": "2025-09-11 23:59:59",
+      "deadline": "2025-09-18 23:59:59"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2026
+   },
+   {
+    "date": "May 11-13, 2027",
+    "id": "nsdi27",
+    "link": "https://www.usenix.org/conference/nsdi27",
+    "place": "Providence, RI, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-04-16 23:59:59",
+      "deadline": "2026-04-23 23:59:59"
+     },
+     {
+      "abstract_deadline": "2026-09-10 23:59:59",
+      "deadline": "2026-09-17 23:59:59"
+     }
+    ],
+    "timezone": "UTC-4",
+    "year": 2027
+   },
+   {
+    "date": "May 9-11, 2028",
+    "id": "nsdi28",
+    "link": "https://www.usenix.org/conferences/byname/178",
+    "place": "Santa Clara, CA, USA",
+    "timeline": [
+     {
+      "deadline": "TBD"
+     }
+    ],
+    "timezone": "UTC-7",
+    "year": 2028
+   }
+  ],
+  "dblp": "nsdi",
+  "description": "USENIX Symposium on Networked Systems Design and Implementation",
+  "rank": {
+   "ccf": "A",
+   "core": "N",
+   "thcpl": "A"
+  },
+  "sub": "NW",
+  "title": "NSDI"
  },
  "NeurIPS": {
   "confs": [
@@ -3561,6 +3958,239 @@
   "sub": "DS",
   "title": "SC"
  },
+ "SIGMOD": {
+  "confs": [
+   {
+    "date": "June 22-24, 2021",
+    "id": "sigmod21",
+    "link": "http://2021.sigmod.org/",
+    "place": "Online / Xi'an, China (local event)",
+    "timeline": [
+     {
+      "comment": "first round",
+      "deadline": "2020-07-07 17:00:00"
+     },
+     {
+      "comment": "second round",
+      "deadline": "2020-09-22 17:00:00"
+     }
+    ],
+    "timezone": "PT",
+    "year": 2021
+   },
+   {
+    "date": "June 14-16, 2022",
+    "id": "sigmod22",
+    "link": "http://2022.sigmod.org/",
+    "place": "Philadelphia, PA, USA / Online",
+    "timeline": [
+     {
+      "comment": "first round",
+      "deadline": "2021-07-02 17:00:00"
+     },
+     {
+      "comment": "second round",
+      "deadline": "2021-09-15 17:00:00"
+     }
+    ],
+    "timezone": "PT",
+    "year": 2022
+   },
+   {
+    "date": "June 20-22, 2023",
+    "id": "sigmod23",
+    "link": "http://2023.sigmod.org/",
+    "place": "Seattle, WA, USA",
+    "timeline": [
+     {
+      "comment": "first round",
+      "deadline": "2022-04-15 23:59:59"
+     },
+     {
+      "comment": "second round",
+      "deadline": "2022-07-15 23:59:59"
+     },
+     {
+      "comment": "third round",
+      "deadline": "2022-10-15 23:59:59"
+     }
+    ],
+    "timezone": "PT",
+    "year": 2023
+   },
+   {
+    "date": "June 11-13, 2024",
+    "id": "sigmod24",
+    "link": "http://2024.sigmod.org/",
+    "place": "Santiago, Chile",
+    "timeline": [
+     {
+      "comment": "round 1",
+      "deadline": "2023-01-15 23:59:59"
+     },
+     {
+      "comment": "round 2",
+      "deadline": "2023-04-15 23:59:59"
+     },
+     {
+      "comment": "round 3",
+      "deadline": "2023-07-15 23:59:59"
+     },
+     {
+      "comment": "round 4",
+      "deadline": "2023-10-15 23:59:59"
+     }
+    ],
+    "timezone": "PT",
+    "year": 2024
+   },
+   {
+    "date": "June 22 and June 24-26, 2025",
+    "id": "sigmod25",
+    "link": "https://2025.sigmod.org/",
+    "place": "Berlin, Germany",
+    "timeline": [
+     {
+      "abstract_deadline": "2024-01-10 23:59:59",
+      "comment": "round 1",
+      "deadline": "2024-01-17 23:59:59"
+     },
+     {
+      "abstract_deadline": "2024-04-10 23:59:59",
+      "comment": "round 2",
+      "deadline": "2024-04-17 23:59:59"
+     },
+     {
+      "abstract_deadline": "2024-07-10 23:59:59",
+      "comment": "round 3",
+      "deadline": "2024-07-17 23:59:59"
+     },
+     {
+      "abstract_deadline": "2024-10-10 23:59:59",
+      "comment": "round 4",
+      "deadline": "2024-10-17 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2025
+   },
+   {
+    "date": "May 31 and June 2-4, 2026",
+    "id": "sigmod26",
+    "link": "https://2026.sigmod.org/",
+    "place": "Bangalore, India",
+    "timeline": [
+     {
+      "abstract_deadline": "2025-01-10 23:59:59",
+      "comment": "round 1",
+      "deadline": "2025-01-17 23:59:59"
+     },
+     {
+      "abstract_deadline": "2025-04-10 23:59:59",
+      "comment": "round 2",
+      "deadline": "2025-04-17 23:59:59"
+     },
+     {
+      "abstract_deadline": "2025-07-10 23:59:59",
+      "comment": "round 3",
+      "deadline": "2025-07-17 23:59:59"
+     },
+     {
+      "abstract_deadline": "2025-10-10 23:59:59",
+      "comment": "round 4",
+      "deadline": "2025-10-17 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2026
+   },
+   {
+    "date": "June 13-18, 2027",
+    "id": "sigmod27",
+    "link": "https://2027.sigmod.org/",
+    "place": "Huntington Beach, CA, USA",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-01-10 23:59:59",
+      "comment": "round 1",
+      "deadline": "2026-01-17 23:59:59",
+      "decision_deadline": "2026-06-12 23:59:59",
+      "rebuttal_deadline": "2026-03-17 23:59:59"
+     },
+     {
+      "abstract_deadline": "2026-04-10 23:59:59",
+      "comment": "round 2",
+      "deadline": "2026-04-17 23:59:59",
+      "decision_deadline": "2026-09-12 23:59:59",
+      "rebuttal_deadline": "2026-06-17 23:59:59"
+     },
+     {
+      "abstract_deadline": "2026-07-10 23:59:59",
+      "comment": "round 3",
+      "deadline": "2026-07-17 23:59:59",
+      "decision_deadline": "2026-12-12 23:59:59",
+      "rebuttal_deadline": "2026-09-17 23:59:59"
+     },
+     {
+      "abstract_deadline": "2026-10-10 23:59:59",
+      "comment": "round 4",
+      "deadline": "2026-10-17 23:59:59",
+      "decision_deadline": "2027-03-12 23:59:59",
+      "rebuttal_deadline": "2026-12-17 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2027
+   },
+   {
+    "date": "June 17-23, 2028",
+    "id": "sigmod28",
+    "link": "https://2028.sigmod.org/",
+    "place": "Seoul, South Korea",
+    "timeline": [
+     {
+      "abstract_deadline": "2027-01-10 23:59:59",
+      "comment": "round 1",
+      "deadline": "2027-01-17 23:59:59",
+      "decision_deadline": "2027-06-18 23:59:59",
+      "rebuttal_deadline": "2027-03-23 23:59:59"
+     },
+     {
+      "abstract_deadline": "2027-04-10 23:59:59",
+      "comment": "round 2",
+      "deadline": "2027-04-17 23:59:59",
+      "decision_deadline": "2027-09-20 23:59:59",
+      "rebuttal_deadline": "2027-06-25 23:59:59"
+     },
+     {
+      "abstract_deadline": "2027-07-10 23:59:59",
+      "comment": "round 3",
+      "deadline": "2027-07-17 23:59:59",
+      "decision_deadline": "2027-12-16 23:59:59",
+      "rebuttal_deadline": "2027-09-20 23:59:59"
+     },
+     {
+      "abstract_deadline": "2027-10-10 23:59:59",
+      "comment": "round 4",
+      "deadline": "2027-10-17 23:59:59",
+      "decision_deadline": "2028-03-17 23:59:59",
+      "rebuttal_deadline": "2027-12-21 23:59:59"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2028
+   }
+  ],
+  "dblp": "sigmod",
+  "description": "ACM Conference on Management of Data",
+  "rank": {
+   "ccf": "A",
+   "core": "A*",
+   "thcpl": "A"
+  },
+  "sub": "DB",
+  "title": "SIGMOD"
+ },
  "SOSP": {
   "confs": [
    {
@@ -3644,5 +4274,365 @@
   },
   "sub": "SE",
   "title": "SOSP"
+ },
+ "VLDB": {
+  "confs": [
+   {
+    "date": "August 16-19, 2021",
+    "id": "vldb21",
+    "link": "http://www.vldb.org/2021/",
+    "place": "Copenhagen, Denmark / Online",
+    "timeline": [
+     {
+      "deadline": "2020-04-01 17:00:00"
+     },
+     {
+      "deadline": "2020-05-01 17:00:00"
+     },
+     {
+      "deadline": "2020-06-01 17:00:00"
+     },
+     {
+      "deadline": "2020-07-01 17:00:00"
+     },
+     {
+      "deadline": "2020-08-01 17:00:00"
+     },
+     {
+      "deadline": "2020-09-01 17:00:00"
+     },
+     {
+      "deadline": "2020-10-01 17:00:00"
+     },
+     {
+      "deadline": "2020-11-01 17:00:00"
+     },
+     {
+      "deadline": "2020-12-01 17:00:00"
+     },
+     {
+      "deadline": "2021-01-01 17:00:00"
+     },
+     {
+      "deadline": "2021-02-01 17:00:00"
+     },
+     {
+      "deadline": "2021-03-01 17:00:00"
+     }
+    ],
+    "timezone": "PT",
+    "year": 2021
+   },
+   {
+    "date": "September 6-8, 2022",
+    "id": "vldb22",
+    "link": "http://www.vldb.org/2022/",
+    "place": "Sydney, Australia / Online",
+    "timeline": [
+     {
+      "deadline": "2021-04-01 17:00:00"
+     },
+     {
+      "deadline": "2021-05-01 17:00:00"
+     },
+     {
+      "deadline": "2021-06-01 17:00:00"
+     },
+     {
+      "deadline": "2021-07-01 17:00:00"
+     },
+     {
+      "deadline": "2021-08-01 17:00:00"
+     },
+     {
+      "deadline": "2021-09-01 17:00:00"
+     },
+     {
+      "deadline": "2021-10-01 17:00:00"
+     },
+     {
+      "deadline": "2021-11-01 17:00:00"
+     },
+     {
+      "deadline": "2021-12-01 17:00:00"
+     },
+     {
+      "deadline": "2022-01-01 17:00:00"
+     },
+     {
+      "deadline": "2022-02-01 17:00:00"
+     },
+     {
+      "deadline": "2022-03-01 17:00:00"
+     }
+    ],
+    "timezone": "PT",
+    "year": 2022
+   },
+   {
+    "date": "August 29-31 (In-person) and September 1 (Online), 2023",
+    "id": "vldb23",
+    "link": "http://www.vldb.org/2023/",
+    "place": "Vancouver, Canada / Online (September 1 presentations)",
+    "timeline": [
+     {
+      "deadline": "2022-04-01 17:00:00"
+     },
+     {
+      "deadline": "2022-05-01 17:00:00"
+     },
+     {
+      "deadline": "2022-06-01 17:00:00"
+     },
+     {
+      "deadline": "2022-07-01 17:00:00"
+     },
+     {
+      "deadline": "2022-08-01 17:00:00"
+     },
+     {
+      "deadline": "2022-09-01 17:00:00"
+     },
+     {
+      "deadline": "2022-10-01 17:00:00"
+     },
+     {
+      "deadline": "2022-11-01 17:00:00"
+     },
+     {
+      "deadline": "2022-12-01 17:00:00"
+     },
+     {
+      "deadline": "2023-01-01 17:00:00"
+     },
+     {
+      "deadline": "2023-02-01 17:00:00"
+     },
+     {
+      "deadline": "2023-03-01 17:00:00"
+     }
+    ],
+    "timezone": "PT",
+    "year": 2023
+   },
+   {
+    "date": "August 27-29, 2024",
+    "id": "vldb24",
+    "link": "http://www.vldb.org/2024/",
+    "place": "Guangzhou, China (and hybrid)",
+    "timeline": [
+     {
+      "deadline": "2023-04-01 17:00:00"
+     },
+     {
+      "deadline": "2023-05-01 17:00:00"
+     },
+     {
+      "deadline": "2023-06-01 17:00:00"
+     },
+     {
+      "deadline": "2023-07-01 17:00:00"
+     },
+     {
+      "deadline": "2023-08-01 17:00:00"
+     },
+     {
+      "deadline": "2023-09-01 17:00:00"
+     },
+     {
+      "deadline": "2023-10-01 17:00:00"
+     },
+     {
+      "deadline": "2023-11-01 17:00:00"
+     },
+     {
+      "deadline": "2023-12-01 17:00:00"
+     },
+     {
+      "deadline": "2024-01-01 17:00:00"
+     },
+     {
+      "deadline": "2024-02-01 17:00:00"
+     },
+     {
+      "deadline": "2024-03-01 17:00:00"
+     }
+    ],
+    "timezone": "PT",
+    "year": 2024
+   },
+   {
+    "date": "September 2-4, 2025",
+    "id": "vldb25",
+    "link": "http://www.vldb.org/2025/",
+    "place": "London, United Kingdom",
+    "timeline": [
+     {
+      "deadline": "2024-04-01 17:00:00"
+     },
+     {
+      "deadline": "2024-05-01 17:00:00"
+     },
+     {
+      "deadline": "2024-06-01 17:00:00"
+     },
+     {
+      "deadline": "2024-07-01 17:00:00"
+     },
+     {
+      "deadline": "2024-08-01 17:00:00"
+     },
+     {
+      "deadline": "2024-09-01 17:00:00"
+     },
+     {
+      "deadline": "2024-10-01 17:00:00"
+     },
+     {
+      "deadline": "2024-11-01 17:00:00"
+     },
+     {
+      "deadline": "2024-12-01 17:00:00"
+     },
+     {
+      "deadline": "2025-01-01 17:00:00"
+     },
+     {
+      "deadline": "2025-02-01 17:00:00"
+     },
+     {
+      "deadline": "2025-03-01 17:00:00"
+     }
+    ],
+    "timezone": "PT",
+    "year": 2025
+   },
+   {
+    "date": "September 1-3, 2026",
+    "id": "vldb26",
+    "link": "https://www.vldb.org/2026/",
+    "place": "Boston, MA, USA",
+    "timeline": [
+     {
+      "deadline": "2025-04-01 17:00:00"
+     },
+     {
+      "deadline": "2025-05-01 17:00:00"
+     },
+     {
+      "deadline": "2025-06-01 17:00:00"
+     },
+     {
+      "deadline": "2025-07-01 17:00:00"
+     },
+     {
+      "deadline": "2025-08-01 17:00:00"
+     },
+     {
+      "deadline": "2025-09-01 17:00:00"
+     },
+     {
+      "deadline": "2025-10-01 17:00:00"
+     },
+     {
+      "deadline": "2025-11-01 17:00:00"
+     },
+     {
+      "deadline": "2025-12-01 17:00:00"
+     },
+     {
+      "deadline": "2026-01-01 17:00:00"
+     },
+     {
+      "deadline": "2026-02-01 17:00:00"
+     },
+     {
+      "deadline": "2026-03-01 17:00:00"
+     }
+    ],
+    "timezone": "PT",
+    "year": 2026
+   },
+   {
+    "date": "August 23 - August 27, 2027",
+    "id": "vldb27",
+    "link": "https://www.vldb.org/2027/",
+    "place": "Athens, Greece",
+    "timeline": [
+     {
+      "abstract_deadline": "2026-03-25 17:00:00",
+      "deadline": "2026-04-01 17:00:00"
+     },
+     {
+      "abstract_deadline": "2026-04-25 17:00:00",
+      "deadline": "2026-05-01 17:00:00"
+     },
+     {
+      "abstract_deadline": "2026-05-25 17:00:00",
+      "deadline": "2026-06-01 17:00:00"
+     },
+     {
+      "abstract_deadline": "2026-06-25 17:00:00",
+      "deadline": "2026-07-01 17:00:00"
+     },
+     {
+      "abstract_deadline": "2026-07-25 17:00:00",
+      "deadline": "2026-08-01 17:00:00"
+     },
+     {
+      "abstract_deadline": "2026-08-25 17:00:00",
+      "deadline": "2026-09-01 17:00:00"
+     },
+     {
+      "abstract_deadline": "2026-09-25 17:00:00",
+      "deadline": "2026-10-01 17:00:00"
+     },
+     {
+      "abstract_deadline": "2026-10-25 17:00:00",
+      "deadline": "2026-11-01 17:00:00"
+     },
+     {
+      "abstract_deadline": "2026-11-25 17:00:00",
+      "deadline": "2026-12-01 17:00:00"
+     },
+     {
+      "abstract_deadline": "2026-12-25 17:00:00",
+      "deadline": "2027-01-01 17:00:00"
+     },
+     {
+      "abstract_deadline": "2027-01-25 17:00:00",
+      "deadline": "2027-02-01 17:00:00"
+     },
+     {
+      "abstract_deadline": "2027-02-25 17:00:00",
+      "deadline": "2027-03-01 17:00:00"
+     }
+    ],
+    "timezone": "PT",
+    "year": 2027
+   },
+   {
+    "date": "August 28 - September 1, 2028",
+    "id": "vldb28",
+    "link": "https://www.vldb.org/2028/",
+    "place": "Marrakech, Morocco",
+    "timeline": [
+     {
+      "deadline": "TBD"
+     }
+    ],
+    "timezone": "AoE",
+    "year": 2028
+   }
+  ],
+  "dblp": "vldb",
+  "description": "International Conference on Very Large Data Bases",
+  "rank": {
+   "ccf": "A",
+   "core": "A*",
+   "thcpl": "A"
+  },
+  "sub": "DB",
+  "title": "VLDB"
  }
 }

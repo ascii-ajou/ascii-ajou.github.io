@@ -49,6 +49,8 @@ Browsers cache assets for ~10 min. After changing `style.css` or `main.js`, bump
 - Rows are sorted by the nearest upcoming deadline; venues whose next call isn't out yet show the last
   deadline and an expected month. D-day countdowns, KST times and the 13-month calendar (last month → +12,
   drawn from the JSON in `#conf-data`) are computed in the browser (`main.js`).
+- Names are shown without a year. Calendar rows of KIISE SS venues carry an "SS" mark (from `RATINGS`).
+- With several rounds a year (SIGMOD, VLDB) the row shows the edition that still takes papers and all its remaining rounds.
 - The same daily cron (`scripts/daily_stats.sh`) runs it and pushes when the table changes.
 - Don't edit the block by hand; run `python3 scripts/update_conferences.py`.
 
