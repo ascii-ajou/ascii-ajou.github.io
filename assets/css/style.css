@@ -553,7 +553,7 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 }
 
 /* Conferences: month calendar */
-.conf-cal { --cal-label: 156px; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); margin-bottom: 8px; }
+.conf-cal { --cal-label: 166px; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); margin-bottom: 8px; }
 .cal-row { display: grid; grid-template-columns: var(--cal-label) 1fr; }
 .cal-label { padding: 0 10px; font-size: var(--fs-small); font-weight: 600; letter-spacing: -0.02em; display: flex; align-items: center; border-right: 1px solid var(--line); }
 .cal-label a { text-decoration: none; white-space: nowrap; }
@@ -599,7 +599,7 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 .cal-legend i.cal-conf { width: 22px; }
 .cal-legend i.cal-dl { margin: 0 2px; }
 @media (max-width: 760px) {
-  .conf-cal { --cal-label: 126px; }
+  .conf-cal { --cal-label: 140px; }
   .conf-cal .has-btn .cal-track { height: 52px; }
   .conf-cal .has-btn .cal-track > :not(.cal-grid) { margin-top: 11px; }
   .conf-cal .has-btn .cal-label { padding: 0 3px; }
@@ -609,7 +609,7 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
   .cal-label { padding: 0 6px; font-size: var(--fs-badge); letter-spacing: -0.045em; }
   .cal-month { font-size: 0.5rem; letter-spacing: -0.03em; padding-left: 1px; }
   .cal-year { display: none; }
-  .cal-tag.tight { display: none; } /* monthly rounds (VLDB): no room before the next mark */
+  .cal-tag.tight, .cal-tag.end { display: none; } /* no room before the next mark (VLDB) or the right edge */
 }
 .conf-table th.conf-rate, .conf-table td.conf-rate { text-align: center; white-space: nowrap; }
 .conf-table td.conf-rate { font-weight: 700; color: var(--text); }
@@ -658,10 +658,13 @@ html.ko .bars .bar:hover::after, html.ko .bars .bar:focus::after { content: attr
 .cal-lens::before { content: ""; width: 15px; height: 15px; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M10 3a7 7 0 1 0 0 14a7 7 0 1 0 0-14M15.5 15.5L21 21'/%3E%3C/svg%3E"); }
 .has-kw .cal-lens, .cal-lens.has-kw { background: var(--orange); border-color: var(--orange); color: var(--bg); }
 .cal-btn[aria-expanded="true"] .cal-lens::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M5 5L19 19M19 5L5 19'/%3E%3C/svg%3E"); }
-/* KIISE SS mark after the venue name, same color as in the details table */
-.cal-ss { flex: none; margin-left: 6px; padding: 0 4px; border: 1px solid currentColor; border-radius: 4px; color: var(--orange); font-size: var(--fs-badge); font-weight: 700; line-height: 1.35; letter-spacing: 0; }
-.cal-btn .cal-ss { margin-right: auto; }
-.cal-legend .cal-ss { margin: 0; }
+/* KIISE rating after the venue name, same colors as in the details table */
+.cal-rate { flex: none; margin-left: 6px; padding: 0 4px; border: 1px solid currentColor; border-radius: 4px; color: var(--muted); font-size: var(--fs-badge); font-weight: 700; line-height: 1.35; letter-spacing: 0; }
+.cal-rate.kiise-ss { color: var(--orange); }
+.cal-rate.kiise-s { color: var(--green); }
+.cal-rate.kiise-a { color: var(--blue); }
+.cal-btn .cal-rate { margin-right: auto; }
+.cal-legend .cal-rate { margin: 0; }
 .cal-legend i.cal-lens { display: inline-flex; width: 20px; height: 20px; }
 .cal-legend .cal-lens::before { width: 12px; height: 12px; }
 .cal-btn:hover, .cal-btn[aria-expanded="true"] { border-color: var(--orange); color: var(--orange); }
