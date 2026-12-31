@@ -420,7 +420,7 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".conf-filter button").forEach(function (b) {
       b.addEventListener("click", function () { showArea(b.dataset.area); });
     });
-    // The page opens on the button marked "on" in the HTML (All)
+    // The page opens on the button marked "on" in the HTML (ASCII Target)
     var firstArea = document.querySelector(".conf-filter button.on");
     if (firstArea) showArea(firstArea.dataset.area);
   }
