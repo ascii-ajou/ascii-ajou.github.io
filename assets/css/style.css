@@ -566,6 +566,7 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 .cal-head { border-bottom: 1px solid var(--line); background: var(--bar); }
 .cal-month { position: absolute; top: 0; line-height: 34px; padding-left: 6px; box-sizing: border-box; font-size: var(--fs-label); color: var(--text); }
 .cal-year { color: var(--muted); font-size: var(--fs-badge); }
+@media (max-width: 1000px) { .cal-year { display: none; } } /* would wrap into the first row */
 .cal-body { position: relative; overflow-anchor: none; }
 .conf-cal-row + .conf-cal-row { border-top: 1px solid rgba(255, 255, 255, 0.04); }
 .conf-cal-row:hover { background: rgba(255, 255, 255, 0.03); }
