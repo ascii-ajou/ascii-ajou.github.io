@@ -246,6 +246,7 @@ document.addEventListener("DOMContentLoaded", function () {
       };
       var head = el("div", "cal-row cal-head");
       head.appendChild(el("div", "cal-label"));
+      head.appendChild(el("div", "cal-rate", "KIISE"));
       var ht = el("div", "cal-track");
       ht.appendChild(grid());
       for (var i = 0; i < NM; i++) {
@@ -285,23 +286,22 @@ document.addEventListener("DOMContentLoaded", function () {
         window.scrollBy({ top: btn.getBoundingClientRect().top - top, behavior: "instant" });
       };
       JSON.parse(calData.textContent).forEach(function (c) {
-        var row = el("div", "cal-row conf-cal-row"); row.dataset.area = c.area;
+        var row = el("div", "cal-row conf-cal-row"); row.dataset.area = c.area; if (c.target) row.dataset.target = "";
         var lab = el("div", "cal-label");
         var panel = null, title = c.name, kw = document.querySelector('.kw-block[data-venue="' + c.name + '"]');
-        var rate = c.kiise ? el("span", "cal-rate kiise-" + c.kiise.toLowerCase(), c.kiise) : null;
-        if (rate) rate.title = "KIISE " + c.kiise;
         // Venues with an announced deadline (or a keyword graph) are buttons that open their details under the row
         if (kw || c.deadlines.some(function (x) { return Date.parse(x.utc) >= now; })) {
-          var btn = el("button", "cal-btn" + (kw ? " has-kw" : ""), title); if (rate) btn.appendChild(rate); btn.appendChild(el("i", "cal-lens")); panel = el("div", "cal-panel");
+          var btn = el("button", "cal-btn" + (kw ? " has-kw" : ""), title); btn.appendChild(el("i", "cal-lens")); panel = el("div", "cal-panel");
           btn.type = "button"; btn.setAttribute("aria-expanded", "false");
           panel.id = "cal-panel-" + c.name; panel.hidden = true; btn.setAttribute("aria-controls", panel.id);
           fillPanel(panel, c.name, title, kw);
           btn.addEventListener("click", function () { togglePanel(btn); });
           row.classList.add("has-btn"); lab.appendChild(btn);
         } else {
-          var a = el("a", null, title); a.href = c.link || "#"; a.target = "_blank"; a.rel = "noopener"; lab.appendChild(a); if (rate) lab.appendChild(rate);
+          var a = el("a", null, title); a.href = c.link || "#"; a.target = "_blank"; a.rel = "noopener"; lab.appendChild(a);
         }
         row.appendChild(lab);
+        row.appendChild(el("div", "cal-rate kiise-" + (c.kiise || "none").toLowerCase(), c.kiise || "–"));
         var tr = el("div", "cal-track"); tr.appendChild(grid());
         c.confs.forEach(function (x) {
           var s = Date.parse(x.start + "T00:00:00+09:00"), e = Date.parse(x.end + "T23:59:59+09:00");
@@ -334,12 +334,12 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         row.appendChild(tr); if (panel) row.appendChild(panel); body.appendChild(row);
       });
-      var line = el("div", "cal-today"); line.style.left = "calc(var(--cal-label) + (100% - var(--cal-label)) * " + ((now - t0) / (t1 - t0)).toFixed(4) + ")";
+      var line = el("div", "cal-today"); line.style.left = "calc(var(--cal-label) + var(--cal-rate) + (100% - var(--cal-label) - var(--cal-rate)) * " + ((now - t0) / (t1 - t0)).toFixed(4) + ")";
       var tl = el("span"); tl.innerHTML = L("Today", "오늘"); line.appendChild(tl);
       body.appendChild(line);
       calBox.appendChild(body);
       var lg = el("div", "cal-legend");
-      lg.innerHTML = '<span>' + ["SS", "S", "A", "B"].map(function (k) { return '<b class="cal-rate kiise-' + k.toLowerCase() + '">' + k + "</b>"; }).join("") + 'KIISE</span><span><i class="cal-lens has-kw"></i>' + L("Details + keyword analysis", "상세 + 키워드 분석") + '</span><span><i class="cal-lens"></i>' + L("Details", "상세") + '</span>' +
+      lg.innerHTML = '<span><i class="cal-lens has-kw"></i>' + L("Details + keyword analysis", "상세 + 키워드 분석") + '</span><span><i class="cal-lens"></i>' + L("Details", "상세") + '</span>' +
         '<span><i class="cal-dl"></i>' + L("Deadline", "제출 마감") + '</span><span><i class="cal-dl expected"></i>' + L("Expected deadline", "예상 마감") + '</span>' +
         '<span><i class="cal-abs"></i>' + L("Abstract", "초록 마감") + '</span><span><i class="cal-conf"></i>' + L("Conference", "학회 기간") + '</span><span><i class="cal-conf expected"></i>' + L("Expected conference", "예상 학회 기간") + '</span>';
       calBox.after(lg);
@@ -412,9 +412,9 @@ document.addEventListener("DOMContentLoaded", function () {
         x.classList.toggle("on", x.dataset.area === a);
         x.setAttribute("aria-pressed", x.dataset.area === a);
       });
-      document.body.classList.toggle("one-area", a !== "all");
+      document.body.classList.toggle("one-area", a !== "all" && a !== "target");
       document.querySelectorAll(".conf-table tbody tr, .conf-cal-row").forEach(function (x) {
-        x.hidden = a !== "all" && x.dataset.area !== a;
+        x.hidden = a === "target" ? !("target" in x.dataset) : a !== "all" && x.dataset.area !== a;
       });
     };
     document.querySelectorAll(".conf-filter button").forEach(function (b) {

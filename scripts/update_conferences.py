@@ -73,6 +73,9 @@ CONFS = [
     ("VLDB", "DB/vldb", "DB"),
 ]
 
+# The lab's target venues (chosen by the PI, 2026-12-31): the "ASCII Target" button shows only these
+TARGETS = {"ISCA", "MICRO", "HPCA", "ASPLOS", "SOSP", "OSDI", "MLSys", "DAC", "DATE"}
+
 # Korean ratings (not in ccfddl; update by hand when a new list comes out).
 # BK21: 4단계 BK21 Computer Science 분야 우수 국제학술대회 목록, 인정 IF for regular papers (None = not listed).
 # KIISE: 한국정보과학회 2026 우수학술대회 목록, SS (최고) > S > A > B.
@@ -229,6 +232,8 @@ def calendar_entry(name, area, info, eds, latest_row):
     today = dt.date.today()
     step = PERIOD.get(name, 1)
     ev = {"name": name, "area": area, "kiise": RATINGS.get(name, (None, None))[1], "link": latest_row["link"], "deadlines": [], "confs": []}
+    if name in TARGETS:
+        ev["target"] = True
     for ed in eds[-2:]:
         tz = ed.get("timezone", "")
         for t in ed.get("timeline", []) or []:
@@ -392,7 +397,8 @@ def render(rs, today):
         bk, ki = RATINGS.get(r["name"], (None, None))
         rate = (f'<td class="conf-rate" data-label="BK21 IF">{bk if bk else "&ndash;"}</td>'
                 f'<td class="conf-rate kiise-{(ki or "none").lower()}" data-label="KIISE">{ki or "&ndash;"}</td>')
-        L.append(f'<tr data-area="{e(r["area"])}" data-name="{e(r["name"])}">{conf}{rate}{dlcell}{dday}'
+        target = ' data-target' if r["name"] in TARGETS else ""
+        L.append(f'<tr data-area="{e(r["area"])}"{target} data-name="{e(r["name"])}">{conf}{rate}{dlcell}{dday}'
                  f'<td class="conf-date">{e(r["date"])}</td><td class="conf-place">{e(r["place"])}</td></tr>')
     L += ['</tbody></table></div>',
           '<p class="conf-source">' + L2(
