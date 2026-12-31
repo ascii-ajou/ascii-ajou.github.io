@@ -58,7 +58,6 @@ CONFS = [
     ("ICLR", "AI/iclr", "AI/ML"),
     ("ICML", "AI/icml", "AI/ML"),
     ("AAAI", "AI/aaai", "AI/ML"),
-    ("IJCAI", "AI/ijcai", "AI/ML"),
     ("CVPR", "AI/cvpr", "AI/ML"),
     ("ICCV", "AI/iccv", "AI/ML"),
     ("ECCV", "AI/eccv", "AI/ML"),
@@ -83,7 +82,7 @@ RATINGS = {
     "SC": (3, "SS"), "PACT": (3, "S"), "ICCD": (1, "B"), "IISWC": (1, "B"), "ISPASS": (1, "B"),
     "SOSP": (4, "SS"), "OSDI": (4, "SS"), "RTSS": (4, "SS"), "EuroSys": (2, "S"), "ATC": (3, "S"),
     "RTAS": (2, "S"), "MobiSys": (3, "S"), "MLSys": (None, "A"), "EMSOFT": (2, "A"),
-    "CODES+ISSS": (2, "A"), "NSDI": (4, "SS"), "SIGMOD": (4, "SS"), "VLDB": (4, "SS"), "IJCAI": (4, "A"),
+    "CODES+ISSS": (2, "A"), "NSDI": (4, "SS"), "SIGMOD": (4, "SS"), "VLDB": (4, "SS"),
     "NeurIPS": (4, "SS"), "ICLR": (None, "SS"), "ICML": (4, "SS"), "AAAI": (4, "SS"), "CVPR": (4, "SS"),
     "ICCV": (4, "SS"), "ECCV": (2, "SS"),
     "RSS": (2, "A"), "ICRA": (1, "A"), "IROS": (None, "A"), "CoRL": (None, "A"),
@@ -127,7 +126,6 @@ PAPERS = {
     "NSDI": (2026, ["https://www.usenix.org/conference/nsdi26/technical-sessions"]),
     "SIGMOD": (2026, ["https://2026.sigmod.org/sigmod_papers.shtml"]),
     "VLDB": (2026, ["https://www.vldb.org/pvldb/volumes/19/"]),
-    "IJCAI": (2026, ["https://www.ijcai.org/proceedings/2026/"]),
     "NeurIPS": (2026, ["https://neurips.cc/virtual/2026/papers.html"]),
     "ICLR": (2026, ["https://iclr.cc/virtual/2026/papers.html"]),
     "ICML": (2026, ["https://icml.cc/virtual/2026/papers.html"]),
@@ -286,10 +284,6 @@ def editions(name, info):
     eds = {int(c["year"]): c for c in info.get("confs", []) if c.get("year")}
     for c in OVERRIDES.get(name, []):
         eds[int(c["year"])] = c
-    for c in eds.values():  # notes about the venue, not about a submission round
-        for t in c.get("timeline", []) or []:
-            if "satellite event" in (t.get("comment") or ""):
-                del t["comment"]
     return [eds[y] for y in sorted(eds)]
 
 
