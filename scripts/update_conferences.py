@@ -74,7 +74,7 @@ CONFS = [
 ]
 
 # The lab's target venues (chosen by the PI, 2026-12-31): the "ASCII Target" button shows only these
-TARGETS = {"ISCA", "MICRO", "HPCA", "ASPLOS", "SOSP", "OSDI", "MLSys", "DAC", "DATE"}
+TARGETS = {"ISCA", "MICRO", "HPCA", "ASPLOS", "SOSP", "OSDI", "MLSys", "ATC"}
 
 # Korean ratings (not in ccfddl; update by hand when a new list comes out).
 # BK21: 4단계 BK21 Computer Science 분야 우수 국제학술대회 목록, 인정 IF for regular papers (None = not listed).

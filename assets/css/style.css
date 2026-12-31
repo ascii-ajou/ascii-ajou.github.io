@@ -614,6 +614,7 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 }
 .conf-table th.conf-rate, .conf-table td.conf-rate { text-align: center; white-space: nowrap; }
 .conf-table td.conf-rate { font-weight: 700; color: var(--text); }
+@media (min-width: 761px) { .conf-table .conf-name { white-space: nowrap; } } /* area and name on one line */
 .conf-table td.kiise-ss { color: var(--orange); }
 .conf-table td.kiise-s { color: var(--green); }
 .conf-table td.kiise-a { color: var(--blue); }
